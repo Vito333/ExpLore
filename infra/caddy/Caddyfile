@@ -1,0 +1,21 @@
+{$SITE_ADDRESS:http://localhost} {
+	encode zstd gzip
+
+	@sw path /sw.js /registerSW.js /manifest.webmanifest
+	header @sw Cache-Control "no-cache"
+
+	handle /api/* {
+		reverse_proxy server:3000
+	}
+
+	handle /content/* {
+		root * /srv
+		file_server
+	}
+
+	handle {
+		root * /srv/client
+		try_files {path} /index.html
+		file_server
+	}
+}

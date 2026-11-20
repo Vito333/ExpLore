@@ -1,0 +1,19 @@
+{
+  "id": "basilica-san-nicola",
+  "version": 1,
+  "geofence": { "type": "circle", "lat": 41.1299, "lng": 16.8703, "radiusMeters": 40 },
+  "note": "Coordinate e raggio indicativi: da calibrare con le prove sul campo",
+  "i18n": {
+    "it": {
+      "title": "Basilica di San Nicola",
+      "story": "Testo breve basato su fonti ufficiali (da scrivere).",
+      "quiz": []
+    },
+    "en": {
+      "title": "Basilica of Saint Nicholas",
+      "story": "Short text based on official sources (to be written).",
+      "quiz": []
+    }
+  },
+  "mission": { "id": "m-san-nicola", "steps": ["story", "quiz"] }
+}
