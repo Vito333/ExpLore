@@ -2,14 +2,14 @@
 
 ## Fase 0 - M1 Requisiti e ambiente (settimana 2)
 - [x] Struttura repository, Docker, database PostGIS
-- [ ] Requisiti e ambito dell'MVP
-- [ ] Stato dell'arte
+- [x] Requisiti e ambito dell'MVP
+- [x] Stato dell'arte
 
 ## Fase 1 - M2 Architettura e scheletro PWA (settimana 4)
-- [ ] Pacchetto shared: schemi Zod del protocollo di sync
-- [ ] Scheletro server NestJS con moduli e /api/health
-- [ ] Scheletro client PWA (Vite, Service Worker, manifest)
-- [ ] Stack Docker Compose completo e CI
+- [x] Pacchetto shared: schemi Zod del protocollo di sync
+- [x] Scheletro server NestJS con moduli e /api/health
+- [x] Scheletro client PWA (Vite, Service Worker, manifest)
+- [x] Stack Docker Compose completo e CI
 - [ ] ADR strategia di risoluzione dei conflitti
 - [ ] Verifica precoce geofence su dispositivi reali
 
