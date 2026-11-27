@@ -2,74 +2,73 @@
   "id": "basilica-san-nicola",
   "version": 1,
   "geofence": { "type": "circle", "lat": 41.1299, "lng": 16.8703, "radiusMeters": 40 },
-  "note": "Coordinate e raggio indicativi: da calibrare con le prove sul campo",
-  "source": { "name": "Basilica di San Nicola - sito ufficiale", "url": "https://www.basilicasannicola.it/" },
+  "source": { "name": "Basilica Pontificia San Nicola - sito ufficiale", "url": "https://www.basilicasannicola.it/" },
   "i18n": {
     "it": {
       "title": "Basilica di San Nicola",
-      "story": "La Basilica di San Nicola sorge nel centro storico di Bari. Fu costruita a partire dal 1087 per custodire le reliquie di san Nicola, portate a Bari da marinai baresi partiti da Myra, nell'attuale Turchia. Le reliquie sono conservate ancora oggi nella cripta. È uno dei primi grandi esempi di architettura romanica in Puglia e ha ispirato molte altre chiese della regione. Ogni anno accoglie pellegrini cattolici e ortodossi da tutto il mondo.",
+      "story": "La Basilica di San Nicola sorge nella Città Vecchia di Bari. Non nacque come chiesa: fu costruita sull'area della residenza del catepano, il governatore bizantino dell'Italia meridionale. Il 9 maggio 1087 i baresi portarono in città le reliquie di san Nicola e la costruzione della nuova basilica fu affidata all'abate benedettino Elia. La cripta fu la prima parte a essere completata: il 1º ottobre 1089 papa Urbano II vi depose le reliquie sotto l'altare, dove si trovano ancora oggi. Lo stile è il romanico, massiccio e sobrio, tipico dell'architettura normanna.",
       "quiz": [
         {
           "id": "q1",
-          "question": "Da quale città furono portate a Bari le reliquie di san Nicola?",
-          "options": ["Gerusalemme", "Myra", "Costantinopoli"],
+          "question": "Su quale edificio fu costruita la basilica?",
+          "options": ["Su un antico tempio romano", "Sulla residenza del catepano", "Su una fortezza normanna"],
           "correctIndex": 1,
-          "explanation": "Le reliquie furono portate da Myra, nell'attuale Turchia, da marinai baresi."
+          "explanation": "La basilica fu costruita sull'area della residenza del catepano, il governatore bizantino."
         },
         {
           "id": "q2",
-          "question": "Dove sono conservate oggi le reliquie di san Nicola?",
-          "options": ["Nella cripta", "Nel campanile", "Nel chiostro"],
-          "correctIndex": 0,
-          "explanation": "Le reliquie riposano nella cripta della basilica."
+          "question": "In che anno arrivarono a Bari le reliquie di san Nicola?",
+          "options": ["987", "1087", "1187"],
+          "correctIndex": 1,
+          "explanation": "Le reliquie arrivarono a Bari il 9 maggio 1087."
         },
         {
           "id": "q3",
-          "question": "A quale stile architettonico appartiene la basilica?",
-          "options": ["Gotico", "Barocco", "Romanico"],
-          "correctIndex": 2,
-          "explanation": "La basilica è uno dei primi grandi esempi di architettura romanica in Puglia."
+          "question": "Dove furono deposte le reliquie da papa Urbano II nel 1089?",
+          "options": ["Sotto l'altare della cripta", "Nel campanile", "Nel chiostro"],
+          "correctIndex": 0,
+          "explanation": "Papa Urbano II depose le reliquie sotto l'altare della cripta, dove si trovano ancora oggi."
         },
         {
           "id": "q4",
-          "question": "In che anno iniziò la costruzione della basilica?",
-          "options": ["987", "1087", "1187"],
-          "correctIndex": 1,
-          "explanation": "I lavori iniziarono nel 1087, per ospitare le reliquie del santo."
+          "question": "A quale stile architettonico appartiene la basilica?",
+          "options": ["Gotico", "Barocco", "Romanico"],
+          "correctIndex": 2,
+          "explanation": "Lo stile è il romanico, massiccio e sobrio, caratteristico dell'architettura normanna."
         }
       ]
     },
     "en": {
       "title": "Basilica of Saint Nicholas",
-      "story": "The Basilica of Saint Nicholas stands in the old town of Bari. Construction began in 1087 to house the relics of Saint Nicholas, brought to Bari by sailors from Bari who set out from Myra, in present-day Turkey. The relics are still kept in the crypt today. It is one of the first great examples of Romanesque architecture in Apulia and inspired many other churches in the region. Every year it welcomes Catholic and Orthodox pilgrims from all over the world.",
+      "story": "The Basilica of Saint Nicholas stands in the Old Town of Bari. It did not begin as a church: it was built on the site of the residence of the catepan, the Byzantine governor of southern Italy. On 9 May 1087 the people of Bari brought the relics of Saint Nicholas to the city, and the construction of the new basilica was entrusted to the Benedictine abbot Elias. The crypt was the first part to be completed: on 1 October 1089 Pope Urban II placed the relics under its altar, where they remain today. The style is Romanesque, massive and sober, typical of Norman architecture.",
       "quiz": [
         {
           "id": "q1",
-          "question": "From which city were the relics of Saint Nicholas brought to Bari?",
-          "options": ["Jerusalem", "Myra", "Constantinople"],
+          "question": "On which building was the basilica built?",
+          "options": ["An ancient Roman temple", "The residence of the catepan", "A Norman fortress"],
           "correctIndex": 1,
-          "explanation": "The relics were brought from Myra, in present-day Turkey, by sailors from Bari."
+          "explanation": "The basilica was built on the site of the residence of the catepan, the Byzantine governor."
         },
         {
           "id": "q2",
-          "question": "Where are the relics of Saint Nicholas kept today?",
-          "options": ["In the crypt", "In the bell tower", "In the cloister"],
-          "correctIndex": 0,
-          "explanation": "The relics rest in the crypt of the basilica."
+          "question": "In which year did the relics of Saint Nicholas arrive in Bari?",
+          "options": ["987", "1087", "1187"],
+          "correctIndex": 1,
+          "explanation": "The relics arrived in Bari on 9 May 1087."
         },
         {
           "id": "q3",
-          "question": "Which architectural style does the basilica belong to?",
-          "options": ["Gothic", "Baroque", "Romanesque"],
-          "correctIndex": 2,
-          "explanation": "The basilica is one of the first great examples of Romanesque architecture in Apulia."
+          "question": "Where did Pope Urban II place the relics in 1089?",
+          "options": ["Under the altar of the crypt", "In the bell tower", "In the cloister"],
+          "correctIndex": 0,
+          "explanation": "Pope Urban II placed the relics under the altar of the crypt, where they remain today."
         },
         {
           "id": "q4",
-          "question": "In which year did the construction of the basilica begin?",
-          "options": ["987", "1087", "1187"],
-          "correctIndex": 1,
-          "explanation": "Work began in 1087, to house the relics of the saint."
+          "question": "Which architectural style does the basilica belong to?",
+          "options": ["Gothic", "Baroque", "Romanesque"],
+          "correctIndex": 2,
+          "explanation": "The style is Romanesque, massive and sober, typical of Norman architecture."
         }
       ]
     }
