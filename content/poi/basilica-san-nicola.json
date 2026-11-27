@@ -3,16 +3,75 @@
   "version": 1,
   "geofence": { "type": "circle", "lat": 41.1299, "lng": 16.8703, "radiusMeters": 40 },
   "note": "Coordinate e raggio indicativi: da calibrare con le prove sul campo",
+  "source": { "name": "Basilica di San Nicola - sito ufficiale", "url": "https://www.basilicasannicola.it/" },
   "i18n": {
     "it": {
       "title": "Basilica di San Nicola",
-      "story": "Testo breve basato su fonti ufficiali (da scrivere).",
-      "quiz": []
+      "story": "La Basilica di San Nicola sorge nel centro storico di Bari. Fu costruita a partire dal 1087 per custodire le reliquie di san Nicola, portate a Bari da marinai baresi partiti da Myra, nell'attuale Turchia. Le reliquie sono conservate ancora oggi nella cripta. È uno dei primi grandi esempi di architettura romanica in Puglia e ha ispirato molte altre chiese della regione. Ogni anno accoglie pellegrini cattolici e ortodossi da tutto il mondo.",
+      "quiz": [
+        {
+          "id": "q1",
+          "question": "Da quale città furono portate a Bari le reliquie di san Nicola?",
+          "options": ["Gerusalemme", "Myra", "Costantinopoli"],
+          "correctIndex": 1,
+          "explanation": "Le reliquie furono portate da Myra, nell'attuale Turchia, da marinai baresi."
+        },
+        {
+          "id": "q2",
+          "question": "Dove sono conservate oggi le reliquie di san Nicola?",
+          "options": ["Nella cripta", "Nel campanile", "Nel chiostro"],
+          "correctIndex": 0,
+          "explanation": "Le reliquie riposano nella cripta della basilica."
+        },
+        {
+          "id": "q3",
+          "question": "A quale stile architettonico appartiene la basilica?",
+          "options": ["Gotico", "Barocco", "Romanico"],
+          "correctIndex": 2,
+          "explanation": "La basilica è uno dei primi grandi esempi di architettura romanica in Puglia."
+        },
+        {
+          "id": "q4",
+          "question": "In che anno iniziò la costruzione della basilica?",
+          "options": ["987", "1087", "1187"],
+          "correctIndex": 1,
+          "explanation": "I lavori iniziarono nel 1087, per ospitare le reliquie del santo."
+        }
+      ]
     },
     "en": {
       "title": "Basilica of Saint Nicholas",
-      "story": "Short text based on official sources (to be written).",
-      "quiz": []
+      "story": "The Basilica of Saint Nicholas stands in the old town of Bari. Construction began in 1087 to house the relics of Saint Nicholas, brought to Bari by sailors from Bari who set out from Myra, in present-day Turkey. The relics are still kept in the crypt today. It is one of the first great examples of Romanesque architecture in Apulia and inspired many other churches in the region. Every year it welcomes Catholic and Orthodox pilgrims from all over the world.",
+      "quiz": [
+        {
+          "id": "q1",
+          "question": "From which city were the relics of Saint Nicholas brought to Bari?",
+          "options": ["Jerusalem", "Myra", "Constantinople"],
+          "correctIndex": 1,
+          "explanation": "The relics were brought from Myra, in present-day Turkey, by sailors from Bari."
+        },
+        {
+          "id": "q2",
+          "question": "Where are the relics of Saint Nicholas kept today?",
+          "options": ["In the crypt", "In the bell tower", "In the cloister"],
+          "correctIndex": 0,
+          "explanation": "The relics rest in the crypt of the basilica."
+        },
+        {
+          "id": "q3",
+          "question": "Which architectural style does the basilica belong to?",
+          "options": ["Gothic", "Baroque", "Romanesque"],
+          "correctIndex": 2,
+          "explanation": "The basilica is one of the first great examples of Romanesque architecture in Apulia."
+        },
+        {
+          "id": "q4",
+          "question": "In which year did the construction of the basilica begin?",
+          "options": ["987", "1087", "1187"],
+          "correctIndex": 1,
+          "explanation": "Work began in 1087, to house the relics of the saint."
+        }
+      ]
     }
   },
   "mission": { "id": "m-san-nicola", "steps": ["story", "quiz"] }
