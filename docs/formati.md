@@ -140,4 +140,4 @@ Badge:
 | Storico | Leggere il racconto di tutti i luoghi |
 | Esperto | Rispondere correttamente a tutte le domande di un luogo |
 | Missione compiuta | Completare la missione di un luogo |
-| Esploratore di Bari | Completare la missione in tutti e 3 i luoghi |
+| Esploratore di Bari | Completare la missione in tutti i luoghi |
