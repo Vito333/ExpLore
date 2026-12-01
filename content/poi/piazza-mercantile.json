@@ -3,7 +3,7 @@
   "version": 1,
   "geofence": { "type": "circle", "lat": 0, "lng": 0, "radiusMeters": 40 },
   "note": "Coordinate e raggio indicativi: da calibrare con le prove sul campo",
-  "source": { "name": "BariToday", "url": "https://www.baritoday.it/social/piazza-mercantile-bari.html" },
+  "source": { "name": "BariToday", "url": "https://viaggiareinpuglia.it/fr/dettaglio-attrattore/piazza-mercantile" },
   "i18n": {
     "it": { "title": "Piazza Mercantile", "story": "", "quiz": [] },
     "en": { "title": "Mercantile Square", "story": "", "quiz": [] }

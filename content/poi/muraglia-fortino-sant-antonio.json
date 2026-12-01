@@ -3,7 +3,7 @@
   "version": 1,
   "geofence": { "type": "circle", "lat": 0, "lng": 0, "radiusMeters": 40 },
   "note": "Coordinate e raggio indicativi: da calibrare con le prove sul campo",
-  "source": { "name": "Discover Bari", "url": "https://discoverbari.it/fortino-sant-antonio-bari" },
+  "source": { "name": "Discover Bari", "url": "https://www.bari-e.it/luoghi-sconosciuti/fortino-di-s-antonio" },
   "i18n": {
     "it": { "title": "Muraglia e Fortino di Sant'Antonio", "story": "", "quiz": [] },
     "en": { "title": "Sant'Antonio Walls and Fort", "story": "", "quiz": [] }

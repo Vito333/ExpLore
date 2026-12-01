@@ -3,7 +3,7 @@
   "version": 1,
   "geofence": { "type": "circle", "lat": 0, "lng": 0, "radiusMeters": 40 },
   "note": "Coordinate e raggio indicativi: da calibrare con le prove sul campo",
-  "source": { "name": "Wikipedia", "url": "https://it.wikipedia.org/wiki/Teatro_Kursaal_Santalucia" },
+  "source": { "name": "Wikipedia", "url": "https://www.mapei.com/it/en/realta-mapei/detail/kursaal-santalucia-theatre" },
   "i18n": {
     "it": { "title": "Teatro Kursaal Santalucia", "story": "", "quiz": [] },
     "en": { "title": "Kursaal Santalucia Theatre", "story": "", "quiz": [] }
