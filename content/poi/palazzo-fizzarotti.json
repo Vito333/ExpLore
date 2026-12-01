@@ -1,0 +1,12 @@
+{
+  "id": "palazzo-fizzarotti",
+  "version": 1,
+  "geofence": { "type": "circle", "lat": 0, "lng": 0, "radiusMeters": 40 },
+  "note": "Coordinate e raggio indicativi: da calibrare con le prove sul campo",
+  "source": { "name": "Palazzo Fizzarotti", "url": "https://www.palazzofizzarotti.com" },
+  "i18n": {
+    "it": { "title": "Palazzo Fizzarotti", "story": "", "quiz": [] },
+    "en": { "title": "Fizzarotti Palace", "story": "", "quiz": [] }
+  },
+  "mission": { "id": "m-palazzo-fizzarotti", "steps": ["story", "quiz"] }
+}

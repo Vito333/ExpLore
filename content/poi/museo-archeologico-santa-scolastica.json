@@ -1,0 +1,12 @@
+{
+  "id": "museo-archeologico-santa-scolastica",
+  "version": 1,
+  "geofence": { "type": "circle", "lat": 0, "lng": 0, "radiusMeters": 40 },
+  "note": "Coordinate e raggio indicativi: da calibrare con le prove sul campo",
+  "source": { "name": "Museo Archeologico di Santa Scolastica", "url": "https://www.museoarcheologicosantascolastica.it/index.php/it" },
+  "i18n": {
+    "it": { "title": "Museo Archeologico di Santa Scolastica", "story": "", "quiz": [] },
+    "en": { "title": "Santa Scolastica Archaeological Museum", "story": "", "quiz": [] }
+  },
+  "mission": { "id": "m-museo-archeologico-santa-scolastica", "steps": ["story", "quiz"] }
+}

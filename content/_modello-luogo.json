@@ -1,0 +1,12 @@
+{
+  "id": "id-del-luogo",
+  "version": 1,
+  "geofence": { "type": "circle", "lat": 0, "lng": 0, "radiusMeters": 40 },
+  "note": "Coordinate e raggio indicativi: da calibrare con le prove sul campo",
+  "source": { "name": "", "url": "" },
+  "i18n": {
+    "it": { "title": "", "story": "", "quiz": [] },
+    "en": { "title": "", "story": "", "quiz": [] }
+  },
+  "mission": { "id": "m-id-del-luogo", "steps": ["story", "quiz"] }
+}
