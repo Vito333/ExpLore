@@ -42,3 +42,9 @@ export type Position = z.infer<typeof PositionSchema>;
 export type OutboxCommand = z.infer<typeof OutboxCommandSchema>;
 export type SyncRequest = z.infer<typeof SyncRequestSchema>;
 export type SyncResult = z.infer<typeof SyncResultSchema>;
+
+export const SyncResponseSchema = z.object({
+  results: z.array(SyncResultSchema),
+  totalPoints: z.number().int(),
+});
+export type SyncResponse = z.infer<typeof SyncResponseSchema>;
