@@ -9,11 +9,11 @@
 
 4. Bari Vecchia - fonte: https://www.italia.it/it/puglia/bari/bari-vecchia
 
-5. Piazza Mercantile - fonte: https://www.baritoday.it/social/piazza-mercantile-bari.html
+5. Piazza Mercantile - fonte: https://viaggiareinpuglia.it/fr/dettaglio-attrattore/piazza-mercantile
 
 6. Piazza del Ferrarese - fonte: https://www.italia.it/it/puglia/bari/piazza-del-ferrarese
 
-7. Muraglia e Fortino di Sant'Antonio - fonte: https://discoverbari.it/fortino-sant-antonio-bari
+7. Muraglia e Fortino di Sant'Antonio - fonte: https://www.bari-e.it/luoghi-sconosciuti/fortino-di-s-antonio
 
 8. Teatro Petruzzelli - fonte: https://www.fondazionepetruzzelli.it
 
@@ -27,9 +27,9 @@
 
 13. Museo Archeologico di Santa Scolastica - fonte: https://www.museoarcheologicosantascolastica.it/index.php/it
 
-14. Chiesa di San Marco dei Veneziani - fonte: https://it.wikipedia.org/wiki/Chiesa_di_San_Marco_dei_Veneziani
+14. Chiesa di San Marco dei Veneziani - fonte: https://catalogo.cultura.gov.it/approfondimento/puglia-provincia-bari/chiesa-san-marco-bari
 
-15. Teatro Kursaal Santalucia - fonte: https://it.wikipedia.org/wiki/Teatro_Kursaal_Santalucia
+15. Teatro Kursaal Santalucia - fonte: https://www.mapei.com/it/en/realta-mapei/detail/kursaal-santalucia-theatre
 
 ## Cosa si trova nel gioco
 - Mappa dei luoghi
