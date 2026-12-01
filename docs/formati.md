@@ -137,7 +137,8 @@ Badge:
 | Badge | Come si ottiene |
 |---|---|
 | Primo passo | Visitare il primo luogo |
-| Storico | Leggere il racconto di tutti i luoghi |
+| Curioso | Leggere il racconto di 5 luoghi |
 | Esperto | Rispondere correttamente a tutte le domande di un luogo |
 | Missione compiuta | Completare la missione di un luogo |
-| Esploratore di Bari | Completare la missione in tutti i luoghi |
+| Esploratore | Completare la missione in 5 luoghi |
+| Maestro di Bari | Completare la missione in tutti i 15 luoghi |
