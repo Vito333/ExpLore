@@ -5,8 +5,74 @@
   "note": "Coordinate e raggio indicativi: da calibrare con le prove sul campo",
   "source": { "name": "Palazzo Fizzarotti", "url": "https://www.palazzofizzarotti.com" },
   "i18n": {
-    "it": { "title": "Palazzo Fizzarotti", "story": "", "quiz": [] },
-    "en": { "title": "Fizzarotti Palace", "story": "", "quiz": [] }
+    "it": {
+      "title": "Palazzo Fizzarotti",
+      "story": "Palazzo Fizzarotti si trova in Corso Vittorio Emanuele II, a Bari, ed è considerato l'edificio più eclettico della città. Nel 1947 Giosuè Poli ne prese la gestione a nome dell'Immobiliare Pugliese, società costituita nel 1946, e negli anni delle demolizioni e ricostruzioni del quartiere Murattiano si batté per salvarlo. Nel 1989 il Ministero per i Beni Culturali lo dichiarò monumento nazionale, mettendolo al riparo dalla speculazione edilizia. Il restauro, durato circa trent'anni, ha coinvolto anche studenti dell'Università di Bari in cantieri di formazione. Oggi il palazzo ospita la Fondazione H.E.A.R.T., con residenze per artisti e ricercatori, e l'Archivio Poli.",
+      "quiz": [
+        {
+          "id": "q1",
+          "question": "In quale anno il Ministero dichiarò il palazzo monumento nazionale?",
+          "options": ["1947", "1989", "2005"],
+          "correctIndex": 1,
+          "explanation": "Nel 1989 il vincolo del Ministero per i Beni Culturali lo dichiarò monumento nazionale."
+        },
+        {
+          "id": "q2",
+          "question": "Chi prese la gestione del palazzo nel 1947 a nome dell'Immobiliare Pugliese?",
+          "options": ["Emanuele Fizzarotti", "Gioacchino Murat", "Giosuè Poli"],
+          "correctIndex": 2,
+          "explanation": "Nel 1947 Giosuè Poli prese la gestione del palazzo per conto dell'Immobiliare Pugliese."
+        },
+        {
+          "id": "q3",
+          "question": "Quale archivio ha sede nel palazzo?",
+          "options": ["L'Archivio Poli", "L'Archivio di Stato", "L'Archivio della Curia"],
+          "correctIndex": 0,
+          "explanation": "Il palazzo è sede dell'Archivio Poli, protetto dalla Soprintendenza per il suo valore storico e culturale."
+        },
+        {
+          "id": "q4",
+          "question": "Chi ha partecipato ai cantieri di restauro attraverso tirocini formativi?",
+          "options": ["Marinai", "Studenti dell'Università di Bari", "Architetti stranieri"],
+          "correctIndex": 1,
+          "explanation": "Gli studenti dell'Università di Bari hanno lavorato ai restauri in cantieri di formazione."
+        }
+      ]
+    },
+    "en": {
+      "title": "Fizzarotti Palace",
+      "story": "Fizzarotti Palace stands on Corso Vittorio Emanuele II in Bari and is regarded as the most eclectic building in the city. In 1947 Giosuè Poli took over its management on behalf of Immobiliare Pugliese, a company set up in 1946, and during the years of demolition and reconstruction in the Murat district he fought to save it. In 1989 the Ministry of Cultural Heritage declared it a national monument, protecting it from property speculation. The restoration, which lasted about thirty years, also involved students of the University of Bari in training worksites. Today the palace hosts the H.E.A.R.T. Foundation, with residencies for artists and researchers, and the Poli Archive.",
+      "quiz": [
+        {
+          "id": "q1",
+          "question": "In which year did the Ministry declare the palace a national monument?",
+          "options": ["1947", "1989", "2005"],
+          "correctIndex": 1,
+          "explanation": "In 1989 the protection order of the Ministry of Cultural Heritage declared it a national monument."
+        },
+        {
+          "id": "q2",
+          "question": "Who took over the management of the palace in 1947 on behalf of Immobiliare Pugliese?",
+          "options": ["Emanuele Fizzarotti", "Joachim Murat", "Giosuè Poli"],
+          "correctIndex": 2,
+          "explanation": "In 1947 Giosuè Poli took over the management of the palace on behalf of Immobiliare Pugliese."
+        },
+        {
+          "id": "q3",
+          "question": "Which archive is housed in the palace?",
+          "options": ["The Poli Archive", "The State Archive", "The Archive of the Curia"],
+          "correctIndex": 0,
+          "explanation": "The palace is home to the Poli Archive, protected by the Superintendency for its historical and cultural value."
+        },
+        {
+          "id": "q4",
+          "question": "Who took part in the restoration worksites through training internships?",
+          "options": ["Sailors", "Students of the University of Bari", "Foreign architects"],
+          "correctIndex": 1,
+          "explanation": "Students of the University of Bari worked on the restorations in training worksites."
+        }
+      ]
+    }
   },
   "mission": { "id": "m-palazzo-fizzarotti", "steps": ["story", "quiz"] }
 }

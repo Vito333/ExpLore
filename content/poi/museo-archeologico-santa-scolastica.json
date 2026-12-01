@@ -5,8 +5,74 @@
   "note": "Coordinate e raggio indicativi: da calibrare con le prove sul campo",
   "source": { "name": "Museo Archeologico di Santa Scolastica", "url": "https://www.museoarcheologicosantascolastica.it/index.php/it" },
   "i18n": {
-    "it": { "title": "Museo Archeologico di Santa Scolastica", "story": "", "quiz": [] },
-    "en": { "title": "Santa Scolastica Archaeological Museum", "story": "", "quiz": [] }
+    "it": {
+      "title": "Museo Archeologico di Santa Scolastica",
+      "story": "Il Museo Archeologico ha sede nell'antico monastero benedettino di Santa Scolastica e nel suo bastione cinquecentesco, all'estremità settentrionale della Città Vecchia, in via Venezia. Il monastero è citato per la prima volta in un documento del 1102, mentre la fondazione voluta dal franco Pipino nel 755 sembra leggendaria. Un restauro iniziato nel 2011 ha reso il complesso adatto a diventare museo. Il percorso archeologico guida il visitatore in un viaggio a ritroso nel tempo, dall'Ottocento, attraverso il Medioevo, fino alla Protostoria. Le sale raccontano i Peucezi, gli Iapigi e i Greci, la preistoria della Terra di Bari e gli strati archeologici nascosti sotto la Città Vecchia.",
+      "quiz": [
+        {
+          "id": "q1",
+          "question": "In quale tipo di edificio ha sede il museo?",
+          "options": ["In un castello normanno", "In un antico monastero benedettino", "In un teatro"],
+          "correctIndex": 1,
+          "explanation": "Il museo ha sede nel monastero medievale benedettino di Santa Scolastica e nel suo bastione cinquecentesco."
+        },
+        {
+          "id": "q2",
+          "question": "In che anno è iniziato il restauro che ha reso il complesso adatto a diventare museo?",
+          "options": ["2001", "2021", "2011"],
+          "correctIndex": 2,
+          "explanation": "L'opera complessa di restauro è cominciata nel 2011 ed è stata realizzata per lotti di finanziamento."
+        },
+        {
+          "id": "q3",
+          "question": "Quale popolo antico, che occupava l'attuale provincia di Bari, ha una sala dedicata?",
+          "options": ["I Peucezi", "I Romani", "I Normanni"],
+          "correctIndex": 0,
+          "explanation": "Una sala al primo piano è dedicata ai Peucezi, che in età preromana occupavano l'attuale provincia di Bari."
+        },
+        {
+          "id": "q4",
+          "question": "In quale anno è datato il primo documento che cita il monastero?",
+          "options": ["755", "1102", "1587"],
+          "correctIndex": 1,
+          "explanation": "La prima citazione è in un documento del 1102; la fondazione nel 755 voluta dal franco Pipino sembra leggendaria."
+        }
+      ]
+    },
+    "en": {
+      "title": "Archaeological Museum of Santa Scolastica",
+      "story": "The Archaeological Museum is housed in the old Benedictine monastery of Santa Scolastica and its 16th-century bastion, at the northern end of the Old Town, on via Venezia. The monastery is first mentioned in a document of 1102, while its foundation by the Frankish king Pippin in 755 seems legendary. A restoration begun in 2011 made the complex suitable to become a museum. The archaeological route takes visitors on a journey back in time, from the 19th century, through the Middle Ages, down to Protohistory. The rooms tell of the Peucetians, the Iapygians and the Greeks, the prehistory of the Bari area and the archaeological layers hidden beneath the Old Town.",
+      "quiz": [
+        {
+          "id": "q1",
+          "question": "What kind of building houses the museum?",
+          "options": ["A Norman castle", "An old Benedictine monastery", "A theatre"],
+          "correctIndex": 1,
+          "explanation": "The museum is housed in the medieval Benedictine monastery of Santa Scolastica and its 16th-century bastion."
+        },
+        {
+          "id": "q2",
+          "question": "In which year did the restoration that made the complex suitable to become a museum begin?",
+          "options": ["2001", "2021", "2011"],
+          "correctIndex": 2,
+          "explanation": "The complex restoration work began in 2011 and was carried out in funding stages."
+        },
+        {
+          "id": "q3",
+          "question": "Which ancient people, who occupied the present-day province of Bari, have a room dedicated to them?",
+          "options": ["The Peucetians", "The Romans", "The Normans"],
+          "correctIndex": 0,
+          "explanation": "A room on the first floor is dedicated to the Peucetians, who occupied the present-day province of Bari in pre-Roman times."
+        },
+        {
+          "id": "q4",
+          "question": "In which year is the first document mentioning the monastery dated?",
+          "options": ["755", "1102", "1587"],
+          "correctIndex": 1,
+          "explanation": "The first mention is in a document of 1102; the foundation in 755 by the Frankish king Pippin seems legendary."
+        }
+      ]
+    }
   },
   "mission": { "id": "m-museo-archeologico-santa-scolastica", "steps": ["story", "quiz"] }
 }

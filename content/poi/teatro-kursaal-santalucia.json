@@ -3,10 +3,76 @@
   "version": 1,
   "geofence": { "type": "circle", "lat": 0, "lng": 0, "radiusMeters": 40 },
   "note": "Coordinate e raggio indicativi: da calibrare con le prove sul campo",
-  "source": { "name": "Wikipedia", "url": "https://www.mapei.com/it/en/realta-mapei/detail/kursaal-santalucia-theatre" },
+  "source": { "name": "Mapei - scheda del progetto di restauro", "url": "https://www.mapei.com/it/en/realta-mapei/detail/kursaal-santalucia-theatre" },
   "i18n": {
-    "it": { "title": "Teatro Kursaal Santalucia", "story": "", "quiz": [] },
-    "en": { "title": "Kursaal Santalucia Theatre", "story": "", "quiz": [] }
+    "it": {
+      "title": "Teatro Kursaal Santalucia",
+      "story": "Il Kursaal Santalucia è un teatro di Bari costruito negli anni Venti del Novecento, quando la città era famosa in tutta Italia per i suoi teatri. Fu progettato da Orazio Santalucia nel 1924 in stile tardo Liberty, con affreschi e stucchi decorativi. Nel 1950 prese il nome di Kursaal Santalucia, che porta ancora oggi, e fu usato soprattutto come cinema. Dopo anni di chiusura, il teatro è stato riaperto nel 2021 grazie a un restauro.",
+      "quiz": [
+        {
+          "id": "q1",
+          "question": "Chi progettò il teatro nel 1924?",
+          "options": ["Francesco De Giglio", "Orazio Santalucia", "Luigi Santarella"],
+          "correctIndex": 1,
+          "explanation": "Il teatro fu progettato e costruito da Orazio Santalucia, che nel 1924 ne firmò il progetto."
+        },
+        {
+          "id": "q2",
+          "question": "In quale stile fu costruito il teatro?",
+          "options": ["Barocco", "Rococò", "Tardo Liberty"],
+          "correctIndex": 2,
+          "explanation": "Fu realizzato in stile tardo Liberty, con affreschi e stucchi decorativi."
+        },
+        {
+          "id": "q3",
+          "question": "Per che cosa fu usato soprattutto dopo il 1950?",
+          "options": ["Come museo", "Come cinema", "Come caserma"],
+          "correctIndex": 1,
+          "explanation": "Nel 1950 prese il nome di Kursaal Santalucia e fu usato soprattutto come cinema."
+        },
+        {
+          "id": "q4",
+          "question": "In quale anno il teatro è stato riaperto dopo il restauro?",
+          "options": ["1924", "1950", "2021"],
+          "correctIndex": 2,
+          "explanation": "Dopo anni di chiusura è stato riaperto nel 2021 grazie ai lavori di restauro."
+        }
+      ]
+    },
+    "en": {
+      "title": "Kursaal Santalucia Theatre",
+      "story": "The Kursaal Santalucia is a theatre in Bari built in the 1920s, when the city was famous across Italy for its theatres. It was designed by Orazio Santalucia in 1924 in late Liberty style, with decorative frescoes and stuccoes. In 1950 it took the name Kursaal Santalucia, which it still has today, and was used mainly as a cinema. After years of closure, the theatre was reopened in 2021 thanks to a restoration.",
+      "quiz": [
+        {
+          "id": "q1",
+          "question": "Who designed the theatre in 1924?",
+          "options": ["Francesco De Giglio", "Orazio Santalucia", "Luigi Santarella"],
+          "correctIndex": 1,
+          "explanation": "The theatre was designed and built by Orazio Santalucia, who drew up the project in 1924."
+        },
+        {
+          "id": "q2",
+          "question": "In which style was the theatre built?",
+          "options": ["Baroque", "Rococo", "Late Liberty"],
+          "correctIndex": 2,
+          "explanation": "It was built in late Liberty style, with decorative frescoes and stuccoes."
+        },
+        {
+          "id": "q3",
+          "question": "What was it mainly used for after 1950?",
+          "options": ["As a museum", "As a cinema", "As a barracks"],
+          "correctIndex": 1,
+          "explanation": "In 1950 it took the name Kursaal Santalucia and was used mainly as a cinema."
+        },
+        {
+          "id": "q4",
+          "question": "In which year was the theatre reopened after its restoration?",
+          "options": ["1924", "1950", "2021"],
+          "correctIndex": 2,
+          "explanation": "After years of closure it was reopened in 2021 thanks to restoration work."
+        }
+      ]
+    }
   },
   "mission": { "id": "m-teatro-kursaal-santalucia", "steps": ["story", "quiz"] }
 }

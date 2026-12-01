@@ -3,7 +3,7 @@
   "version": 1,
   "geofence": { "type": "circle", "lat": 0, "lng": 0, "radiusMeters": 40 },
   "note": "Coordinate e raggio indicativi: da calibrare con le prove sul campo",
-  "source": { "name": "Arcidiocesi di Bari-Bitonto", "url": "https://www.arcidiocesibaribitonto.it" },
+  "source": { "name": "Arcidiocesi di Bari-Bitonto", "url": "https://catalogo.cultura.gov.it/approfondimento/puglia-provincia-bari/cattedrale-bari" },
   "i18n": {
     "it": { "title": "Cattedrale di San Sabino", "story": "", "quiz": [] },
     "en": { "title": "Cathedral of Saint Sabinus", "story": "", "quiz": [] }

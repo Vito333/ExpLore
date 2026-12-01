@@ -5,8 +5,74 @@
   "note": "Coordinate e raggio indicativi: da calibrare con le prove sul campo",
   "source": { "name": "Comune di Bari", "url": "https://www.comune.bari.it/-/luoghi/teatro-margherita" },
   "i18n": {
-    "it": { "title": "Teatro Margherita", "story": "", "quiz": [] },
-    "en": { "title": "Margherita Theatre", "story": "", "quiz": [] }
+    "it": {
+      "title": "Teatro Margherita",
+      "story": "Il Teatro Margherita è uno dei teatri storici di Bari, nell'ansa del vecchio porto, affacciato sul lungomare. Fu costruito tra il 1912 e il 1914 su progetto dell'architetto Francesco De Giglio, con la collaborazione dell'ingegnere Luigi Santarella. Poggia su palafitte direttamente nel mare: la scelta servì ad aggirare un accordo tra il Comune e i proprietari del Teatro Petruzzelli, che vietava nuovi teatri su suolo comunale. In stile Liberty, fu il primo edificio barese in cemento armato e uno dei rarissimi esempi europei di teatro costruito sull'acqua. Riaperto nel dicembre 2018 dopo un lungo restauro, oggi è un museo di arte contemporanea.",
+      "quiz": [
+        {
+          "id": "q1",
+          "question": "Su che cosa poggia il Teatro Margherita?",
+          "options": ["Su palafitte nel mare", "Su un antico bastione", "Su una collina artificiale"],
+          "correctIndex": 0,
+          "explanation": "Il teatro fu costruito su palafitte direttamente nel mare."
+        },
+        {
+          "id": "q2",
+          "question": "Di quale stile è il Teatro Margherita?",
+          "options": ["Barocco", "Liberty", "Gotico"],
+          "correctIndex": 1,
+          "explanation": "È un raro esempio di architettura Liberty sul mare."
+        },
+        {
+          "id": "q3",
+          "question": "Perché il teatro fu costruito sull'acqua?",
+          "options": ["Per difendere il porto dai pirati", "Per avere una vista migliore", "Per aggirare un accordo che vietava nuovi teatri su suolo comunale"],
+          "correctIndex": 2,
+          "explanation": "Un accordo tra il Comune e i proprietari del Teatro Petruzzelli vietava la costruzione di nuovi teatri su suolo comunale."
+        },
+        {
+          "id": "q4",
+          "question": "Che cosa è oggi il Teatro Margherita?",
+          "options": ["Un museo di arte contemporanea", "Un cinema", "Un mercato coperto"],
+          "correctIndex": 0,
+          "explanation": "Dopo la riapertura nel dicembre 2018 è stato trasformato in un centro museale dedicato all'arte contemporanea."
+        }
+      ]
+    },
+    "en": {
+      "title": "Margherita Theatre",
+      "story": "The Margherita Theatre is one of the historic theatres of Bari, in the bend of the old port, facing the seafront. It was built between 1912 and 1914 to a design by the architect Francesco De Giglio, with the help of the engineer Luigi Santarella. It stands on stilts directly in the sea: this choice was a way around an agreement between the City and the owners of the Petruzzelli Theatre, which banned new theatres on municipal land. In Liberty style, it was the first building in Bari made of reinforced concrete and one of the very rare European examples of a theatre built on water. Reopened in December 2018 after a long restoration, it is now a contemporary art museum.",
+      "quiz": [
+        {
+          "id": "q1",
+          "question": "What does the Margherita Theatre stand on?",
+          "options": ["Stilts in the sea", "An old bastion", "An artificial hill"],
+          "correctIndex": 0,
+          "explanation": "The theatre was built on stilts directly in the sea."
+        },
+        {
+          "id": "q2",
+          "question": "Which style is the Margherita Theatre?",
+          "options": ["Baroque", "Liberty", "Gothic"],
+          "correctIndex": 1,
+          "explanation": "It is a rare example of Liberty architecture on the sea."
+        },
+        {
+          "id": "q3",
+          "question": "Why was the theatre built on the water?",
+          "options": ["To defend the port from pirates", "To get a better view", "To get around an agreement banning new theatres on municipal land"],
+          "correctIndex": 2,
+          "explanation": "An agreement between the City and the owners of the Petruzzelli Theatre banned the construction of new theatres on municipal land."
+        },
+        {
+          "id": "q4",
+          "question": "What is the Margherita Theatre today?",
+          "options": ["A contemporary art museum", "A cinema", "A covered market"],
+          "correctIndex": 0,
+          "explanation": "After reopening in December 2018 it was turned into a museum centre dedicated to contemporary art."
+        }
+      ]
+    }
   },
   "mission": { "id": "m-teatro-margherita", "steps": ["story", "quiz"] }
 }

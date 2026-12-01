@@ -5,8 +5,74 @@
   "note": "Coordinate e raggio indicativi: da calibrare con le prove sul campo",
   "source": { "name": "Ministero della Cultura", "url": "https://cultura.gov.it/luogo/palazzo-simi-centro-operativo-per-l-archeologia" },
   "i18n": {
-    "it": { "title": "Palazzo Simi", "story": "", "quiz": [] },
-    "en": { "title": "Simi Palace", "story": "", "quiz": [] }
+    "it": {
+      "title": "Palazzo Simi",
+      "story": "Palazzo Simi si trova in Strada Lamberti, nel cuore della Città Vecchia. Dal 1999 ospita il Centro operativo per l'Archeologia, diventato un punto di riferimento per la tutela e la promozione dell'archeologia a Bari e nel suo territorio. Un tempo era una delle sedi della Soprintendenza Archeologica della Puglia; oggi fa capo alla Soprintendenza Archeologia, belle arti e paesaggio per la città metropolitana di Bari. Qui è nato il progetto 'Bari sotterranea', che attraversa il sottosuolo archeologico fino al Museo archeologico di Santa Scolastica, all'estremità della Città Vecchia. Nei sotterranei del palazzo si visita un'area archeologica, e gli spazi ospitano mostre ed eventi.",
+      "quiz": [
+        {
+          "id": "q1",
+          "question": "Che cosa ospita Palazzo Simi dal 1999?",
+          "options": ["Il municipio di Bari", "Il Centro operativo per l'Archeologia", "Un teatro"],
+          "correctIndex": 1,
+          "explanation": "Dal 1999 il palazzo ospita il Centro operativo per l'Archeologia, punto di riferimento per l'archeologia a Bari."
+        },
+        {
+          "id": "q2",
+          "question": "Come si chiama il progetto nato a Palazzo Simi che attraversa il sottosuolo archeologico?",
+          "options": ["Bari sotterranea", "Bari antica", "Sotto il mare"],
+          "correctIndex": 0,
+          "explanation": "Il progetto 'Bari sotterranea' è nato proprio a Palazzo Simi."
+        },
+        {
+          "id": "q3",
+          "question": "A quale luogo arriva il percorso di 'Bari sotterranea'?",
+          "options": ["Al Castello Svevo", "Alla Basilica di San Nicola", "Al Museo archeologico di Santa Scolastica"],
+          "correctIndex": 2,
+          "explanation": "Il percorso arriva all'estremità della Città Vecchia, al Museo archeologico di Santa Scolastica."
+        },
+        {
+          "id": "q4",
+          "question": "Che cosa si può visitare nei sotterranei del palazzo?",
+          "options": ["Una cantina storica", "Un'area archeologica", "Una biblioteca"],
+          "correctIndex": 1,
+          "explanation": "Nei sotterranei di Palazzo Simi è conservata un'area archeologica che si visita con percorsi guidati."
+        }
+      ]
+    },
+    "en": {
+      "title": "Simi Palace",
+      "story": "Simi Palace stands on Strada Lamberti, in the heart of the Old Town. Since 1999 it has housed the Operational Centre for Archaeology, which has become a reference point for the protection and promotion of archaeology in Bari and its surroundings. It was once one of the seats of the Archaeological Superintendency of Apulia; today it belongs to the Superintendency for Archaeology, Fine Arts and Landscape for the metropolitan city of Bari. This is where the project 'Bari sotterranea' (Underground Bari) was born, which crosses the archaeological subsoil all the way to the Archaeological Museum of Santa Scolastica, at the edge of the Old Town. In the basement of the palace you can visit an archaeological area, and its spaces host exhibitions and events.",
+      "quiz": [
+        {
+          "id": "q1",
+          "question": "What has Simi Palace housed since 1999?",
+          "options": ["Bari's city hall", "The Operational Centre for Archaeology", "A theatre"],
+          "correctIndex": 1,
+          "explanation": "Since 1999 the palace has housed the Operational Centre for Archaeology, a reference point for archaeology in Bari."
+        },
+        {
+          "id": "q2",
+          "question": "What is the name of the project born at Simi Palace that crosses the archaeological subsoil?",
+          "options": ["Bari sotterranea (Underground Bari)", "Ancient Bari", "Under the sea"],
+          "correctIndex": 0,
+          "explanation": "The project 'Bari sotterranea' was born at Simi Palace itself."
+        },
+        {
+          "id": "q3",
+          "question": "Where does the 'Bari sotterranea' route lead?",
+          "options": ["The Swabian Castle", "The Basilica of Saint Nicholas", "The Archaeological Museum of Santa Scolastica"],
+          "correctIndex": 2,
+          "explanation": "The route reaches the edge of the Old Town, at the Archaeological Museum of Santa Scolastica."
+        },
+        {
+          "id": "q4",
+          "question": "What can you visit in the basement of the palace?",
+          "options": ["A historic wine cellar", "An archaeological area", "A library"],
+          "correctIndex": 1,
+          "explanation": "An archaeological area is preserved in the basement of Simi Palace and can be visited on guided tours."
+        }
+      ]
+    }
   },
   "mission": { "id": "m-palazzo-simi", "steps": ["story", "quiz"] }
 }

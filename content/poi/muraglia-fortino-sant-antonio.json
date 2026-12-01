@@ -3,10 +3,76 @@
   "version": 1,
   "geofence": { "type": "circle", "lat": 0, "lng": 0, "radiusMeters": 40 },
   "note": "Coordinate e raggio indicativi: da calibrare con le prove sul campo",
-  "source": { "name": "Discover Bari", "url": "https://www.bari-e.it/luoghi-sconosciuti/fortino-di-s-antonio" },
+  "source": { "name": "Bari e... giornale online", "url": "https://www.bari-e.it/luoghi-sconosciuti/fortino-di-s-antonio" },
   "i18n": {
-    "it": { "title": "Muraglia e Fortino di Sant'Antonio", "story": "", "quiz": [] },
-    "en": { "title": "Sant'Antonio Walls and Fort", "story": "", "quiz": [] }
+    "it": {
+      "title": "Muraglia e Fortino di Sant'Antonio",
+      "story": "Passeggiando sul Lungomare Imperatore Augusto o su via Venezia si nota il Fortino di Sant'Antonio, una struttura difensiva in pietra che si alza sopra le mura medievali di Bari Vecchia. Sulla datazione del nucleo originario gli storici non sono d'accordo: secondo l'archeologo Nino Lavermicocca sotto il fortino sono emerse le fondamenta di una torre normanna, forse fondata nel 1071 da Roberto il Guiscardo, mentre lo storico Beatillo ne colloca l'edificazione nel 1440, per volere di Giovanni Antonio del Balzo Orsini, il cui stemma è ancora sulla facciata. I lavori più importanti furono quelli di Carlo III di Borbone, tra il 1756 e il 1762. Fino al 1968, durante la cerimonia della Vidua Vidue, dal fortino partivano tre colpi di cannone in ricordo della liberazione dall'assedio saraceno del 1002. Oggi il piano inferiore ospita soprattutto mostre.",
+      "quiz": [
+        {
+          "id": "q1",
+          "question": "Quale sovrano eseguì i lavori di restauro più importanti del fortino, tra il 1756 e il 1762?",
+          "options": ["Roberto il Guiscardo", "Federico II", "Carlo III di Borbone"],
+          "correctIndex": 2,
+          "explanation": "Fu re Carlo III di Borbone a eseguire i restauri più importanti, ricordati anche in una lapide sulle mura."
+        },
+        {
+          "id": "q2",
+          "question": "Di chi è lo stemma, ormai corroso, che si vede sulla facciata del fortino?",
+          "options": ["Degli Svevi", "Del principe Orsini", "Della Repubblica di Venezia"],
+          "correctIndex": 1,
+          "explanation": "Sulla facciata resta lo stemma del principe di Taranto Giovanni Antonio del Balzo Orsini."
+        },
+        {
+          "id": "q3",
+          "question": "Che cosa avveniva dal fortino fino al 1968 durante la cerimonia della Vidua Vidue?",
+          "options": ["Una processione in barca", "Un lancio di lanterne", "Tre colpi di cannone"],
+          "correctIndex": 2,
+          "explanation": "Venivano sparati tre colpi di cannone per ricordare la liberazione di Bari dall'assedio saraceno del 1002."
+        },
+        {
+          "id": "q4",
+          "question": "Che cosa ospita oggi soprattutto il piano inferiore del fortino?",
+          "options": ["Una caserma", "Mostre", "Un mercato del pesce"],
+          "correctIndex": 1,
+          "explanation": "Il piano inferiore ospita per lo più mostre, mentre quello superiore è usato per incontri pubblici e matrimoni."
+        }
+      ]
+    },
+    "en": {
+      "title": "Walls and Fort of Sant'Antonio",
+      "story": "Walking along Lungomare Imperatore Augusto or via Venezia you notice the Fort of Sant'Antonio, a stone defensive structure rising above the medieval walls of Old Bari. Historians disagree about the dating of the original core: according to the archaeologist Nino Lavermicocca, the foundations of a Norman tower came to light beneath the fort, possibly founded in 1071 by Robert Guiscard, while the historian Beatillo places its construction in 1440, ordered by Giovanni Antonio del Balzo Orsini, whose coat of arms is still on the façade. The most important works were those of Charles III of Bourbon, between 1756 and 1762. Until 1968, during the Vidua Vidue ceremony, three cannon shots were fired from the fort to remember the liberation from the Saracen siege of 1002. Today the lower floor mostly hosts exhibitions.",
+      "quiz": [
+        {
+          "id": "q1",
+          "question": "Which ruler carried out the most important restoration works on the fort, between 1756 and 1762?",
+          "options": ["Robert Guiscard", "Frederick II", "Charles III of Bourbon"],
+          "correctIndex": 2,
+          "explanation": "It was King Charles III of Bourbon who carried out the most important restorations, also recorded on a plaque on the walls."
+        },
+        {
+          "id": "q2",
+          "question": "Whose coat of arms, now worn away, can be seen on the façade of the fort?",
+          "options": ["The Swabians'", "Prince Orsini's", "The Republic of Venice's"],
+          "correctIndex": 1,
+          "explanation": "The coat of arms of the Prince of Taranto, Giovanni Antonio del Balzo Orsini, remains on the façade."
+        },
+        {
+          "id": "q3",
+          "question": "What happened at the fort until 1968 during the Vidua Vidue ceremony?",
+          "options": ["A boat procession", "A lantern release", "Three cannon shots"],
+          "correctIndex": 2,
+          "explanation": "Three cannon shots were fired to remember the liberation of Bari from the Saracen siege of 1002."
+        },
+        {
+          "id": "q4",
+          "question": "What does the lower floor of the fort mostly host today?",
+          "options": ["A barracks", "Exhibitions", "A fish market"],
+          "correctIndex": 1,
+          "explanation": "The lower floor mostly hosts exhibitions, while the upper floor is used for public meetings and weddings."
+        }
+      ]
+    }
   },
   "mission": { "id": "m-muraglia-fortino-sant-antonio", "steps": ["story", "quiz"] }
 }

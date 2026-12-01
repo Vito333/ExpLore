@@ -5,8 +5,74 @@
   "note": "Coordinate e raggio indicativi: da calibrare con le prove sul campo",
   "source": { "name": "Ministero della Cultura", "url": "https://cultura.gov.it/luogo/castello-svevo-di-bari" },
   "i18n": {
-    "it": { "title": "Castello Svevo", "story": "", "quiz": [] },
-    "en": { "title": "Swabian Castle", "story": "", "quiz": [] }
+    "it": {
+      "title": "Castello Svevo",
+      "story": "Il Castello Svevo è un'imponente fortezza del XII secolo, oggi sede museale, vicina al porto e alla Cattedrale. Si attribuisce al re normanno Ruggero II e sorse nel 1131 su preesistenti strutture bizantine. Dopo l'intervento distruttivo di Guglielmo I il Malo, fu recuperato da Federico II di Svevia tra il 1233 e il 1240. Nel Cinquecento Isabella d'Aragona e la figlia Bona Sforza lo trasformarono: una possente cinta bastionata contro l'artiglieria e interni da dimora rinascimentale. Dopo il restauro, dal 2017 il primo piano è di nuovo aperto al pubblico, mentre al piano terra la Gipsoteca conserva calchi in gesso dei monumenti pugliesi, realizzati nel 1911.",
+      "quiz": [
+        {
+          "id": "q1",
+          "question": "Quale re normanno viene storicamente indicato come costruttore del castello?",
+          "options": ["Federico II", "Ruggero II", "Carlo d'Angiò"],
+          "correctIndex": 1,
+          "explanation": "Il castello è storicamente attribuito a Ruggero II e sorse nel 1131 su strutture bizantine."
+        },
+        {
+          "id": "q2",
+          "question": "Chi recuperò il castello tra il 1233 e il 1240, dopo i danni di Guglielmo I il Malo?",
+          "options": ["Federico II di Svevia", "Bona Sforza", "Ruggero II"],
+          "correctIndex": 0,
+          "explanation": "Federico II di Svevia lo recuperò tra il 1233 e il 1240: da lui prende il nome di Castello Svevo."
+        },
+        {
+          "id": "q3",
+          "question": "Chi trasformò il castello nel Cinquecento, aggiungendo una cinta bastionata?",
+          "options": ["Ruggero II", "Guglielmo I il Malo", "Isabella d'Aragona e Bona Sforza"],
+          "correctIndex": 2,
+          "explanation": "Nel XVI secolo Isabella d'Aragona e la figlia Bona Sforza lo adeguarono all'artiglieria pesante e ne fecero una dimora rinascimentale."
+        },
+        {
+          "id": "q4",
+          "question": "Che cosa è raccolto nella Gipsoteca del castello?",
+          "options": ["Calchi in gesso di monumenti pugliesi", "Dipinti rinascimentali", "Armature medievali"],
+          "correctIndex": 0,
+          "explanation": "La Gipsoteca conserva riproduzioni in gesso delle sculture dei principali monumenti e cattedrali pugliesi, realizzate nel 1911."
+        }
+      ]
+    },
+    "en": {
+      "title": "Swabian Castle",
+      "story": "The Swabian Castle is an imposing 12th-century fortress, now a museum, close to the port and the Cathedral. It is attributed to the Norman king Roger II and was built in 1131 on top of earlier Byzantine structures. After the destructive intervention of William I the Bad, it was recovered by Frederick II of Swabia between 1233 and 1240. In the 16th century Isabella of Aragon and her daughter Bona Sforza transformed it: a powerful bastioned wall against artillery and interiors in the style of a Renaissance residence. After restoration, the first floor has been open to the public again since 2017, while on the ground floor the Gipsoteca holds plaster casts of Apulian monuments, made in 1911.",
+      "quiz": [
+        {
+          "id": "q1",
+          "question": "Which Norman king is historically credited with building the castle?",
+          "options": ["Frederick II", "Roger II", "Charles of Anjou"],
+          "correctIndex": 1,
+          "explanation": "The castle is historically attributed to Roger II and was built in 1131 on Byzantine structures."
+        },
+        {
+          "id": "q2",
+          "question": "Who recovered the castle between 1233 and 1240, after the damage caused by William I the Bad?",
+          "options": ["Frederick II of Swabia", "Bona Sforza", "Roger II"],
+          "correctIndex": 0,
+          "explanation": "Frederick II of Swabia recovered it between 1233 and 1240: the castle takes its Swabian name from him."
+        },
+        {
+          "id": "q3",
+          "question": "Who transformed the castle in the 16th century, adding a bastioned wall?",
+          "options": ["Roger II", "William I the Bad", "Isabella of Aragon and Bona Sforza"],
+          "correctIndex": 2,
+          "explanation": "In the 16th century Isabella of Aragon and her daughter Bona Sforza adapted it to heavy artillery and turned it into a Renaissance residence."
+        },
+        {
+          "id": "q4",
+          "question": "What is collected in the castle's Gipsoteca?",
+          "options": ["Plaster casts of Apulian monuments", "Renaissance paintings", "Medieval armour"],
+          "correctIndex": 0,
+          "explanation": "The Gipsoteca holds plaster reproductions of the sculptures of the main Apulian monuments and cathedrals, made in 1911."
+        }
+      ]
+    }
   },
   "mission": { "id": "m-castello-svevo", "steps": ["story", "quiz"] }
 }

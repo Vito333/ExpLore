@@ -3,10 +3,76 @@
   "version": 1,
   "geofence": { "type": "circle", "lat": 0, "lng": 0, "radiusMeters": 40 },
   "note": "Coordinate e raggio indicativi: da calibrare con le prove sul campo",
-  "source": { "name": "Italia.it", "url": "https://www.italia.it/it/puglia/bari/bari-vecchia" },
+  "source": { "name": "Italia.it (portale ufficiale del turismo)", "url": "https://www.italia.it/it/puglia/bari/bari-vecchia" },
   "i18n": {
-    "it": { "title": "Bari Vecchia", "story": "", "quiz": [] },
-    "en": { "title": "Old Bari", "story": "", "quiz": [] }
+    "it": {
+      "title": "Bari Vecchia",
+      "story": "Bari Vecchia è il quartiere antico della città, detto anche quartiere San Nicola. Si trova dentro le antiche mura, nella penisola racchiusa tra i due porti. Si chiama Vecchia dall'Ottocento, per distinguerla dalla città nuova, costruita a partire dal 1813 sotto Gioacchino Murat. Ha un impianto urbanistico di epoca bizantina, con edifici che vanno dall'XI al XVII secolo. Tra i vicoli si contano circa 40 chiese e chiesette e 120 edicole votive. Qui sorgono la Basilica di San Nicola, la Cattedrale di San Sabino e il Castello, e nell'antico quartiere ebraico si trovano due antiche sinagoghe. Il quartiere è stato completamente riqualificato nel 2005.",
+      "quiz": [
+        {
+          "id": "q1",
+          "question": "Sotto quale governante fu costruita la città nuova, a partire dal 1813?",
+          "options": ["Napoleone Bonaparte", "Gioacchino Murat", "Federico II"],
+          "correctIndex": 1,
+          "explanation": "La città nuova fu costruita a partire dal 1813 sotto Gioacchino Murat, e da allora il centro antico è detto Bari Vecchia."
+        },
+        {
+          "id": "q2",
+          "question": "Di quale epoca è l'impianto urbanistico di Bari Vecchia?",
+          "options": ["Bizantina", "Romana", "Ottocentesca"],
+          "correctIndex": 0,
+          "explanation": "Il quartiere ha un impianto urbanistico di epoca bizantina, con edifici dall'XI al XVII secolo."
+        },
+        {
+          "id": "q3",
+          "question": "Circa quante chiese e chiesette si trovano nel quartiere?",
+          "options": ["12", "400", "40"],
+          "correctIndex": 2,
+          "explanation": "Tra i vicoli si trovano circa 40 chiese e chiesette, oltre a 120 edicole votive."
+        },
+        {
+          "id": "q4",
+          "question": "Quale presenza testimoniano le due antiche sinagoghe del quartiere?",
+          "options": ["Una comunità ebraica", "Una comunità veneziana", "Una comunità saracena"],
+          "correctIndex": 0,
+          "explanation": "Le sinagoghe, nell'antico quartiere ebraico, testimoniano la presenza dell'antica comunità ebraica barese."
+        }
+      ]
+    },
+    "en": {
+      "title": "Old Bari",
+      "story": "Old Bari is the ancient district of the city, also known as the San Nicola district. It lies inside the old walls, on the peninsula between the city's two ports. It has been called Old since the 19th century, to distinguish it from the new city, built from 1813 under Joachim Murat. It has a Byzantine-era urban layout, with buildings from the 11th to the 17th century. Among its alleys there are about 40 churches and chapels and 120 votive shrines. Here stand the Basilica of Saint Nicholas, the Cathedral of San Sabino and the Castle, and in the old Jewish quarter there are two ancient synagogues. The district was completely redeveloped in 2005.",
+      "quiz": [
+        {
+          "id": "q1",
+          "question": "Under which ruler was the new city built, starting in 1813?",
+          "options": ["Napoleon Bonaparte", "Joachim Murat", "Frederick II"],
+          "correctIndex": 1,
+          "explanation": "The new city was built from 1813 under Joachim Murat, and since then the ancient centre has been called Old Bari."
+        },
+        {
+          "id": "q2",
+          "question": "From which era does the urban layout of Old Bari date?",
+          "options": ["Byzantine", "Roman", "19th century"],
+          "correctIndex": 0,
+          "explanation": "The district has a Byzantine-era urban layout, with buildings from the 11th to the 17th century."
+        },
+        {
+          "id": "q3",
+          "question": "Roughly how many churches and chapels are there in the district?",
+          "options": ["12", "400", "40"],
+          "correctIndex": 2,
+          "explanation": "Among its alleys there are about 40 churches and chapels, as well as 120 votive shrines."
+        },
+        {
+          "id": "q4",
+          "question": "What do the two ancient synagogues of the district bear witness to?",
+          "options": ["A Jewish community", "A Venetian community", "A Saracen community"],
+          "correctIndex": 0,
+          "explanation": "The synagogues, in the old Jewish quarter, bear witness to the presence of the ancient Jewish community of Bari."
+        }
+      ]
+    }
   },
   "mission": { "id": "m-bari-vecchia", "steps": ["story", "quiz"] }
 }

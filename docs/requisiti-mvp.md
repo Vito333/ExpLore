@@ -3,13 +3,13 @@
 ## Luoghi scelti
 1. Basilica di San Nicola - fonte: https://www.basilicasannicola.it
 
-2. Cattedrale di San Sabino - fonte: https://www.arcidiocesibaribitonto.it
+2. Cattedrale di San Sabino - fonte: https://catalogo.cultura.gov.it/approfondimento/puglia-provincia-bari/cattedrale-bari
 
 3. Castello Svevo - fonte: https://cultura.gov.it/luogo/castello-svevo-di-bari
 
 4. Bari Vecchia - fonte: https://www.italia.it/it/puglia/bari/bari-vecchia
 
-5. Piazza Mercantile - fonte: https://viaggiareinpuglia.it/fr/dettaglio-attrattore/piazza-mercantile
+5. Piazza Mercantile - fonte: https://viaggiareinpuglia.it/it/dettaglio-attrattore/piazza-mercantile
 
 6. Piazza del Ferrarese - fonte: https://www.italia.it/it/puglia/bari/piazza-del-ferrarese
 
