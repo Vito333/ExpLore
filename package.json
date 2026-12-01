@@ -10,6 +10,7 @@
     "build": "npm run build:shared && npm run build -w apps/server && npm run build -w apps/client",
     "db:up": "docker compose up -d db",
     "stack:up": "docker compose --profile full up -d --build",
-    "stack:down": "docker compose --profile full down"
+    "stack:down": "docker compose --profile full down",
+    "validate:content": "node scripts/validate-content.mjs"
   }
 }
