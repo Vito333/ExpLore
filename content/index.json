@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "pois": [
+    { "id": "basilica-san-nicola", "file": "poi/basilica-san-nicola.json" },
+    { "id": "cattedrale-san-sabino", "file": "poi/cattedrale-san-sabino.json" },
+    { "id": "castello-svevo", "file": "poi/castello-svevo.json" },
+    { "id": "bari-vecchia", "file": "poi/bari-vecchia.json" },
+    { "id": "piazza-mercantile", "file": "poi/piazza-mercantile.json" },
+    { "id": "piazza-del-ferrarese", "file": "poi/piazza-del-ferrarese.json" },
+    { "id": "muraglia-fortino-sant-antonio", "file": "poi/muraglia-fortino-sant-antonio.json" },
+    { "id": "teatro-petruzzelli", "file": "poi/teatro-petruzzelli.json" },
+    { "id": "teatro-margherita", "file": "poi/teatro-margherita.json" },
+    { "id": "palazzo-simi", "file": "poi/palazzo-simi.json" },
+    { "id": "palazzo-fizzarotti", "file": "poi/palazzo-fizzarotti.json" },
+    { "id": "palazzo-acquedotto-pugliese", "file": "poi/palazzo-acquedotto-pugliese.json" },
+    { "id": "museo-archeologico-santa-scolastica", "file": "poi/museo-archeologico-santa-scolastica.json" },
+    { "id": "chiesa-san-marco-dei-veneziani", "file": "poi/chiesa-san-marco-dei-veneziani.json" },
+    { "id": "teatro-kursaal-santalucia", "file": "poi/teatro-kursaal-santalucia.json" }
+  ]
+}

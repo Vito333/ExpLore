@@ -1,0 +1,12 @@
+{
+  "id": "castello-svevo",
+  "version": 1,
+  "geofence": { "type": "circle", "lat": 0, "lng": 0, "radiusMeters": 40 },
+  "note": "Coordinate e raggio indicativi: da calibrare con le prove sul campo",
+  "source": { "name": "Ministero della Cultura", "url": "https://cultura.gov.it/luogo/castello-svevo-di-bari" },
+  "i18n": {
+    "it": { "title": "Castello Svevo", "story": "", "quiz": [] },
+    "en": { "title": "Swabian Castle", "story": "", "quiz": [] }
+  },
+  "mission": { "id": "m-castello-svevo", "steps": ["story", "quiz"] }
+}

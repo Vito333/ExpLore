@@ -1,0 +1,12 @@
+{
+  "id": "chiesa-san-marco-dei-veneziani",
+  "version": 1,
+  "geofence": { "type": "circle", "lat": 0, "lng": 0, "radiusMeters": 40 },
+  "note": "Coordinate e raggio indicativi: da calibrare con le prove sul campo",
+  "source": { "name": "Wikipedia", "url": "https://it.wikipedia.org/wiki/Chiesa_di_San_Marco_dei_Veneziani" },
+  "i18n": {
+    "it": { "title": "Chiesa di San Marco dei Veneziani", "story": "", "quiz": [] },
+    "en": { "title": "Church of Saint Mark of the Venetians", "story": "", "quiz": [] }
+  },
+  "mission": { "id": "m-chiesa-san-marco-dei-veneziani", "steps": ["story", "quiz"] }
+}

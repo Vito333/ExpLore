@@ -1,0 +1,12 @@
+{
+  "id": "palazzo-acquedotto-pugliese",
+  "version": 1,
+  "geofence": { "type": "circle", "lat": 0, "lng": 0, "radiusMeters": 40 },
+  "note": "Coordinate e raggio indicativi: da calibrare con le prove sul campo",
+  "source": { "name": "Ministero della Cultura", "url": "https://cultura.gov.it/luogomuseo-dell-acqua-acquedotto-pugliese" },
+  "i18n": {
+    "it": { "title": "Palazzo dell'Acquedotto Pugliese", "story": "", "quiz": [] },
+    "en": { "title": "Apulian Aqueduct Building", "story": "", "quiz": [] }
+  },
+  "mission": { "id": "m-palazzo-acquedotto-pugliese", "steps": ["story", "quiz"] }
+}

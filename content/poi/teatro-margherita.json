@@ -1,0 +1,12 @@
+{
+  "id": "teatro-margherita",
+  "version": 1,
+  "geofence": { "type": "circle", "lat": 0, "lng": 0, "radiusMeters": 40 },
+  "note": "Coordinate e raggio indicativi: da calibrare con le prove sul campo",
+  "source": { "name": "Comune di Bari", "url": "https://www.comune.bari.it/-/luoghi/teatro-margherita" },
+  "i18n": {
+    "it": { "title": "Teatro Margherita", "story": "", "quiz": [] },
+    "en": { "title": "Margherita Theatre", "story": "", "quiz": [] }
+  },
+  "mission": { "id": "m-teatro-margherita", "steps": ["story", "quiz"] }
+}
