@@ -1,7 +1,7 @@
 {
   "id": "teatro-kursaal-santalucia",
   "version": 1,
-  "geofence": { "type": "circle", "lat": 0, "lng": 0, "radiusMeters": 40 },
+  "geofence": { "type": "circle", "lat": 41.123776, "lng": 16.875750, "radiusMeters": 50 },
   "note": "Coordinate e raggio indicativi: da calibrare con le prove sul campo",
   "source": { "name": "Mapei - scheda del progetto di restauro", "url": "https://www.mapei.com/it/en/realta-mapei/detail/kursaal-santalucia-theatre" },
   "i18n": {

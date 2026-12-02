@@ -1,7 +1,7 @@
 {
   "id": "basilica-san-nicola",
   "version": 1,
-  "geofence": { "type": "circle", "lat": 41.1299, "lng": 16.8703, "radiusMeters": 40 },
+  "geofence": { "type": "circle", "lat": 41.130314, "lng": 16.870138, "radiusMeters": 45 },
   "source": { "name": "Basilica Pontificia San Nicola - sito ufficiale", "url": "https://www.basilicasannicola.it/" },
   "i18n": {
     "it": {
