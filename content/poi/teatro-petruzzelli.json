@@ -1,7 +1,7 @@
 {
   "id": "teatro-petruzzelli",
   "version": 1,
-  "geofence": { "type": "circle", "lat": 0, "lng": 0, "radiusMeters": 40 },
+  "geofence": { "type": "circle", "lat": 41.123567, "lng": 16.872838, "radiusMeters": 45 },
   "note": "Coordinate e raggio indicativi: da calibrare con le prove sul campo",
   "source": { "name": "Fondazione Petruzzelli", "url": "https://www.fondazionepetruzzelli.it/en/il-teatro" },
   "i18n": {

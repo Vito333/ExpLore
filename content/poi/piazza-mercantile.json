@@ -1,7 +1,7 @@
 {
   "id": "piazza-mercantile",
   "version": 1,
-  "geofence": { "type": "circle", "lat": 0, "lng": 0, "radiusMeters": 40 },
+  "geofence": { "type": "circle", "lat": 41.128318, "lng": 16.872209, "radiusMeters": 50 },
   "note": "Coordinate e raggio indicativi: da calibrare con le prove sul campo",
   "source": { "name": "FAI - Fondo per l'Ambiente Italiano (Fontana di Piazza Mercantile)", "url": "https://fondoambiente.it/luoghi/fontana-piazza-mercantile" },
   "i18n": {

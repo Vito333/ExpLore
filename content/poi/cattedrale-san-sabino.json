@@ -1,7 +1,7 @@
 {
   "id": "cattedrale-san-sabino",
   "version": 1,
-  "geofence": { "type": "circle", "lat": 0, "lng": 0, "radiusMeters": 40 },
+  "geofence": { "type": "circle", "lat": 41.128582, "lng": 16.868788, "radiusMeters": 50 },
   "note": "Coordinate e raggio indicativi: da calibrare con le prove sul campo",
   "source": { "name": "FAI - Fondo per l'Ambiente Italiano", "url": "https://fondoambiente.it/luoghi/cattedrale-di-san-sabino" },
   "i18n": {

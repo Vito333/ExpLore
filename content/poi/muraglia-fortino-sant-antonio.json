@@ -1,7 +1,7 @@
 {
   "id": "muraglia-fortino-sant-antonio",
   "version": 1,
-  "geofence": { "type": "circle", "lat": 0, "lng": 0, "radiusMeters": 40 },
+  "geofence": { "type": "circle", "lat": 41.128266, "lng": 16.873784, "radiusMeters": 45 },
   "note": "Coordinate e raggio indicativi: da calibrare con le prove sul campo",
   "source": { "name": "Bari e... giornale online", "url": "https://www.bari-e.it/luoghi-sconosciuti/fortino-di-s-antonio" },
   "i18n": {

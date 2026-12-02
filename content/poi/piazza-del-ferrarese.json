@@ -1,7 +1,7 @@
 {
   "id": "piazza-del-ferrarese",
   "version": 1,
-  "geofence": { "type": "circle", "lat": 0, "lng": 0, "radiusMeters": 40 },
+  "geofence": { "type": "circle", "lat": 41.126921, "lng": 16.871872, "radiusMeters": 50 },
   "note": "Coordinate e raggio indicativi: da calibrare con le prove sul campo",
   "source": { "name": "Italia.it (portale ufficiale del turismo)", "url": "https://www.italia.it/it/puglia/bari/piazza-del-ferrarese" },
   "i18n": {

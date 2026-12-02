@@ -1,7 +1,7 @@
 {
   "id": "palazzo-simi",
   "version": 1,
-  "geofence": { "type": "circle", "lat": 0, "lng": 0, "radiusMeters": 40 },
+  "geofence": { "type": "circle", "lat": 41.127432, "lng": 16.869796, "radiusMeters": 45 },
   "note": "Coordinate e raggio indicativi: da calibrare con le prove sul campo",
   "source": { "name": "Ministero della Cultura", "url": "https://cultura.gov.it/luogo/palazzo-simi-centro-operativo-per-l-archeologia" },
   "i18n": {
