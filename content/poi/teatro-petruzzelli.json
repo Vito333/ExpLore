@@ -3,10 +3,76 @@
   "version": 1,
   "geofence": { "type": "circle", "lat": 0, "lng": 0, "radiusMeters": 40 },
   "note": "Coordinate e raggio indicativi: da calibrare con le prove sul campo",
-  "source": { "name": "Fondazione Petruzzelli", "url": "https://www.fondazionepetruzzelli.it" },
+  "source": { "name": "Fondazione Petruzzelli", "url": "https://www.fondazionepetruzzelli.it/en/il-teatro" },
   "i18n": {
-    "it": { "title": "Teatro Petruzzelli", "story": "", "quiz": [] },
-    "en": { "title": "Petruzzelli Theatre", "story": "", "quiz": [] }
+    "it": {
+      "title": "Teatro Petruzzelli",
+      "story": "Il Teatro Petruzzelli sorge su Corso Cavour, nel cuore dell'Ottocento barese. Lo vollero i fratelli Onofrio e Antonio Petruzzelli, commercianti e armatori di origine triestina, su progetto del cognato, l'ingegnere barese Angelo Cicciomessere, poi Messeni. I lavori iniziarono il 23 maggio 1898 e il teatro fu inaugurato il 14 febbraio 1903 con Gli Ugonotti di Meyerbeer. È il quarto teatro italiano per dimensioni. Nella notte tra il 26 e il 27 ottobre 1991, subito dopo una rappresentazione della Norma di Bellini, un incendio doloso lo distrusse quasi del tutto. Ricostruito con denaro pubblico, nel 2009 fu riconsegnato al Comune di Bari, che ne affidò la gestione alla Fondazione lirico sinfonica Petruzzelli e Teatri di Bari.",
+      "quiz": [
+        {
+          "id": "q1",
+          "question": "Con quale opera fu inaugurato il teatro nel 1903?",
+          "options": ["Norma di Bellini", "Gli Ugonotti di Meyerbeer", "La traviata di Verdi"],
+          "correctIndex": 1,
+          "explanation": "Il 14 febbraio 1903 il teatro fu inaugurato con Gli Ugonotti di Giacomo Meyerbeer."
+        },
+        {
+          "id": "q2",
+          "question": "In che anno un incendio doloso distrusse quasi del tutto il teatro?",
+          "options": ["1891", "1981", "1991"],
+          "correctIndex": 2,
+          "explanation": "Nella notte tra il 26 e il 27 ottobre 1991 un incendio doloso distrusse quasi del tutto il teatro."
+        },
+        {
+          "id": "q3",
+          "question": "Chi volle la costruzione del teatro?",
+          "options": ["Orazio Santalucia", "Gioacchino Murat", "I fratelli Onofrio e Antonio Petruzzelli"],
+          "correctIndex": 2,
+          "explanation": "Il teatro fu voluto dai fratelli Onofrio e Antonio Petruzzelli, commercianti e armatori, che finanziarono i lavori."
+        },
+        {
+          "id": "q4",
+          "question": "Che posto occupa il Petruzzelli tra i teatri italiani per dimensioni?",
+          "options": ["Il primo", "Il quarto", "Il decimo"],
+          "correctIndex": 1,
+          "explanation": "Il Petruzzelli è il quarto teatro italiano per dimensioni."
+        }
+      ]
+    },
+    "en": {
+      "title": "Petruzzelli Theatre",
+      "story": "The Petruzzelli Theatre stands on Corso Cavour, in the 19th-century heart of Bari. It was commissioned by the brothers Onofrio and Antonio Petruzzelli, merchants and shipowners of Triestine origin, to a design by their brother-in-law, the engineer Angelo Cicciomessere from Bari, later Messeni. Work began on 23 May 1898 and the theatre opened on 14 February 1903 with Meyerbeer's Les Huguenots. It is the fourth largest theatre in Italy. On the night between 26 and 27 October 1991, right after a performance of Bellini's Norma, an arson fire almost completely destroyed it. Rebuilt with public money, it was handed back to the City of Bari in 2009, which entrusted its management to the Fondazione lirico sinfonica Petruzzelli e Teatri di Bari.",
+      "quiz": [
+        {
+          "id": "q1",
+          "question": "With which opera did the theatre open in 1903?",
+          "options": ["Bellini's Norma", "Meyerbeer's Les Huguenots", "Verdi's La traviata"],
+          "correctIndex": 1,
+          "explanation": "On 14 February 1903 the theatre opened with Giacomo Meyerbeer's Les Huguenots."
+        },
+        {
+          "id": "q2",
+          "question": "In which year did an arson fire almost completely destroy the theatre?",
+          "options": ["1891", "1981", "1991"],
+          "correctIndex": 2,
+          "explanation": "On the night between 26 and 27 October 1991 an arson fire almost completely destroyed the theatre."
+        },
+        {
+          "id": "q3",
+          "question": "Who had the theatre built?",
+          "options": ["Orazio Santalucia", "Joachim Murat", "The brothers Onofrio and Antonio Petruzzelli"],
+          "correctIndex": 2,
+          "explanation": "The theatre was commissioned by the brothers Onofrio and Antonio Petruzzelli, merchants and shipowners who financed the works."
+        },
+        {
+          "id": "q4",
+          "question": "Where does the Petruzzelli rank among Italian theatres by size?",
+          "options": ["First", "Fourth", "Tenth"],
+          "correctIndex": 1,
+          "explanation": "The Petruzzelli is the fourth largest theatre in Italy."
+        }
+      ]
+    }
   },
   "mission": { "id": "m-teatro-petruzzelli", "steps": ["story", "quiz"] }
 }

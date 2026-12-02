@@ -3,10 +3,76 @@
   "version": 1,
   "geofence": { "type": "circle", "lat": 0, "lng": 0, "radiusMeters": 40 },
   "note": "Coordinate e raggio indicativi: da calibrare con le prove sul campo",
-  "source": { "name": "Wikipedia", "url": "https://catalogo.cultura.gov.it/approfondimento/puglia-provincia-bari/chiesa-san-marco-bari" },
+  "source": { "name": "Catalogo generale dei Beni Culturali (Ministero della Cultura)", "url": "https://www.gpsmycity.com/attractions/chiesa-di-san-marco-dei-veneziani-(church-of-st-marcus-dei-veneziani)-61514.html" },
   "i18n": {
-    "it": { "title": "Chiesa di San Marco dei Veneziani", "story": "", "quiz": [] },
-    "en": { "title": "Church of Saint Mark of the Venetians", "story": "", "quiz": [] }
+    "it": {
+      "title": "Chiesa di San Marco dei Veneziani",
+      "story": "La Chiesa di San Marco dei Veneziani si trova nel centro storico di Bari ed era frequentata dai Veneziani stabiliti in città. Secondo la tradizione fu costruita intorno al 1002-1003 per celebrare la liberazione di Bari dai Saraceni da parte del doge di Venezia Pietro II Orseolo. Ricerche archeologiche recenti indicano però che sul luogo esisteva già un edificio prima di quella vittoria. La chiesa poggia su una sostruzione bizantina e la sua prima menzione documentata risale al 1187.",
+      "quiz": [
+        {
+          "id": "q1",
+          "question": "Quale comunità frequentava la chiesa?",
+          "options": ["I Genovesi", "I Veneziani", "I Pisani"],
+          "correctIndex": 1,
+          "explanation": "La chiesa era frequentata dai Veneziani stabiliti a Bari, da cui il nome."
+        },
+        {
+          "id": "q2",
+          "question": "A quale anno risale la prima menzione documentata della chiesa?",
+          "options": ["1087", "1287", "1187"],
+          "correctIndex": 2,
+          "explanation": "La prima menzione documentata della chiesa risale al 1187."
+        },
+        {
+          "id": "q3",
+          "question": "Secondo la tradizione, chi liberò Bari dai Saraceni, evento che la chiesa ricorda?",
+          "options": ["Il doge Pietro II Orseolo", "Federico II", "Gioacchino Murat"],
+          "correctIndex": 0,
+          "explanation": "Secondo la tradizione la chiesa celebra la liberazione di Bari dai Saraceni da parte del doge veneziano Pietro II Orseolo."
+        },
+        {
+          "id": "q4",
+          "question": "Su quale tipo di struttura poggia la chiesa?",
+          "options": ["Una torre normanna", "Una sostruzione bizantina", "Un tempio romano"],
+          "correctIndex": 1,
+          "explanation": "La chiesa poggia su una sostruzione bizantina."
+        }
+      ]
+    },
+    "en": {
+      "title": "Church of Saint Mark of the Venetians",
+      "story": "The Church of Saint Mark of the Venetians stands in the historic centre of Bari and was used by the Venetians who settled in the city. According to tradition it was built around 1002-1003 to celebrate the liberation of Bari from the Saracens by the Venetian doge Pietro II Orseolo. However, recent archaeological research indicates that a building already stood on the site before that victory. The church rests on a Byzantine substructure and its first documented mention dates from 1187.",
+      "quiz": [
+        {
+          "id": "q1",
+          "question": "Which community used the church?",
+          "options": ["The Genoese", "The Venetians", "The Pisans"],
+          "correctIndex": 1,
+          "explanation": "The church was used by the Venetians who settled in Bari, hence its name."
+        },
+        {
+          "id": "q2",
+          "question": "To which year does the first documented mention of the church date?",
+          "options": ["1087", "1287", "1187"],
+          "correctIndex": 2,
+          "explanation": "The first documented mention of the church dates from 1187."
+        },
+        {
+          "id": "q3",
+          "question": "According to tradition, who liberated Bari from the Saracens, the event the church commemorates?",
+          "options": ["Doge Pietro II Orseolo", "Frederick II", "Joachim Murat"],
+          "correctIndex": 0,
+          "explanation": "According to tradition the church celebrates the liberation of Bari from the Saracens by the Venetian doge Pietro II Orseolo."
+        },
+        {
+          "id": "q4",
+          "question": "What kind of structure does the church rest on?",
+          "options": ["A Norman tower", "A Byzantine substructure", "A Roman temple"],
+          "correctIndex": 1,
+          "explanation": "The church rests on a Byzantine substructure."
+        }
+      ]
+    }
   },
   "mission": { "id": "m-chiesa-san-marco-dei-veneziani", "steps": ["story", "quiz"] }
 }

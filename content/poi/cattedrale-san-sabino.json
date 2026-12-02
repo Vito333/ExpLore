@@ -3,10 +3,76 @@
   "version": 1,
   "geofence": { "type": "circle", "lat": 0, "lng": 0, "radiusMeters": 40 },
   "note": "Coordinate e raggio indicativi: da calibrare con le prove sul campo",
-  "source": { "name": "Arcidiocesi di Bari-Bitonto", "url": "https://catalogo.cultura.gov.it/approfondimento/puglia-provincia-bari/cattedrale-bari" },
+  "source": { "name": "FAI - Fondo per l'Ambiente Italiano", "url": "https://fondoambiente.it/luoghi/cattedrale-di-san-sabino" },
   "i18n": {
-    "it": { "title": "Cattedrale di San Sabino", "story": "", "quiz": [] },
-    "en": { "title": "Cathedral of Saint Sabinus", "story": "", "quiz": [] }
+    "it": {
+      "title": "Cattedrale di San Sabino",
+      "story": "La Cattedrale di San Sabino sorge in Piazza dell'Odegitria, vicino all'antica Porta Vecchia, oggi Arco Alto, la via delle orecchiette. Sotto il Duomo si conservano le rovine di una chiesa paleocristiana con un bel mosaico pavimentale: prova che esisteva una cattedrale precedente al 1034, anno in cui iniziò la costruzione di quella nuova, quando Bari era la capitale bizantina dell'Italia meridionale. Da Canosa furono portate qui le ossa di san Sabino, che divenne patrono della città. Nel 1156 Guglielmo il Malo fece radere al suolo Bari; la cattedrale fu ricostruita e nel 1233, alla presenza di Federico II, fu consacrato l'altare maggiore. Il 21 giugno, giorno del solstizio d'estate, la luce del sole si sovrappone per pochi secondi alla copia del rosone riprodotta sul pavimento.",
+      "quiz": [
+        {
+          "id": "q1",
+          "question": "Da quale città furono portate nella cattedrale le ossa di san Sabino?",
+          "options": ["Myra", "Canosa", "Venezia"],
+          "correctIndex": 1,
+          "explanation": "Le ossa di san Sabino furono traslate da Canosa, e il santo divenne patrono di Bari."
+        },
+        {
+          "id": "q2",
+          "question": "Che cosa si trova sotto il Duomo?",
+          "options": ["Una moschea saracena", "Un palazzo romano", "Le rovine di una chiesa paleocristiana con un mosaico"],
+          "correctIndex": 2,
+          "explanation": "Sotto il Duomo ci sono le rovine di una chiesa paleocristiana con un bellissimo mosaico pavimentale."
+        },
+        {
+          "id": "q3",
+          "question": "Chi era presente alla consacrazione dell'altare maggiore, nel 1233?",
+          "options": ["Ruggero II", "Federico II", "Roberto il Guiscardo"],
+          "correctIndex": 1,
+          "explanation": "Nel 1233, alla presenza di Federico II, fu consacrato l'altare maggiore della cattedrale ricostruita."
+        },
+        {
+          "id": "q4",
+          "question": "Che cosa accade nella cattedrale il 21 giugno, giorno del solstizio d'estate?",
+          "options": ["Suonano tutte le campane", "Si apre al pubblico la cripta", "La luce del sole si sovrappone alla copia del rosone sul pavimento"],
+          "correctIndex": 2,
+          "explanation": "Per pochi secondi la luce del sole si sovrappone perfettamente alla copia del rosone riprodotta sulla pavimentazione."
+        }
+      ]
+    },
+    "en": {
+      "title": "Cathedral of San Sabino",
+      "story": "The Cathedral of San Sabino stands in Piazza dell'Odegitria, near the old Porta Vecchia, today's Arco Alto, the street of the orecchiette. Beneath the Duomo lie the ruins of an early Christian church with a beautiful floor mosaic: proof that a cathedral existed before 1034, the year construction of the new one began, when Bari was the Byzantine capital of southern Italy. The bones of Saint Sabinus were brought here from Canosa, and he became the city's patron saint. In 1156 William the Bad had Bari razed to the ground; the cathedral was rebuilt and in 1233, in the presence of Frederick II, the high altar was consecrated. On 21 June, the summer solstice, the light of the sun overlaps for a few seconds with the copy of the rose window reproduced on the floor.",
+      "quiz": [
+        {
+          "id": "q1",
+          "question": "From which city were the bones of Saint Sabinus brought to the cathedral?",
+          "options": ["Myra", "Canosa", "Venice"],
+          "correctIndex": 1,
+          "explanation": "The bones of Saint Sabinus were brought from Canosa, and he became the patron saint of Bari."
+        },
+        {
+          "id": "q2",
+          "question": "What lies beneath the Duomo?",
+          "options": ["A Saracen mosque", "A Roman palace", "The ruins of an early Christian church with a mosaic"],
+          "correctIndex": 2,
+          "explanation": "Beneath the Duomo are the ruins of an early Christian church with a beautiful floor mosaic."
+        },
+        {
+          "id": "q3",
+          "question": "Who was present at the consecration of the high altar in 1233?",
+          "options": ["Roger II", "Frederick II", "Robert Guiscard"],
+          "correctIndex": 1,
+          "explanation": "In 1233, in the presence of Frederick II, the high altar of the rebuilt cathedral was consecrated."
+        },
+        {
+          "id": "q4",
+          "question": "What happens in the cathedral on 21 June, the summer solstice?",
+          "options": ["All the bells ring", "The crypt opens to the public", "The sunlight overlaps with the copy of the rose window on the floor"],
+          "correctIndex": 2,
+          "explanation": "For a few seconds the sunlight overlaps perfectly with the copy of the rose window reproduced on the floor."
+        }
+      ]
+    }
   },
   "mission": { "id": "m-cattedrale-san-sabino", "steps": ["story", "quiz"] }
 }

@@ -3,10 +3,76 @@
   "version": 1,
   "geofence": { "type": "circle", "lat": 0, "lng": 0, "radiusMeters": 40 },
   "note": "Coordinate e raggio indicativi: da calibrare con le prove sul campo",
-  "source": { "name": "BariToday", "url": "https://viaggiareinpuglia.it/it/dettaglio-attrattore/piazza-mercantile" },
+  "source": { "name": "FAI - Fondo per l'Ambiente Italiano (Fontana di Piazza Mercantile)", "url": "https://fondoambiente.it/luoghi/fontana-piazza-mercantile" },
   "i18n": {
-    "it": { "title": "Piazza Mercantile", "story": "", "quiz": [] },
-    "en": { "title": "Mercantile Square", "story": "", "quiz": [] }
+    "it": {
+      "title": "Piazza Mercantile",
+      "story": "Piazza Mercantile è una delle principali piazze della città vecchia: metteva in comunicazione la città con il mare, ospitava il mercato pubblico ed era il centro della vita pubblica e commerciale. Si trova tra Strada degli Orefici e Strada Palazzo di Città. Al centro sorge una fontana barocca del Seicento, con una vasca marmorea circolare su un gradino ottagonale e un pilastrino a quattro facce. Un tempo era sormontata da una pigna di bronzo, sparita nel dopoguerra e mai più ritrovata, e per questo è detta fontana della pigna. È anche la fontana delle quattro facce: se bevono in quattro contemporaneamente, finiscono per guardarsi in faccia. Si trova vicino all'ingresso di Casa Piccinni.",
+      "quiz": [
+        {
+          "id": "q1",
+          "question": "Come è chiamata anche la fontana di Piazza Mercantile?",
+          "options": ["Fontana dei Delfini", "Fontana del Leone", "Fontana delle quattro facce"],
+          "correctIndex": 2,
+          "explanation": "È detta delle quattro facce perché, se bevono in quattro contemporaneamente, le persone si guardano in faccia."
+        },
+        {
+          "id": "q2",
+          "question": "Che cosa sormontava in origine la fontana?",
+          "options": ["Una statua di san Nicola", "Una pigna di bronzo", "Un'aquila di pietra"],
+          "correctIndex": 1,
+          "explanation": "In origine era sormontata da una pigna di bronzo, sparita nel dopoguerra e mai più ritrovata."
+        },
+        {
+          "id": "q3",
+          "question": "In quale stile è la fontana?",
+          "options": ["Liberty", "Romanico", "Barocco"],
+          "correctIndex": 2,
+          "explanation": "È un bell'esempio di decoro urbano in stile barocco, costruito nel Seicento."
+        },
+        {
+          "id": "q4",
+          "question": "Quale funzione aveva la piazza in passato?",
+          "options": ["Cimitero della città", "Sede del mercato pubblico e centro della vita commerciale", "Campo militare"],
+          "correctIndex": 1,
+          "explanation": "La piazza metteva in comunicazione la città con il mare ed era sede del mercato pubblico e centro vitale delle attività commerciali."
+        }
+      ]
+    },
+    "en": {
+      "title": "Mercantile Square",
+      "story": "Mercantile Square is one of the main squares of the old town: it connected the city with the sea, hosted the public market and was the centre of public and commercial life. It lies between Strada degli Orefici and Strada Palazzo di Città. At its centre stands a 17th-century Baroque fountain, with a circular marble basin on an octagonal step and a four-sided pillar. It used to be topped by a bronze pine cone, which disappeared after the war and was never found again, so it is called the pine cone fountain. It is also the fountain of the four faces: if four people drink at the same time, they end up looking each other in the face. It stands near the entrance of Casa Piccinni.",
+      "quiz": [
+        {
+          "id": "q1",
+          "question": "What else is the fountain of Mercantile Square called?",
+          "options": ["Fountain of the Dolphins", "Fountain of the Lion", "Fountain of the four faces"],
+          "correctIndex": 2,
+          "explanation": "It is called the fountain of the four faces because, if four people drink at the same time, they look each other in the face."
+        },
+        {
+          "id": "q2",
+          "question": "What originally topped the fountain?",
+          "options": ["A statue of Saint Nicholas", "A bronze pine cone", "A stone eagle"],
+          "correctIndex": 1,
+          "explanation": "It was originally topped by a bronze pine cone, which disappeared after the war and was never found again."
+        },
+        {
+          "id": "q3",
+          "question": "Which style is the fountain?",
+          "options": ["Liberty", "Romanesque", "Baroque"],
+          "correctIndex": 2,
+          "explanation": "It is a fine example of Baroque urban decoration, built in the 17th century."
+        },
+        {
+          "id": "q4",
+          "question": "What function did the square have in the past?",
+          "options": ["The city cemetery", "Seat of the public market and centre of commercial life", "A military parade ground"],
+          "correctIndex": 1,
+          "explanation": "The square connected the city with the sea and was the seat of the public market and the vital centre of commercial activities."
+        }
+      ]
+    }
   },
   "mission": { "id": "m-piazza-mercantile", "steps": ["story", "quiz"] }
 }

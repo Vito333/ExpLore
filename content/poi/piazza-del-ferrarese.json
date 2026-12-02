@@ -3,10 +3,76 @@
   "version": 1,
   "geofence": { "type": "circle", "lat": 0, "lng": 0, "radiusMeters": 40 },
   "note": "Coordinate e raggio indicativi: da calibrare con le prove sul campo",
-  "source": { "name": "Italia.it", "url": "https://www.italia.it/it/puglia/bari/piazza-del-ferrarese" },
+  "source": { "name": "Italia.it (portale ufficiale del turismo)", "url": "https://www.italia.it/it/puglia/bari/piazza-del-ferrarese" },
   "i18n": {
-    "it": { "title": "Piazza del Ferrarese", "story": "", "quiz": [] },
-    "en": { "title": "Ferrarese Square", "story": "", "quiz": [] }
+    "it": {
+      "title": "Piazza del Ferrarese",
+      "story": "Piazza del Ferrarese si affaccia sul Lungomare Imperatore Augusto ed è la porta d'ingresso privilegiata alla città vecchia. A destra si trovano l'ex Mercato del pesce, costruito nel 1840, e la rampa di via Venezia, che sale verso il Fortino di Sant'Antonio. A sinistra c'è la Sala Murat, ex deposito di derrate alimentari e oggi spazio culturale dedicato alle arti contemporanee; sullo stesso lato si vedono le absidi della Chiesa Vallisa, dell'XI secolo. Sullo sfondo, con il suo orologio solare, Palazzo Starita, settecentesco, costruito sui resti di un antico Arsenale. In mezzo alla piazza uno scavo a vista mostra i solchi lasciati dai carri che entravano in città. A maggio qui si allestisce l'altare con l'effigie di san Nicola, e la statua del santo arriva dal mare a bordo di una barca.",
+      "quiz": [
+        {
+          "id": "q1",
+          "question": "In che anno fu costruito il palazzo dell'ex Mercato del pesce?",
+          "options": ["1740", "1840", "1940"],
+          "correctIndex": 1,
+          "explanation": "Il palazzo dell'ex Mercato del pesce fu costruito nel 1840."
+        },
+        {
+          "id": "q2",
+          "question": "Che cosa mostra lo scavo a vista nella zona centrale della piazza?",
+          "options": ["Un mosaico romano", "Le fondamenta di un castello", "I solchi lasciati dai carri che entravano in città"],
+          "correctIndex": 2,
+          "explanation": "Lo scavo a vista conserva una parte della pavimentazione più antica, con i solchi dei carri che entravano in città."
+        },
+        {
+          "id": "q3",
+          "question": "Che cosa è oggi la Sala Murat?",
+          "options": ["Una chiesa", "Uno spazio culturale dedicato alle arti contemporanee", "Un mercato del pesce"],
+          "correctIndex": 1,
+          "explanation": "La Sala Murat, ex deposito di derrate alimentari, è oggi un contenitore culturale dedicato alle arti contemporanee."
+        },
+        {
+          "id": "q4",
+          "question": "Sui resti di che cosa fu edificato Palazzo Starita?",
+          "options": ["Di un tempio romano", "Di una sinagoga", "Di un antico Arsenale"],
+          "correctIndex": 2,
+          "explanation": "Palazzo Starita, di impianto settecentesco, fu edificato sui resti di un antico Arsenale."
+        }
+      ]
+    },
+    "en": {
+      "title": "Ferrarese Square",
+      "story": "Ferrarese Square faces the Lungomare Imperatore Augusto and is the main gateway to the old town. On the right are the former Fish Market, built in 1840, and the ramp of via Venezia, which climbs towards the Fort of Sant'Antonio. On the left is Sala Murat, a former food warehouse and today a cultural space dedicated to contemporary arts; on the same side you can see the apses of the Vallisa Church, from the 11th century. In the background, with its sundial, stands Palazzo Starita, from the 18th century, built on the remains of an ancient Arsenal. In the middle of the square an open excavation shows the ruts left by the carts that entered the city. In May the altar with the effigy of Saint Nicholas is set up here, and the statue of the saint arrives from the sea aboard a boat.",
+      "quiz": [
+        {
+          "id": "q1",
+          "question": "In which year was the building of the former Fish Market built?",
+          "options": ["1740", "1840", "1940"],
+          "correctIndex": 1,
+          "explanation": "The building of the former Fish Market was built in 1840."
+        },
+        {
+          "id": "q2",
+          "question": "What does the open excavation in the central part of the square show?",
+          "options": ["A Roman mosaic", "The foundations of a castle", "The ruts left by the carts that entered the city"],
+          "correctIndex": 2,
+          "explanation": "The open excavation preserves part of the oldest paving, with the ruts of the carts that entered the city."
+        },
+        {
+          "id": "q3",
+          "question": "What is Sala Murat today?",
+          "options": ["A church", "A cultural space dedicated to contemporary arts", "A fish market"],
+          "correctIndex": 1,
+          "explanation": "Sala Murat, a former food warehouse, is today a cultural space dedicated to contemporary arts."
+        },
+        {
+          "id": "q4",
+          "question": "On the remains of what was Palazzo Starita built?",
+          "options": ["A Roman temple", "A synagogue", "An ancient Arsenal"],
+          "correctIndex": 2,
+          "explanation": "Palazzo Starita, from the 18th century, was built on the remains of an ancient Arsenal."
+        }
+      ]
+    }
   },
   "mission": { "id": "m-piazza-del-ferrarese", "steps": ["story", "quiz"] }
 }

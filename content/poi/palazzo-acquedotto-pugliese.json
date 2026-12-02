@@ -3,10 +3,76 @@
   "version": 1,
   "geofence": { "type": "circle", "lat": 0, "lng": 0, "radiusMeters": 40 },
   "note": "Coordinate e raggio indicativi: da calibrare con le prove sul campo",
-  "source": { "name": "Ministero della Cultura", "url": "https://cultura.gov.it/luogomuseo-dell-acqua-acquedotto-pugliese" },
+  "source": { "name": "Acquedotto Pugliese - Palazzo dell'Acqua", "url": "https://www.aqp.it/en/node/348" },
   "i18n": {
-    "it": { "title": "Palazzo dell'Acquedotto Pugliese", "story": "", "quiz": [] },
-    "en": { "title": "Apulian Aqueduct Building", "story": "", "quiz": [] }
+    "it": {
+      "title": "Palazzo dell'Acquedotto Pugliese",
+      "story": "Il Palazzo dell'Acquedotto Pugliese, detto anche Palazzo dell'Acqua, sorge nel borgo murattiano di Bari, in via Cognetti. Nel 1924 il commissario dell'Ente autonomo Acquedotto Pugliese, Gaetano Postiglione, affidò il progetto al giovane ingegnere Cesare Vittorio Brunetti, allora trentunenne. L'edificio fu costruito tra il 1925 e il 1932 in uno stile che lo stesso Brunetti definì romanico pugliese di transizione. Gli interni sono decorati e arredati da Duilio Cambellotti, con motivi che richiamano il mondo dell'acqua: per questo il palazzo è stato definito una cattedrale laica dell'acqua. Al piano terra si ripercorre la storia dell'Acquedotto, con strumenti d'epoca e un laboratorio chimico degli anni Trenta con apparecchiature originali.",
+      "quiz": [
+        {
+          "id": "q1",
+          "question": "Chi progettò il palazzo?",
+          "options": ["Duilio Cambellotti", "Cesare Vittorio Brunetti", "Gaetano Postiglione"],
+          "correctIndex": 1,
+          "explanation": "Il progetto fu affidato nel 1924 all'ingegnere Cesare Vittorio Brunetti."
+        },
+        {
+          "id": "q2",
+          "question": "Chi decorò e arredò gli interni del palazzo?",
+          "options": ["Orazio Santalucia", "Gaetano Postiglione", "Duilio Cambellotti"],
+          "correctIndex": 2,
+          "explanation": "Gli interni furono decorati e arredati da Duilio Cambellotti, con motivi legati al mondo dell'acqua."
+        },
+        {
+          "id": "q3",
+          "question": "In quale quartiere di Bari sorge il palazzo?",
+          "options": ["Bari Vecchia", "Borgo murattiano", "Carrassi"],
+          "correctIndex": 1,
+          "explanation": "Il palazzo sorge nel borgo murattiano, in via Cognetti."
+        },
+        {
+          "id": "q4",
+          "question": "Come definì lo stile del palazzo lo stesso Brunetti?",
+          "options": ["Barocco leccese", "Neoclassico", "Romanico pugliese di transizione"],
+          "correctIndex": 2,
+          "explanation": "Brunetti stesso definì il palazzo un esempio di romanico pugliese di transizione."
+        }
+      ]
+    },
+    "en": {
+      "title": "Apulian Aqueduct Building",
+      "story": "The Palazzo dell'Acquedotto Pugliese, also called Palazzo dell'Acqua, stands in the Murat district of Bari, on via Cognetti. In 1924 the commissioner of the Autonomous Body of Acquedotto Pugliese, Gaetano Postiglione, entrusted the project to the young engineer Cesare Vittorio Brunetti, then thirty-one. The building was constructed between 1925 and 1932 in a style that Brunetti himself described as transitional Apulian Romanesque. The interiors were decorated and furnished by Duilio Cambellotti, with motifs recalling the world of water: for this reason the palace has been called a secular cathedral of water. On the ground floor you can follow the history of the Aqueduct, with period instruments and a 1930s chemistry laboratory with original equipment.",
+      "quiz": [
+        {
+          "id": "q1",
+          "question": "Who designed the building?",
+          "options": ["Duilio Cambellotti", "Cesare Vittorio Brunetti", "Gaetano Postiglione"],
+          "correctIndex": 1,
+          "explanation": "The project was entrusted in 1924 to the engineer Cesare Vittorio Brunetti."
+        },
+        {
+          "id": "q2",
+          "question": "Who decorated and furnished the interiors of the building?",
+          "options": ["Orazio Santalucia", "Gaetano Postiglione", "Duilio Cambellotti"],
+          "correctIndex": 2,
+          "explanation": "The interiors were decorated and furnished by Duilio Cambellotti, with motifs linked to the world of water."
+        },
+        {
+          "id": "q3",
+          "question": "In which district of Bari does the building stand?",
+          "options": ["Old Bari", "The Murat district", "Carrassi"],
+          "correctIndex": 1,
+          "explanation": "The building stands in the Murat district, on via Cognetti."
+        },
+        {
+          "id": "q4",
+          "question": "How did Brunetti himself describe the style of the building?",
+          "options": ["Lecce Baroque", "Neoclassical", "Transitional Apulian Romanesque"],
+          "correctIndex": 2,
+          "explanation": "Brunetti himself described the building as an example of transitional Apulian Romanesque."
+        }
+      ]
+    }
   },
   "mission": { "id": "m-palazzo-acquedotto-pugliese", "steps": ["story", "quiz"] }
 }
