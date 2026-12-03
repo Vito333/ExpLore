@@ -1,0 +1,51 @@
+{
+  "version": 1,
+  "i18n": {
+    "it": {
+      "title": "Privacy e posizione",
+      "sections": [
+        {
+          "id": "position",
+          "title": "La tua posizione",
+          "body": "La posizione GPS viene utilizzata durante la sincronizzazione delle visite ai luoghi per verificarne la plausibilità e aggiornare i progressi di gioco. Il server utilizza PostGIS e applica controlli anti-abuso: la tolleranza prevista per l'imprecisione GPS è di 50 metri; inoltre, uno spostamento tra due visite che implichi una velocità superiore a 55 m/s viene considerato impossibile. Le informazioni tecniche disponibili non chiariscono se le coordinate GPS precise vengano conservate in modo permanente né per quanto tempo siano conservate."
+        },
+        {
+          "id": "data",
+          "title": "Cosa salviamo",
+          "body": "Alla registrazione vengono salvati il nickname, il nome della squadra e la data e ora del consenso. Durante il gioco il server registra le visite effettuate (con l'identificativo del luogo), gli eventi che determinano i punti (con il relativo motivo) e le operazioni già elaborate, così da gestire le sincronizzazioni senza duplicare le operazioni. Il profilo restituisce inoltre il nickname, la squadra, i punti totali, gli identificativi dei luoghi visitati e i badge calcolati. L’accesso è gestito con un token firmato dal server; nella versione descritta non sono previste password né una scadenza del token. La specifica tecnica disponibile non indica se vengano memorizzate le coordinate GPS grezze, per quanto tempo siano conservati i dati, né come siano gestiti log e copie di backup."
+        },
+        {
+          "id": "delete",
+          "title": "Cancellare i tuoi dati",
+          "body": "Puoi richiedere la cancellazione dei tuoi dati tramite la funzione di eliminazione del profilo, autenticata con il tuo token. L'implementazione descritta elimina gli eventi di punteggio, le visite, le operazioni elaborate e il record del tuo utente. Il codice disponibile non mostra la cancellazione del record della squadra né specifica come vengano gestiti eventuali log, backup o dati di posizione conservati separatamente; non possiamo quindi confermare, sulla sola base di queste informazioni, la loro eliminazione. Dopo la cancellazione del record utente, il token non consente più di accedere al profilo."
+        }
+      ],
+      "consentLabel": "Acconsento all'utilizzo della mia posizione GPS per verificare le visite e sbloccare i luoghi nell'app.",
+      "acceptButton": "Accetto",
+      "declineButton": "Non ora"
+    },
+    "en": {
+      "title": "Privacy and location",
+      "sections": [
+        {
+          "id": "position",
+          "title": "Your location",
+          "body": "GPS location is used when visits to places are synchronized, to check that visits are plausible and update game progress. The server uses PostGIS and applies anti-abuse checks: the specified GPS accuracy tolerance is 50 metres; in addition, movement between two visits that would imply a speed above 55 m/s is considered impossible. The available technical information does not clarify whether precise GPS coordinates are stored permanently or how long they are retained."
+        },
+        {
+          "id": "data",
+          "title": "What we store",
+          "body": "When you register, your nickname, team name, and the date and time of your consent are stored. During gameplay, the server records visits (using the place identifier), score events (including the reason for the points), and operations that have already been processed, so synchronization does not process the same operation more than once. Your profile also returns your nickname, team, total points, identifiers of visited places, and calculated badges. Access is handled through a server-signed token; the described version does not use passwords or set an expiry for the token. The available technical specification does not state whether raw GPS coordinates are stored, how long data is retained, or how logs and backups are handled."
+        },
+        {
+          "id": "delete",
+          "title": "Deleting your data",
+          "body": "You can request deletion of your data through the profile deletion function, authenticated with your token. The described implementation deletes score events, visits, processed operations, and your user record. The available code does not show deletion of the team record or specify how any logs, backups, or separately retained location data are handled; based on this information alone, we therefore cannot confirm that those items are deleted. Once your user record has been deleted, the token can no longer be used to access your profile."
+        }
+      ],
+      "consentLabel": "I agree to the use of my GPS location to verify visits and unlock places in the app.",
+      "acceptButton": "Accept",
+      "declineButton": "Not now"
+    }
+  }
+}
