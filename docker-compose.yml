@@ -25,9 +25,13 @@ services:
       context: .
       dockerfile: apps/server/Dockerfile
     environment:
+      AUTH_SECRET: ${AUTH_SECRET:-dev-secret-change-me}
+      CONTENT_DIR: /content/poi
       NODE_ENV: production
       PORT: "3000"
       DATABASE_URL: postgres://${POSTGRES_USER}:${POSTGRES_PASSWORD}@db:5432/${POSTGRES_DB}
+    volumes:
+      - ./content:/content:ro
     depends_on:
       db:
         condition: service_healthy
