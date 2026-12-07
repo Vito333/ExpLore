@@ -1,0 +1,26 @@
+{
+  "it": {
+    "title": "Privacy e consenso",
+    "paragraphs": [
+      "ExpLore è un gioco didattico sul patrimonio culturale di Bari, realizzato per un progetto universitario.",
+      "Quando crei l'account salviamo: soprannome (che usi per accedere), password (cifrata, non leggibile da noi), nome della squadra e data e ora del consenso. Non ti chiediamo nome reale, email o telefono. Il nome della squadra è visibile a tutti i giocatori nella classifica; il tuo soprannome non viene mostrato agli altri.",
+      "La posizione GPS viene letta solo mentre l'app è aperta e dopo il tuo consenso. Viene inviata al server soltanto per controllare che la visita a un luogo sia plausibile, e il server non la salva. Fino all'invio, resta sul tuo telefono insieme alle azioni da sincronizzare.",
+      "Durante il gioco salviamo i luoghi visitati, le risposte ai quiz, i punti ottenuti e un registro tecnico delle operazioni già elaborate, con un identificativo casuale del tuo dispositivo, per non assegnare due volte gli stessi punti.",
+      "I dati restano salvati finché non cancelli il profilo o finché il progetto non termina. Dal Profilo puoi cancellare account e dati in qualsiasi momento: vengono eliminati profilo, visite, risposte, punti e registro delle operazioni; il nome della squadra si elimina se nessun altro giocatore ne fa parte.",
+      "Se dimentichi soprannome o password non è possibile recuperarli."
+    ],
+    "consentLabel": "Ho letto l'informativa e acconsento all'uso della mia posizione GPS durante il gioco."
+  },
+  "en": {
+    "title": "Privacy and consent",
+    "paragraphs": [
+      "ExpLore is an educational game about the cultural heritage of Bari, built for a university project.",
+      "When you create an account we store: nickname (which you use to log in), password (encrypted, not readable by us), team name, and the date and time of your consent. We do not ask for your real name, email or phone number. The team name is visible to all players on the leaderboard; your nickname is not shown to other players.",
+      "Your GPS location is read only while the app is open and after your consent. It is sent to the server only to check that a visit to a place is plausible, and the server does not store it. Until it is sent, it stays on your phone together with the actions waiting to be synchronised.",
+      "During the game we store visited places, quiz answers, points earned, and a technical log of already processed operations, with a random identifier of your device, so the same points are never awarded twice.",
+      "Data is kept until you delete your profile or the project ends. From the Profile page you can delete your account and data at any time: profile, visits, answers, points and the operation log are removed; the team name is removed if no other player belongs to it.",
+      "If you forget your nickname or password they cannot be recovered."
+    ],
+    "consentLabel": "I have read this notice and consent to the use of my GPS location while playing."
+  }
+}
