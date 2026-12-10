@@ -2,6 +2,8 @@ import type { OutboxCommand, Position } from '@explore/shared';
 import { db, getMeta, setMeta } from './db';
 import { enqueue } from './outbox';
 import { SyncResponseSchema } from './protocol';
+import { nextState } from '../game/mission';
+import { getProgress, saveProgress } from '../game/progress';
 
 export type SyncStatus = 'idle' | 'offline' | 'no-session' | 'error' | 'ok';
 
@@ -35,6 +37,15 @@ export async function syncNow(): Promise<SyncStatus> {
     // acked, rejected o conflict sono esiti definitivi: il server li ha registrati
     await db.outbox.bulkDelete(parsed.data.results.map((r) => r.seq));
     await setMeta('totalPoints', parsed.data.totalPoints);
+        // l'esito finale della missione lo decide il server
+    for (const r of parsed.data.results) {
+      const c = batch.find((b) => b.seq === r.seq);
+      if (c?.type !== 'MissionCompleted') continue;
+      const poiId = String(c.payload.poiId);
+      const p = await getProgress(poiId);
+      p.state = nextState(p.state, r.outcome === 'acked' ? 'VERIFIED' : 'REJECTED');
+      await saveProgress(p);
+    }
 
     const bad = parsed.data.results.filter((r) => r.outcome !== 'acked');
     if (bad.length > 0) {

@@ -104,13 +104,12 @@ Per ogni comando il server risponde con:
 |---|---|
 | `deviceId` | Lo stesso del comando |
 | `seq` | Lo stesso del comando |
-| `outcome` | `acked`, `rejected` o `conflict` |
+| `outcome` | `acked` o `rejected` |
 | `reason` | Testo facoltativo che spiega il motivo |
 
-Significato degli esiti (da confermare con Fabio):
-- `acked`: il server ha accettato il comando.
-- `rejected`: il server lo ha rifiutato (per esempio dati non validi o posizione fuori dal geofence); `reason` spiega perché.
-- `conflict`: il comando non è compatibile con lo stato già salvato sul server (per esempio azione già registrata).
+Significato degli esiti:
+- `acked`: il server ha preso in carico il comando. Vale anche per un reinvio o un duplicato (es. visita già registrata): in quel caso `reason` lo indica, ad esempio `already-visited` o `already-answered`, e i punti non si contano due volte.
+- `rejected`: il server ha rifiutato il comando. `reason` ne spiega il motivo, ad esempio `too-far`, `implausible-speed`, `timestamp-in-future`, `timestamp-before-account`, `visit-required`, `unknown-poi`, `wrong-answer`.
 
 L'app può rimuovere un comando dall'outbox quando riceve una risposta per quella coppia (`deviceId`, `seq`).
 
