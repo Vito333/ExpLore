@@ -159,6 +159,33 @@ function validatePrivacy() {
   }
 }
 
+function validateChallenges() {
+  const w0 = 'content/challenges.json';
+  const path = join(contentDir, 'challenges.json');
+  if (!existsSync(path)) { err(w0, 'file mancante'); return; }
+  const c = readJson(path, w0);
+  if (!c) return;
+  if (!Array.isArray(c.challenges) || c.challenges.length === 0) {
+    err(w0, 'challenges deve essere un elenco non vuoto');
+    return;
+  }
+  const ids = new Set();
+  c.challenges.forEach((ch, i) => {
+    const w = `${w0}, sfida ${i + 1}`;
+    if (!isText(ch.id)) err(w, 'id mancante');
+    else if (ids.has(ch.id)) err(w, `id duplicato "${ch.id}"`);
+    else ids.add(ch.id);
+    if (!isText(ch.type)) err(w, 'type mancante');
+    if (!Number.isInteger(ch.target) || ch.target < 1) err(w, 'target deve essere un intero >= 1');
+    if (!Number.isInteger(ch.bonusPoints) || ch.bonusPoints < 1) err(w, 'bonusPoints deve essere un intero >= 1');
+    for (const lang of LANGS) {
+      const t = ch.i18n?.[lang];
+      if (!t || !isText(t.title) || !isText(t.description)) err(w, `testi [${lang}] mancanti`);
+      else if (t.description.trim() === '...') err(w, `descrizione [${lang}] ancora segnaposto`);
+    }
+  });
+}
+
 const index = readJson(join(contentDir, 'index.json'), 'content/index.json');
 const status = [];
 
@@ -203,6 +230,7 @@ if (index) {
 }
 
 if (!solo) validatePrivacy();
+if (!solo) validateChallenges();
 
 warnings.forEach((w) => console.log(`AVVISO  ${w}`));
 errors.forEach((e) => console.log(`ERRORE  ${e}`));

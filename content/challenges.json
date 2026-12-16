@@ -1,0 +1,20 @@
+{
+  "challenges": [
+    {
+      "id": "esploratori-di-bari",
+      "type": "team-visited",
+      "target": 8,
+      "bonusPoints": 50,
+      "i18n": {
+        "it": {
+          "title": "Esploratori di Bari",
+          "description": "Visitate insieme almeno 8 luoghi diversi di Bari, anche con giocatori diversi della squadra. Quando la squadra raggiunge l'obiettivo ottiene 50 punti bonus, una sola volta."
+        },
+        "en": {
+          "title": "Explorers of Bari",
+          "description": "Visit at least 8 different places in Bari together, even with different players of the team. When the team reaches the goal it earns 50 bonus points, once only."
+        }
+      }
+    }
+  ]
+}
