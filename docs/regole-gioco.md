@@ -39,6 +39,14 @@ Il massimo di un luogo dipende dalle sue domande. Esempio: un luogo con 3 domand
 | Esploratore | Completare la missione in 5 luoghi |
 | Maestro di Bari | Completare la missione in tutti i 15 luoghi |
 
+## Sfide di squadra
+
+La sfida «Esploratori di Bari» premia la squadra che visita insieme almeno 8 luoghi diversi, anche con giocatori diversi: quando l'obiettivo viene raggiunto, la squadra ottiene 50 punti bonus.
+
+- Il bonus si assegna una sola volta per squadra.
+- Se più azioni raggiungono l'obiettivo quasi insieme, conta l'ordine in cui il server le riceve ed elabora.
+- Il bonus lo calcola solo il server, come tutti i punti.
+
 ## Classifica
 Le squadre sono ordinate per punteggio totale.
 
