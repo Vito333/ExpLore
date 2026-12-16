@@ -145,31 +145,17 @@ function checkEntry(entry) {
 }
 
 function validatePrivacy() {
-  const path = join(contentDir, 'privacy.json');
-  if (!existsSync(path)) return;
-  const p = readJson(path, 'content/privacy.json');
+  const w0 = 'content/legal/privacy.json';
+  const path = join(contentDir, 'legal', 'privacy.json');
+  if (!existsSync(path)) { err(w0, 'file mancante'); return; }
+  const p = readJson(path, w0);
   if (!p) return;
-  const w0 = 'content/privacy.json';
-  const sectionIds = {};
   for (const lang of LANGS) {
-    const t = p.i18n?.[lang];
-    const w = `${w0} [${lang}]`;
+    const t = p[lang]; const w = `${w0} [${lang}]`;
     if (!t) { err(w, 'lingua mancante'); continue; }
-    for (const k of ['title', 'consentLabel', 'acceptButton', 'declineButton']) {
-      if (!isText(t[k])) err(w, `${k} mancante`);
-    }
-    if (!Array.isArray(t.sections) || t.sections.length === 0) {
-      err(w, 'sections deve essere un elenco non vuoto');
-      continue;
-    }
-    sectionIds[lang] = t.sections.map((s) => s.id);
-    t.sections.forEach((s, i) => {
-      if (!isText(s.id) || !isText(s.title) || !isText(s.body)) err(w, `sezione ${i + 1} incompleta`);
-      else if (s.body.trim() === '...') err(w, `sezione "${s.id}" ha ancora il testo segnaposto`);
-    });
-  }
-  if (sectionIds.it && sectionIds.en && JSON.stringify(sectionIds.it) !== JSON.stringify(sectionIds.en)) {
-    err(w0, 'le sezioni (id e ordine) sono diverse tra it e en');
+    if (!isText(t.title)) err(w, 'title mancante');
+    if (!isText(t.consentLabel)) err(w, 'consentLabel mancante');
+    if (!Array.isArray(t.paragraphs) || t.paragraphs.length === 0 || !t.paragraphs.every(isText)) err(w, 'paragraphs non valido');
   }
 }
 
