@@ -1,26 +1,30 @@
 {
   "it": {
-    "title": "Privacy e consenso",
+    "title": "Privacy e posizione",
+    "consentLabel": "Accetto l'uso della mia posizione e il trattamento dei dati descritti in questa informativa.",
     "paragraphs": [
-      "ExpLore è un gioco didattico sul patrimonio culturale di Bari, realizzato per un progetto universitario.",
-      "Quando crei l'account salviamo: soprannome (che usi per accedere), password (cifrata, non leggibile da noi), nome della squadra e data e ora del consenso. Non ti chiediamo nome reale, email o telefono. Il nome della squadra è visibile a tutti i giocatori nella classifica; il tuo soprannome non viene mostrato agli altri.",
-      "La posizione GPS viene letta solo mentre l'app è aperta e dopo il tuo consenso. Viene inviata al server soltanto per controllare che la visita a un luogo sia plausibile, e il server non la salva. Fino all'invio, resta sul tuo telefono insieme alle azioni da sincronizzare.",
-      "Durante il gioco salviamo i luoghi visitati, le risposte ai quiz, i punti ottenuti e un registro tecnico delle operazioni già elaborate, con un identificativo casuale del tuo dispositivo, per non assegnare due volte gli stessi punti.",
-      "I dati restano salvati finché non cancelli il profilo o finché il progetto non termina. Dal Profilo puoi cancellare account e dati in qualsiasi momento: vengono eliminati profilo, visite, risposte, punti e registro delle operazioni; il nome della squadra si elimina se nessun altro giocatore ne fa parte.",
-      "Se dimentichi soprannome o password non è possibile recuperarli."
-    ],
-    "consentLabel": "Ho letto l'informativa e acconsento all'uso della mia posizione GPS durante il gioco."
+      "Usiamo la tua posizione solo per capire se ti trovi nell'area di un luogo e sbloccarlo. Per creare il profilo devi dare il consenso all'uso della posizione e al trattamento dei dati descritti qui.",
+      "La posizione viene inviata al server solo per calcolare la distanza dal luogo e non viene salvata. Sul tuo telefono resta nella coda delle azioni da inviare solo finché il server non risponde: poi viene cancellata.",
+      "Quando ti registri salviamo il tuo nickname, il nome della squadra, la data del consenso e la tua password. Non ti chiediamo nome, cognome o email: scegli un nickname che non riveli la tua identità.",
+      "La password non viene salvata in chiaro: sul server resta solo un'impronta non reversibile, da cui non è possibile risalire alla password. Lo stesso vale per il codice di recupero.",
+      "Alla registrazione ricevi anche un codice di recupero, che ti viene mostrato una sola volta: conservalo in un posto sicuro. Non usiamo email, quindi se perdi sia la password sia il codice di recupero il tuo profilo non si può recuperare.",
+      "Mentre giochi salviamo i luoghi che hai visitato con la data e l'ora della visita, i punti che hai guadagnato e le azioni già elaborate, insieme a un identificatore del tuo dispositivo, per non assegnarti due volte gli stessi punti. Il nome della squadra e i punti possono comparire nella classifica. Il nostro server web non scrive un registro degli accessi.",
+      "Puoi cancellare il tuo profilo e i tuoi dati in qualsiasi momento dal tab Profilo dell'app, con il pulsante «Cancella i miei dati»: servono una connessione a internet e l'accesso effettuato. Vengono eliminati il nickname, la password, i punti, i luoghi visitati e le azioni registrate a tuo nome, compreso l'identificatore del dispositivo, e anche i dati salvati sul telefono. Il nome della squadra non viene eliminato, perché è condiviso con gli altri giocatori.",
+      "Finché non cancelli il profilo, i tuoi dati restano nel sistema."
+    ]
   },
   "en": {
-    "title": "Privacy and consent",
+    "title": "Privacy and location",
+    "consentLabel": "I agree to the use of my location and to the processing of the data described in this notice.",
     "paragraphs": [
-      "ExpLore is an educational game about the cultural heritage of Bari, built for a university project.",
-      "When you create an account we store: nickname (which you use to log in), password (encrypted, not readable by us), team name, and the date and time of your consent. We do not ask for your real name, email or phone number. The team name is visible to all players on the leaderboard; your nickname is not shown to other players.",
-      "Your GPS location is read only while the app is open and after your consent. It is sent to the server only to check that a visit to a place is plausible, and the server does not store it. Until it is sent, it stays on your phone together with the actions waiting to be synchronised.",
-      "During the game we store visited places, quiz answers, points earned, and a technical log of already processed operations, with a random identifier of your device, so the same points are never awarded twice.",
-      "Data is kept until you delete your profile or the project ends. From the Profile page you can delete your account and data at any time: profile, visits, answers, points and the operation log are removed; the team name is removed if no other player belongs to it.",
-      "If you forget your nickname or password they cannot be recovered."
-    ],
-    "consentLabel": "I have read this notice and consent to the use of my GPS location while playing."
+      "We use your location only to check whether you are inside the area of a place and unlock it. To create your profile you must give your consent to the use of your location and to the processing of the data described here.",
+      "Your location is sent to the server only to calculate the distance from the place and is not stored. On your phone it stays in the queue of actions to be sent only until the server replies: then it is deleted.",
+      "When you register we store your nickname, your team name, the date of your consent and your password. We do not ask for your name, surname or email: choose a nickname that does not reveal your identity.",
+      "Your password is not stored in plain text: only an irreversible fingerprint remains on the server, from which it is not possible to recover the password. The same applies to the recovery code.",
+      "At registration you also receive a recovery code, which is shown only once: keep it somewhere safe. We do not use email, so if you lose both your password and your recovery code, your profile cannot be recovered.",
+      "While you play we store the places you have visited with the date and time of the visit, the points you have earned and the actions already processed, together with an identifier of your device, so that you are never given the same points twice. Your team name and points may appear in the leaderboard. Our web server does not write an access log.",
+      "You can delete your profile and your data at any time from the Profile tab of the app, with the «Cancella i miei dati» (Delete my data) button: you need an internet connection and to be logged in. Your nickname, password, points, visited places and the actions recorded in your name are deleted, including the device identifier, as well as the data saved on your phone. The team name is not deleted, because it is shared with the other players.",
+      "Until you delete your profile, your data remains in the system."
+    ]
   }
 }
