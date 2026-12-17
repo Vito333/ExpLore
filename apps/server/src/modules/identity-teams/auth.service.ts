@@ -1,5 +1,18 @@
 import { Injectable } from '@nestjs/common';
-import { createHmac, timingSafeEqual } from 'node:crypto';
+import { createHmac, randomBytes, scryptSync, timingSafeEqual } from 'node:crypto';
+
+export const hashSecret = (s: string) => {
+  const salt = randomBytes(16);
+  return `${salt.toString('hex')}:${scryptSync(s, salt, 64).toString('hex')}`;
+};
+export const verifySecret = (s: string, stored: string) => {
+  const [salt, h] = stored.split(':');
+  return timingSafeEqual(scryptSync(s, Buffer.from(salt, 'hex'), 64), Buffer.from(h, 'hex'));
+};
+const ALPHABET = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';   // 32 simboli, senza I e O
+export const newRecoveryCode = () =>
+  [...randomBytes(16)].map((b) => ALPHABET[b % 32]).join('').match(/.{4}/g)!.join('-');
+export const normalizeCode = (c: string) => c.toUpperCase().replace(/[^A-Z0-9]/g, '');
 
 @Injectable()
 export class AuthService {
@@ -10,16 +23,15 @@ export class AuthService {
   }
 
   sign(userId: string): string {
-    return `${userId}.${this.mac(userId)}`;
+    const iat = Date.now();
+    return `${userId}.${iat}.${this.mac(`${userId}.${iat}`)}`;
   }
-
-  verify(token: string): string | null {
-    const i = token.indexOf('.');
-    if (i < 0) return null;
-    const userId = token.slice(0, i);
-    const given = Buffer.from(token.slice(i + 1));
-    const expected = Buffer.from(this.mac(userId));
+  verify(token: string): { userId: string; iat: number } | null {
+    const [userId, iat, sig] = token.split('.');
+    if (!userId || !iat || !sig) return null;
+    const given = Buffer.from(sig);
+    const expected = Buffer.from(this.mac(`${userId}.${iat}`));
     if (given.length !== expected.length || !timingSafeEqual(given, expected)) return null;
-    return userId;
+    return { userId, iat: Number(iat) };
   }
 }
