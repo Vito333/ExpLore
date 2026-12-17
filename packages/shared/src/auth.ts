@@ -2,7 +2,7 @@ import { z } from 'zod';
 
 export const RegisterSchema = z.object({
   nickname: z.string().trim().min(2).max(30),
-  password: z.string().min(8).max(100).optional(),
+  password: z.string().min(8).max(100),
   teamName: z.string().trim().min(2).max(30),
   consent: z.literal(true),
 });

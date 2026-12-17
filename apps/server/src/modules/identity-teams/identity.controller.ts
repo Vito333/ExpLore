@@ -1,20 +1,48 @@
 import {
   BadRequestException,
   Body,
+  ConflictException,
   Controller,
   Delete,
   Get,
+  HttpException,
+  HttpStatus,
   Inject,
   Post,
   Req,
+  UnauthorizedException,
   UseGuards,
 } from '@nestjs/common';
 import { Pool } from 'pg';
-import { RegisterSchema } from '@explore/shared';
+import { LoginSchema, RecoverSchema, RegisterSchema } from '@explore/shared';
 import { PG_POOL } from '../repository/database.module';
 import { withTransaction } from '../repository/transaction';
-import { AuthService } from './auth.service';
+import {
+  AuthService,
+  hashSecret,
+  newRecoveryCode,
+  normalizeCode,
+  verifySecret,
+} from './auth.service';
 import { AuthGuard } from './auth.guard';
+
+const MAX_FAILED_ATTEMPTS = 5; // al quinto errore l'account si blocca
+const LOCK_MINUTES = 15;
+const INVALID_CREDENTIALS = 'Credenziali non valide';
+
+// Hash "finto": serve a fare comunque un confronto quando il nickname non esiste,
+// così il tempo di risposta è lo stesso e non rivela se il nickname c'è.
+const DUMMY_HASH = hashSecret('password-finta-per-pareggiare-i-tempi');
+
+interface AuthRow {
+  id: string;
+  password_hash: string | null;
+  recovery_hash: string | null;
+  locked_until: Date | null;
+}
+
+const isUniqueViolation = (err: unknown): boolean =>
+  typeof err === 'object' && err !== null && (err as { code?: string }).code === '23505';
 
 @Controller()
 export class IdentityController {
@@ -23,28 +51,115 @@ export class IdentityController {
     private readonly auth: AuthService,
   ) {}
 
+  private async findForAuth(nickname: string): Promise<AuthRow | undefined> {
+    const r = await this.pool.query<AuthRow>(
+      `SELECT id, password_hash, recovery_hash, locked_until
+       FROM users WHERE lower(nickname) = lower($1)`,
+      [nickname],
+    );
+    return r.rows[0];
+  }
+
+  private assertNotLocked(user: AuthRow | undefined): void {
+    if (user?.locked_until && user.locked_until.getTime() > Date.now()) {
+      throw new HttpException('Troppi tentativi, riprova più tardi', HttpStatus.TOO_MANY_REQUESTS);
+    }
+  }
+
+  // Conta l'errore; al quinto imposta il blocco e riparte da zero.
+  private async registerFailure(userId: string): Promise<void> {
+    await this.pool.query(
+      `UPDATE users SET
+         failed_attempts = CASE WHEN failed_attempts + 1 >= $2::int
+                                THEN 0 ELSE failed_attempts + 1 END,
+         locked_until    = CASE WHEN failed_attempts + 1 >= $2::int
+                                THEN now() + make_interval(mins => $3::int)
+                                ELSE locked_until END
+       WHERE id = $1`,
+      [userId, MAX_FAILED_ATTEMPTS, LOCK_MINUTES],
+    );
+  }
+
   @Post('auth/register')
   async register(@Body() body: unknown) {
     const parsed = RegisterSchema.safeParse(body);
     if (!parsed.success) throw new BadRequestException(parsed.error.flatten());
-    const { nickname, teamName } = parsed.data;
+    const { nickname, password, teamName } = parsed.data;
 
-    const userId = await withTransaction(this.pool, async (db) => {
-      const team = await db.query<{ id: string }>(
-        `INSERT INTO teams (name) VALUES ($1)
-         ON CONFLICT (name) DO UPDATE SET name = EXCLUDED.name
-         RETURNING id`,
-        [teamName],
-      );
-      const user = await db.query<{ id: string }>(
-        `INSERT INTO users (nickname, team_id, consent_at)
-         VALUES ($1, $2, now()) RETURNING id`,
-        [nickname, team.rows[0].id],
-      );
-      return user.rows[0].id;
-    });
+    const recoveryCode = newRecoveryCode();
+    const passwordHash = hashSecret(password);
+    const recoveryHash = hashSecret(normalizeCode(recoveryCode));
 
-    return { token: this.auth.sign(userId), userId };
+    let userId: string;
+    try {
+      userId = await withTransaction(this.pool, async (db) => {
+        const team = await db.query<{ id: string }>(
+          `INSERT INTO teams (name) VALUES ($1)
+           ON CONFLICT (name) DO UPDATE SET name = EXCLUDED.name
+           RETURNING id`,
+          [teamName],
+        );
+        const user = await db.query<{ id: string }>(
+          `INSERT INTO users (nickname, team_id, consent_at, password_hash, recovery_hash)
+           VALUES ($1, $2, now(), $3, $4) RETURNING id`,
+          [nickname, team.rows[0].id, passwordHash, recoveryHash],
+        );
+        return user.rows[0].id;
+      });
+    } catch (err) {
+      if (isUniqueViolation(err)) throw new ConflictException('Nickname già in uso');
+      throw err;
+    }
+
+    return { token: this.auth.sign(userId), userId, recoveryCode };
+  }
+
+  @Post('auth/login')
+  async login(@Body() body: unknown) {
+    const parsed = LoginSchema.safeParse(body);
+    if (!parsed.success) throw new BadRequestException(parsed.error.flatten());
+    const { nickname, password } = parsed.data;
+
+    const user = await this.findForAuth(nickname);
+    this.assertNotLocked(user);
+
+    // Il confronto si fa sempre, anche se l'utente non esiste (hash finto).
+    const ok = verifySecret(password, user?.password_hash ?? DUMMY_HASH);
+    if (!user || !user.password_hash || !ok) {
+      if (user) await this.registerFailure(user.id);
+      throw new UnauthorizedException(INVALID_CREDENTIALS);
+    }
+
+    await this.pool.query(
+      'UPDATE users SET failed_attempts = 0, locked_until = NULL WHERE id = $1',
+      [user.id],
+    );
+    return { token: this.auth.sign(user.id), userId: user.id };
+  }
+
+  @Post('auth/recover')
+  async recover(@Body() body: unknown) {
+    const parsed = RecoverSchema.safeParse(body);
+    if (!parsed.success) throw new BadRequestException(parsed.error.flatten());
+    const { nickname, recoveryCode, newPassword } = parsed.data;
+
+    const user = await this.findForAuth(nickname);
+    this.assertNotLocked(user);
+
+    const ok = verifySecret(normalizeCode(recoveryCode), user?.recovery_hash ?? DUMMY_HASH);
+    if (!user || !user.recovery_hash || !ok) {
+      if (user) await this.registerFailure(user.id);
+      throw new UnauthorizedException(INVALID_CREDENTIALS);
+    }
+
+    const newCode = newRecoveryCode();
+    await this.pool.query(
+      `UPDATE users SET password_hash = $2, recovery_hash = $3,
+                        failed_attempts = 0, locked_until = NULL
+       WHERE id = $1`,
+      [user.id, hashSecret(newPassword), hashSecret(normalizeCode(newCode))],
+    );
+    return { token: this.auth.sign(user.id), userId: user.id, recoveryCode: newCode };
   }
 
   @Get('me')
