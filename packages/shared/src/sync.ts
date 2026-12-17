@@ -27,9 +27,10 @@ export const OutboxCommandSchema = z.object({
 
 export const SyncRequestSchema = z.object({
   commands: z.array(OutboxCommandSchema).max(200),
+  sentAt: z.string().datetime().optional()
 });
 
-export const SyncOutcomeSchema = z.enum(['acked', 'rejected', 'conflict']);
+export const SyncOutcomeSchema = z.enum(['acked', 'rejected']);
 
 export const SyncResultSchema = z.object({
   deviceId: z.string(),
