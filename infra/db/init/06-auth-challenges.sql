@@ -1,8 +1,3 @@
-ALTER TABLE users
-  ADD COLUMN IF NOT EXISTS password_hash text,
-  ADD COLUMN IF NOT EXISTS recovery_hash text,
-  ADD COLUMN IF NOT EXISTS failed_attempts integer NOT NULL DEFAULT 0,
-  ADD COLUMN IF NOT EXISTS locked_until timestamptz;
 CREATE UNIQUE INDEX IF NOT EXISTS users_nickname_lower_uq ON users (lower(nickname));
 CREATE TABLE IF NOT EXISTS team_challenges_done (
   team_id uuid NOT NULL REFERENCES teams(id) ON DELETE CASCADE,
