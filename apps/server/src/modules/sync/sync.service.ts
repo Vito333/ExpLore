@@ -221,6 +221,7 @@ export class SyncService {
     );
     if (ins.rowCount === 0) return ok('already-visited');
     await this.award(db, userId, `visit:${poiId}`, SCORE_RULES.visit);
+    await this.checkTeamChallenges(db, userId);
     return ok();
   }
 
@@ -263,5 +264,36 @@ export class SyncService {
     if (this.content.getPoi(poiId)?.mission.id !== missionId) return no('unknown-mission');
     await this.award(db, userId, `mission:${missionId}`, SCORE_RULES.mission);
     return ok();
+  }
+
+  private async checkTeamChallenges(db: PoolClient, userId: string) {
+    const userRes = await db.query<{ team_id: string | null }>(
+      `SELECT team_id FROM users WHERE id = $1`,
+      [userId],
+    );
+    const teamId = userRes.rows[0]?.team_id;
+    if (!teamId) return; // l'utente non ha una squadra
+
+    await db.query(`SELECT pg_advisory_xact_lock(hashtext($1))`, [teamId]);
+
+    const { rows } = await db.query<{ n: number }>(
+      `SELECT count(DISTINCT v.poi_id)::int AS n
+        FROM visits v
+        JOIN users u ON u.id = v.user_id
+        WHERE u.team_id = $1`,
+      [teamId],
+    );
+    const visitedCount = rows[0].n;
+
+    for (const challenge of this.content.getChallenges()) {
+      if (visitedCount >= challenge.target) {
+        await db.query(
+          `INSERT INTO team_challenges_done (team_id, challenge_id, completed_by, points)
+            VALUES ($1, $2, $3, $4)
+            ON CONFLICT DO NOTHING`,
+          [teamId, challenge.id, userId, challenge.bonusPoints],
+        );
+      }
+    }
   }
 }
