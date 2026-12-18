@@ -6,7 +6,7 @@ DEV="dev-smoke-$RANDOM"
 H='Content-Type: application/json'
 
 TOKEN=$(curl -s -X POST "$BASE/auth/register" -H "$H" \
-  -d '{"nickname":"prova","teamName":"squadra-test","consent":true}' \
+  -d '{"nickname":"prova","teamName":"squadra-test","consent":true, "password":"password-sicura-123"}' \
   | sed -E 's/.*"token":"([^"]+)".*/\1/')
 echo "token: ${TOKEN:0:20}..."
 

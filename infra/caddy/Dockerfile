@@ -7,6 +7,7 @@ COPY apps/client/package.json apps/client/
 RUN npm ci -w apps/client -w packages/shared
 COPY packages/shared packages/shared
 COPY apps/client apps/client
+COPY content content
 RUN npm run build -w packages/shared && npm run build -w apps/client
 
 FROM caddy:2-alpine
