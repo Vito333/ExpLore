@@ -1,5 +1,6 @@
+import { z } from 'zod';
 import { db, getMeta, setMeta } from './db';
-import { AuthResponseSchema, LeaderboardSchema } from './protocol';
+import { AuthResponseSchema, LeaderboardSchema, MeSchema } from './protocol';
 import type { Leaderboard } from './protocol';
 import { restoreFromServer } from './restore';
 import { syncNow } from './sync';
@@ -100,6 +101,22 @@ export async function loadLeaderboard(): Promise<{ data: Leaderboard | null; sta
     return { data, stale: false };
   } catch {
     return { data: (await getMeta<Leaderboard>('leaderboard')) ?? null, stale: true };
+  }
+}
+
+export async function loadTeamChallenges() {
+  try {
+    const token = await getMeta<string>('token');
+    const res = await fetch('/api/me', { headers: { Authorization: `Bearer ${token}` } });
+    if (!res.ok) throw new Error('bad-status');
+    const me = MeSchema.parse(await res.json());
+    await setMeta('teamChallenges', me.teamChallenges ?? []);
+    return { data: me.teamChallenges ?? [], stale: false };
+  } catch {
+    return {
+      data: (await getMeta<NonNullable<z.infer<typeof MeSchema>['teamChallenges']>>('teamChallenges')) ?? [],
+      stale: true,
+    };
   }
 }
 
