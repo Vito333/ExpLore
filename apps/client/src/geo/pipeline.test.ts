@@ -54,4 +54,10 @@ describe('GeofenceEngine', () => {
     const ev = e.push(fix(70, 20000));
     expect(ev[0].type).toBe('PoiExited');
   });
+  
+  it('scarta letture con velocità sopra i 55 m/s', () => {
+    const e = make();
+    expect(e.push(fix(5, 0))).toEqual([]);
+    expect(e.push(fix(205, 1000))).toEqual([]);
+  });
 });
