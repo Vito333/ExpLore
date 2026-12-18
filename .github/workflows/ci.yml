@@ -16,6 +16,12 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run build
+      - name: Test client
+        run: npm test -w apps/client
+      - name: Test server
+        run: npm test -w apps/server
+      - name: Validate content
+        run: npm run validate:content
 
   docker:
     runs-on: ubuntu-latest
