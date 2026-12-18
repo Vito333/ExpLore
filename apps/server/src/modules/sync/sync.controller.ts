@@ -18,9 +18,9 @@ export class SyncController {
 
   @Post()
   @HttpCode(200)
-  async post(@Body() body: unknown, @Req() req: { userId?: string }) {
+  async post(@Body() body: unknown, @Req() req: { userId?: string; tokenIat?:number }) {
     const parsed = SyncRequestSchema.safeParse(body);
     if (!parsed.success) throw new BadRequestException(parsed.error.flatten());
-    return this.sync.process(req.userId as string, parsed.data.commands);
+    return this.sync.process(req.userId as string, parsed.data.commands, req.tokenIat, parsed.data.sentAt);
   }
 }

@@ -28,6 +28,12 @@ interface Verdict {
 const ok = (reason?: string): Verdict => ({ outcome: 'acked', reason });
 const no = (reason: string): Verdict => ({ outcome: 'rejected', reason });
 
+// Riferimenti per controllare l'orario dei comandi, calcolati una volta per richiesta.
+interface Timing {
+  anchors: Map<string, number>; // per dispositivo: orario minimo accettato (ms)
+  adjust: (iso: string) => number; // orario del comando corretto con lo scarto dell'orologio
+}
+
 interface ExistingRow {
   user_id: string | null;
   outcome: SyncResult['outcome'];
@@ -41,13 +47,33 @@ export class SyncService {
     private readonly content: ContentService,
   ) {}
 
-  async process(userId: string, commands: OutboxCommand[]) {
+  async process(
+    userId: string,
+    commands: OutboxCommand[],
+    tokenIat?: number,
+    sentAt?: string,
+  ) {
     // in ordine di dispositivo e numero: un comando può dipendere dai precedenti
     const ordered = [...commands].sort(
       (a, b) => a.deviceId.localeCompare(b.deviceId) || a.seq - b.seq,
     );
+
+    // una volta sola, a inizio batch: i comandi possono venire da più dispositivi
+    const anchors = new Map<string, number>();
+    for (const d of new Set(commands.map((c) => c.deviceId))) {
+      const r = await this.pool.query<{ t: Date | null }>(
+        'SELECT MAX(received_at) AS t FROM processed_ops WHERE device_id = $1',
+        [d],
+      );
+      anchors.set(d, Math.max(r.rows[0].t?.getTime() ?? 0, tokenIat ?? 0) - 5 * 60_000);
+    }
+    // scarto tra l'orologio del telefono e quello del server
+    const skew = sentAt ? Date.now() - Date.parse(sentAt) : 0;
+    const adjust = (iso: string) => Date.parse(iso) + (Math.abs(skew) > 60_000 ? skew : 0);
+    const timing: Timing = { anchors, adjust };
+
     const results: SyncResult[] = [];
-    for (const cmd of ordered) results.push(await this.processOne(userId, cmd));
+    for (const cmd of ordered) results.push(await this.processOne(userId, cmd, timing));
 
     const total = await this.pool.query<{ n: number }>(
       'SELECT COALESCE(SUM(points), 0)::int AS n FROM score_events WHERE user_id = $1',
@@ -81,13 +107,17 @@ export class SyncService {
     };
   }
 
-  private async processOne(userId: string, cmd: OutboxCommand): Promise<SyncResult> {
+  private async processOne(
+    userId: string,
+    cmd: OutboxCommand,
+    timing: Timing,
+  ): Promise<SyncResult> {
     const existing = await this.findExisting(cmd);
     if (existing) return this.fromExisting(userId, cmd, existing);
 
     try {
       return await withTransaction(this.pool, async (db) => {
-        const v = await this.apply(db, userId, cmd);
+        const v = await this.apply(db, userId, cmd, timing);
         const ins = await db.query(
           `INSERT INTO processed_ops (device_id, seq, user_id, type, outcome, reason)
            VALUES ($1, $2, $3, $4, $5, $6) ON CONFLICT DO NOTHING`,
@@ -105,10 +135,21 @@ export class SyncService {
     }
   }
 
-  private apply(db: PoolClient, userId: string, cmd: OutboxCommand): Promise<Verdict> {
+  private async apply(
+    db: PoolClient,
+    userId: string,
+    cmd: OutboxCommand,
+    timing: Timing,
+  ): Promise<Verdict> {
+    // controllo sull'orario, per ogni tipo di comando
+    const when = timing.adjust(cmd.createdAt);
+    if (Number.isNaN(when)) return no('bad-timestamp');
+    if (when > Date.now() + 5 * 60_000) return no('timestamp-in-future');
+    if (when < timing.anchors.get(cmd.deviceId)!) return no('timestamp-before-account');
+
     switch (cmd.type) {
       case 'VisitPoi':
-        return this.visit(db, userId, cmd);
+        return this.visit(db, userId, cmd, when);
       case 'StoryViewed':
         return this.story(db, userId, cmd);
       case 'QuizAnswered':
@@ -135,12 +176,15 @@ export class SyncService {
     return r.rows.length > 0;
   }
 
-  private async visit(db: PoolClient, userId: string, cmd: OutboxCommand): Promise<Verdict> {
+  private async visit(
+    db: PoolClient,
+    userId: string,
+    cmd: OutboxCommand,
+    when: number,
+  ): Promise<Verdict> {
     const p = PoiPayload.safeParse(cmd.payload);
     if (!p.success) return no('bad-payload');
     if (!cmd.position) return no('position-required');
-    const when = new Date(cmd.createdAt).getTime();
-    if (when > Date.now() + 5 * 60_000) return no('timestamp-in-future');
     const { poiId } = p.data;
 
     // 1) distanza dal luogo, calcolata da PostGIS
