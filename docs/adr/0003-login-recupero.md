@@ -1,6 +1,6 @@
 # ADR 0003: Accesso con password e recupero con codice
 
-Stato: bozza (decisione presa; il codice arriva con F2 e F3)
+Stato: accettato
 
 ## Contesto
 

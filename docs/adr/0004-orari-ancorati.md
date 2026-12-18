@@ -1,7 +1,5 @@
 # ADR 0004: Orari dei comandi ancorati all'orologio del server
 
-Stato: bozza (da allineare al codice dopo F5 e D5)
-
 ## Contesto
 
 Oggi il server controlla la velocità tra le visite usando gli orari dichiarati dal telefono, e non c'è un limite al passato: un comando può dire «ero a Milano tre ore fa» e rendere possibile qualsiasi spostamento. Inoltre un telefono con l'orologio sbagliato vede respinte azioni oneste con `timestamp-in-future`.

@@ -1,6 +1,6 @@
 # ADR 0002 - Strategia di risoluzione dei conflitti
 
-- **Stato:** proposta
+- **Stato:** accettato
 - **Contesto:** i giocatori giocano offline. Due compagni possono completare la stessa
   missione, o lo stesso giocatore può usare due dispositivi, e poi sincronizzare in
   momenti diversi.
