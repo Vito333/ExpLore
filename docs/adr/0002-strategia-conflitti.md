@@ -9,7 +9,7 @@
   - ogni comando ha un identificativo (deviceId, seq) e viene applicato una sola volta;
   - badge e luoghi visitati si uniscono (merge): un'azione valida non va persa;
   - il server risponde a ogni comando solo con `acked` (anche per i duplicati, con `reason` come `already-visited`) o `rejected` (con `reason`);  l'esito `conflict` è stato scartato;
-  - per le missioni di squadra concorrenti deciderebbe l'ordine di arrivo validato dal server, ma le sfide di squadra sono fuori dall'MVP;
+  - se più sfide o più azioni arrivano insieme, decide l'ordine di arrivo al server; il bonus si assegna una sola volta (chiave (team_id, challenge_id)); non si genera nessun conflict;
   - il messaggio "un compagno ha già completato la missione" è rimandato alle sfide di squadra.
 - **Alternative scartate:**
   - last-write-wins su tutti i dati: può far perdere azioni valide;
