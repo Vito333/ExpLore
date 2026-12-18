@@ -168,8 +168,8 @@ export class IdentityController {
   @UseGuards(AuthGuard)
   async me(@Req() req: { userId?: string }) {
     const id = req.userId as string;
-    const user = await this.pool.query<{ nickname: string; team: string | null }>(
-      `SELECT u.nickname, t.name AS team FROM users u
+    const user = await this.pool.query<{ nickname: string; team: string | null; team_id: string | null }>(
+      `SELECT u.nickname, t.name AS team, u.team.id FROM users u
        LEFT JOIN teams t ON t.id = u.team_id WHERE u.id = $1`,
       [id],
     );
@@ -228,6 +228,35 @@ export class IdentityController {
       };
     });
 
+    const teamId = user.rows[0]?.team_id;
+    let teamChallenges: { id: string; visited: number; target: number; done: boolean }[] = [];
+
+    if (teamId) {
+      const [teamVisited, doneRows] = await Promise.all([
+        this.pool.query<{ n: number }>(
+          `SELECT count(DISTINCT v.poi_id)::int AS n
+           FROM visits v
+           JOIN users u ON u.id = v.user_id
+           WHERE u.team_id = $1`,
+          [teamId],
+        ),
+        this.pool.query<{ challenge_id: string }>(
+          `SELECT challenge_id FROM team_challenges_done WHERE team_id = $1`,
+          [teamId],
+        ),
+      ]);
+
+      const teamVisitedCount = teamVisited.rows[0]?.n ?? 0;
+      const doneSet = new Set(doneRows.rows.map((r) => r.challenge_id));
+
+      teamChallenges = this.content.getChallenges().map((c) => ({
+        id: c.id,
+        visited: teamVisitedCount,
+        target: c.target,
+        done: doneSet.has(c.id),
+      }));
+    }
+
     return {
       nickname: user.rows[0].nickname,
       team: user.rows[0].team,
@@ -235,6 +264,7 @@ export class IdentityController {
       visitedPoiIds: visits.rows.map((r) => r.poi_id),
       badges,
       progress,
+      teamChallenges
     };
   }
 

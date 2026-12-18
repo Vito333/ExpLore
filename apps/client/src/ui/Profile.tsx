@@ -47,7 +47,7 @@ export default function Profile({ provisional }: { provisional: number }) {
       {nickname && (
         <p>
           <strong>{nickname}</strong>
-          {team ? ` · ${team}` : ''}
+          {team ? ` Â· ${team}` : ''}
         </p>
       )}
       <p>{t('points.provisional')}: {provisional}</p>

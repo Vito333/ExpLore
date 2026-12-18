@@ -1,6 +1,6 @@
 # ADR 0005: Invio delle azioni con Background Sync
 
-Stato: bozza (da allineare al codice dopo D1)
+Stato: accettata
 
 ## Contesto
 
