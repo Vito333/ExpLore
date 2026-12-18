@@ -54,6 +54,10 @@ const resources = {
       'auth.error.login-cancelled': 'Accesso annullato.',
       'auth.error.restore-failed': 'Accesso riuscito, ma non è stato possibile caricare il profilo. Riprova.',
       'auth.error.generic': 'Operazione non riuscita: serve la connessione.',
+      'teamChallenge.title': 'Sfide di squadra',
+      'teamChallenge.progress': 'Visitati {{visited}} su {{target}}',
+      'teamChallenge.completed': 'Completata',
+      'teamChallenge.stale': 'Ultimo dato noto',
     },
   },
   en: {
@@ -108,6 +112,10 @@ const resources = {
       'auth.error.login-cancelled': 'Login cancelled.',
       'auth.error.restore-failed': 'Login worked, but your profile could not be loaded. Try again.',
       'auth.error.generic': 'Operation failed: a connection is required.',
+      'teamChallenge.title': 'Team challenges',
+      'teamChallenge.progress': 'Visited {{visited}} of {{target}}',
+      'teamChallenge.completed': 'Completed',
+      'teamChallenge.stale': 'Last known data',
     },
   },
 };

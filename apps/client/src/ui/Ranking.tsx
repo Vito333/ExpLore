@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { loadLeaderboard } from '../offline/api';
 import type { Leaderboard } from '../offline/api';
+import { TeamChallengeCard } from './TeamChallengeCard';
 
 export default function Ranking() {
   const { t } = useTranslation();
@@ -25,6 +26,7 @@ export default function Ranking() {
           </li>
         ))}
       </ol>
+      <TeamChallengeCard />
     </section>
   );
 }
