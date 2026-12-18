@@ -17,9 +17,12 @@ export async function flushOutbox(): Promise<FlushStatus> {
   const res = await fetch('/api/sync', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
-    body: JSON.stringify({ commands: batch }),
+    body: JSON.stringify({ commands: batch, sentAt: new Date().toISOString() }),
   });
-  if (res.status === 401) return 'no-session';
+  if (res.status === 401) {
+    await db.meta.delete('token');
+    return 'no-session';
+  }
   if (!res.ok) return 'error';
 
   const parsed = SyncResponseSchema.safeParse(await res.json());
@@ -46,3 +49,4 @@ export async function flushOutbox(): Promise<FlushStatus> {
   }
   return 'ok';
 }
+
