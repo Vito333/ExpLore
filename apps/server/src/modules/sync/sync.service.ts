@@ -195,6 +195,17 @@ export class SyncService {
     if (!(await this.hasVisit(db, userId, poiId))) return no('visit-required');
     const q = this.content.getPoi(poiId)?.i18n.it.quiz.find((x) => x.id === questionId);
     if (!q) return no('unknown-question');
+
+    // la risposta scelta si salva; una risposta giusta, una volta registrata, non si sovrascrive
+    await db.query(
+      `INSERT INTO quiz_answers (user_id, poi_id, question_id, answer_index)
+       VALUES ($1, $2, $3, $4)
+       ON CONFLICT (user_id, poi_id, question_id)
+       DO UPDATE SET answer_index = EXCLUDED.answer_index, answered_at = now()
+       WHERE quiz_answers.answer_index <> $5`,
+      [userId, poiId, questionId, answerIndex, q.correctIndex],
+    );
+
     if (answerIndex !== q.correctIndex) return ok('wrong-answer'); // nessun punto, azione valida
     await this.award(db, userId, `quiz:${poiId}:${questionId}`, SCORE_RULES.quizCorrect);
     return ok();

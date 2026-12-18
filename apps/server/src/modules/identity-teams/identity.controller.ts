@@ -25,6 +25,7 @@ import {
   verifySecret,
 } from './auth.service';
 import { AuthGuard } from './auth.guard';
+import { ContentService } from '../heritage-content/content.service';
 
 const MAX_FAILED_ATTEMPTS = 5; // al quinto errore l'account si blocca
 const LOCK_MINUTES = 15;
@@ -49,6 +50,7 @@ export class IdentityController {
   constructor(
     @Inject(PG_POOL) private readonly pool: Pool,
     private readonly auth: AuthService,
+    private readonly content: ContentService,
   ) {}
 
   private async findForAuth(nickname: string): Promise<AuthRow | undefined> {
@@ -192,12 +194,47 @@ export class IdentityController {
     if (pois.rows[0].n > 0 && visited >= pois.rows[0].n) badges.push('all-places');
     if (quiz.rows[0].n >= 3) badges.push('quiz-ace');
 
+    // Avanzamento per luogo, ricostruito da score_events e dai contenuti.
+    // Ogni racconto, quiz o missione richiede una visita: ogni luogo con avanzamento ha una riga in visits.
+    const events = await this.pool.query<{ reason: string }>(
+      `SELECT reason FROM score_events
+       WHERE user_id = $1
+         AND (reason LIKE 'story:%' OR reason LIKE 'quiz:%' OR reason LIKE 'mission:%')`,
+      [id],
+    );
+    const reasons = new Set(events.rows.map((r) => r.reason));
+    const chosen = await this.pool.query<{
+      poi_id: string;
+      question_id: string;
+      answer_index: number;
+    }>('SELECT poi_id, question_id, answer_index FROM quiz_answers WHERE user_id = $1', [id]);
+    const progress = visits.rows.map(({ poi_id: poiId }) => {
+      const poi = this.content.getPoi(poiId);
+      const answers: Record<string, number> = {};
+      // Dati vecchi, senza riga in quiz_answers: una domanda con punti è stata risolta giusta.
+      for (const q of poi?.i18n.it.quiz ?? []) {
+        if (reasons.has(`quiz:${poiId}:${q.id}`)) answers[q.id] = q.correctIndex;
+      }
+      // Le risposte salvate in quiz_answers hanno la precedenza.
+      for (const a of chosen.rows) {
+        if (a.poi_id === poiId) answers[a.question_id] = a.answer_index;
+      }
+      return {
+        poiId,
+        visited: true,
+        storyViewed: reasons.has(`story:${poiId}`),
+        answers,
+        missionDone: poi ? reasons.has(`mission:${poi.mission.id}`) : false,
+      };
+    });
+
     return {
       nickname: user.rows[0].nickname,
       team: user.rows[0].team,
       totalPoints: total.rows[0].n,
       visitedPoiIds: visits.rows.map((r) => r.poi_id),
       badges,
+      progress,
     };
   }
 
