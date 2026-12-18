@@ -24,6 +24,14 @@ export default function Profile({ provisional }: { provisional: number }) {
     return () => window.clearInterval(id);
   }, []);
 
+  function formatRejection(line: string): string {
+    const match = /^#\d+:\s*(.+)$/.exec(line);
+    if (!match) return t(`rejection.${line}`, { defaultValue: line });
+    const reason = match[1].trim();
+    const translated = t(`rejection.${reason}`, { defaultValue: reason });
+    return line.replace(match[1], translated);
+  }
+
   async function remove() {
     if (!window.confirm(t('profile.deleteConfirm'))) return;
     await deleteAccount();
@@ -39,13 +47,13 @@ export default function Profile({ provisional }: { provisional: number }) {
       {nickname && (
         <p>
           <strong>{nickname}</strong>
-          {team ? ` · ${team}` : ''}
+          {team ? ` Â· ${team}` : ''}
         </p>
       )}
       <p>{t('points.provisional')}: {provisional}</p>
       <p>{t('points.official')}: {official}</p>
       <p>{t('pending')}: {pending}</p>
-      {rejections.length > 0 && <pre>{rejections.join('\n')}</pre>}
+      {rejections.length > 0 && <pre>{rejections.map(formatRejection).join('\n')}</pre>}
       <button onClick={() => void i18n.changeLanguage(i18n.language === 'it' ? 'en' : 'it')}>IT / EN</button>
       <button onClick={() => void exit()}>{t('auth.logout')}</button>
       <button onClick={() => void remove()}>{t('profile.delete')}</button>
