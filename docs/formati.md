@@ -141,3 +141,123 @@ Badge:
 | Missione compiuta | Completare la missione di un luogo |
 | Esploratore | Completare la missione in 5 luoghi |
 | Maestro di Bari | Completare la missione in tutti i 15 luoghi |
+
+## 4. Accesso e profilo
+
+Gli indirizzi iniziano con `/api` e le richieste e le risposte sono JSON.
+
+Le richieste protette (`GET /api/me`, `DELETE /api/me`) usano l'intestazione `Authorization: Bearer <token>`. Il token non scade. Un token non valido, o di un utente che ha cancellato i suoi dati, dà 401.
+
+### POST /api/auth/register
+
+Richiesta:
+
+| Campo | Tipo | Regole |
+|---|---|---|
+| `nickname` | testo | Da 2 a 30 caratteri, spazi ai lati tolti |
+| `password` | testo | Da 8 a 100 caratteri |
+| `teamName` | testo | Da 2 a 30 caratteri, spazi ai lati tolti |
+| `consent` | booleano | Deve essere `true` |
+
+Risposta: `{ "token", "userId", "recoveryCode" }`. Il `recoveryCode` va mostrato al giocatore subito: il server lo restituisce una sola volta.
+
+Errori:
+- 400 se un campo non rispetta le regole (la risposta elenca gli errori campo per campo), compreso `consent` diverso da `true`;
+- 409 se il nickname è già in uso (messaggio «Nickname già in uso»).
+
+La squadra con quel nome viene creata se non esiste, altrimenti il giocatore entra in quella esistente.
+
+Esempio:
+
+```json
+{ "nickname": "prova", "password": "una-password-lunga", "teamName": "squadra-test", "consent": true }
+```
+
+### POST /api/auth/login
+
+Richiesta:
+
+| Campo | Tipo | Regole |
+|---|---|---|
+| `nickname` | testo | Da 2 a 30 caratteri, spazi ai lati tolti |
+| `password` | testo | Da 1 a 100 caratteri |
+
+Risposta: `{ "token", "userId" }`.
+
+Errori:
+- 400 se un campo non rispetta le regole;
+- 401 se nickname o password sono sbagliati: la risposta è la stessa nei due casi, per non rivelare se il nickname esiste.
+
+Ogni tentativo fallito su un nickname esistente viene contato. Dopo troppi tentativi l'account è bloccato per un periodo (i valori sono nell'ADR 0003) e, finché dura il blocco, vengono rifiutati anche il login e il recupero. Un accesso riuscito azzera il conteggio.
+
+### POST /api/auth/recover
+
+Richiesta:
+
+| Campo | Tipo | Regole |
+|---|---|---|
+| `nickname` | testo | Da 2 a 30 caratteri, spazi ai lati tolti |
+| `recoveryCode` | testo | Da 8 a 40 caratteri; il server lo normalizza prima del confronto |
+| `newPassword` | testo | Da 8 a 100 caratteri |
+
+Risposta: `{ "token", "userId", "recoveryCode" }`, dove `recoveryCode` è il **nuovo** codice di recupero, mostrato una sola volta.
+
+Se il codice è corretto: la password viene cambiata, il vecchio codice smette di valere, e il conteggio dei tentativi falliti e il blocco vengono azzerati.
+
+Errori: 400 se un campo non rispetta le regole; 401 se nickname o codice sono sbagliati (stessa risposta nei due casi). I tentativi falliti vengono contati come nel login e il blocco vale anche qui.
+
+### GET /api/me
+
+Richiede il token. Risposta:
+
+| Campo | Contenuto |
+|---|---|
+| `nickname` | Il nickname del giocatore |
+| `team` | Il nome della squadra, oppure `null` |
+| `totalPoints` | Somma dei punti del giocatore (intero) |
+| `visitedPoiIds` | Elenco degli `id` dei luoghi visitati |
+| `badges` | Elenco dei badge ottenuti (vedi sotto) |
+
+I badge sono calcolati al momento della richiesta:
+
+| Badge | Condizione |
+|---|---|
+| `first-visit` | Almeno un luogo visitato |
+| `all-places` | Luoghi visitati almeno quanti sono i luoghi nel database (e il database ne contiene almeno uno) |
+| `quiz-ace` | Almeno 3 eventi di punteggio di tipo quiz |
+
+Le regole dei badge sono da allineare con `docs/regole-gioco.md`.
+
+### DELETE /api/me
+
+Richiede il token. Cancella i punti, i luoghi visitati, le azioni già elaborate (compreso il `deviceId`) e l'utente. La squadra non viene toccata. Risposta: `{ "deleted": true }`.
+
+Dopo la cancellazione il vecchio token dà 401 e il nickname torna disponibile.
+
+### Il campo `sentAt`
+
+Nell'invio delle azioni (`SyncRequest`) il corpo della richiesta ha due campi:
+
+| Campo | Tipo | Contenuto |
+|---|---|---|
+| `commands` | elenco | Da 0 a 200 comandi, nel formato della sezione 2 |
+| `sentAt` | testo, facoltativo | Data e ora ISO dell'orologio del telefono al momento dell'invio |
+
+Il server confronta `sentAt` con il proprio orologio e, se lo scarto supera 60 secondi, sposta gli orari dei comandi di quello scarto (ADR 0004). Se `sentAt` manca, gli orari non vengono corretti.
+
+Esempio:
+
+```json
+{
+  "sentAt": "2026-12-20T10:15:00.000Z",
+  "commands": [
+    {
+      "deviceId": "device-abc123",
+      "seq": 0,
+      "type": "StoryViewed",
+      "payload": { "poiId": "basilica-san-nicola" },
+      "createdAt": "2026-12-20T10:14:30.000Z"
+    }
+  ]
+}
+```
