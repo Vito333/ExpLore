@@ -58,8 +58,17 @@ export default function App() {
   // La posizione parte SOLO dopo la registrazione con consenso
   const { fix, error, simulate } = useGeofence(pois, registered === true, (id, f) => void handleEnter(id, f));
 
+    // Il token non vale più (o è stato tolto): si torna alla schermata di accesso
+  useEffect(() => {
+    const h = () => setRegistered(false);
+    window.addEventListener('explore:no-session', h);
+    return () => window.removeEventListener('explore:no-session', h);
+  }, []);
+
   if (registered === null) return null;
-  if (!registered) return <Onboarding lang={lang} onDone={() => setRegistered(true)} />;
+  if (!registered) {
+    return <Onboarding lang={lang} onDone={() => void refresh().then(() => setRegistered(true))} />;
+  }
 
   const poi = pois.find((p) => p.id === selected);
   const visitedIds = Object.values(progress).filter((p) => p.visited).map((p) => p.poiId);

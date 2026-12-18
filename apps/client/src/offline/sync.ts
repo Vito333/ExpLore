@@ -28,6 +28,12 @@ export function scheduleSync(delayMs = 0): void {
   timer = window.setTimeout(() => {
     void (async () => {
       const status = await syncNow();
+      if (status === 'no-session') {
+        // il token non c'è o non vale più (dopo un cambio lato server): si torna alla schermata di accesso
+        await db.meta.delete('token');
+        window.dispatchEvent(new Event('explore:no-session'));
+        return;
+      }
       if (status === 'error') {
         attempt += 1;
         scheduleSync(Math.min(60_000, 2_000 * 2 ** attempt)); // attesa crescente
