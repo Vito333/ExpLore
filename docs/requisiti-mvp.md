@@ -38,7 +38,7 @@
 - Funziona senza internet e sincronizza dopo
 - Italiano e inglese
 - Consenso privacy prima di usare la posizione
+- Sfide di squadra
 
 ## Fuori dal progetto (se avanza tempo)
 - Mappe scaricabili offline
-- Sfide di squadra
