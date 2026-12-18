@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { deleteAccount } from '../offline/api';
+import { deleteAccount, logout } from '../offline/api';
 import { db, getMeta } from '../offline/db';
 
 export default function Profile({ provisional }: { provisional: number }) {
@@ -8,12 +8,16 @@ export default function Profile({ provisional }: { provisional: number }) {
   const [official, setOfficial] = useState(0);
   const [pending, setPending] = useState(0);
   const [rejections, setRejections] = useState<string[]>([]);
+  const [nickname, setNickname] = useState('');
+  const [team, setTeam] = useState('');
 
   useEffect(() => {
     const load = async () => {
       setOfficial((await getMeta<number>('totalPoints')) ?? 0);
       setPending(await db.outbox.count());
       setRejections((await getMeta<string[]>('rejections')) ?? []);
+      setNickname((await getMeta<string>('nickname')) ?? '');
+      setTeam((await getMeta<string>('team')) ?? '');
     };
     void load();
     const id = window.setInterval(() => void load(), 2000);
@@ -26,13 +30,24 @@ export default function Profile({ provisional }: { provisional: number }) {
     window.location.reload();
   }
 
+  async function exit() {
+    if (await logout(() => window.confirm(t('auth.logoutPending')))) window.location.reload();
+  }
+
   return (
     <section style={{ display: 'grid', gap: 8 }}>
+      {nickname && (
+        <p>
+          <strong>{nickname}</strong>
+          {team ? ` · ${team}` : ''}
+        </p>
+      )}
       <p>{t('points.provisional')}: {provisional}</p>
       <p>{t('points.official')}: {official}</p>
       <p>{t('pending')}: {pending}</p>
       {rejections.length > 0 && <pre>{rejections.join('\n')}</pre>}
       <button onClick={() => void i18n.changeLanguage(i18n.language === 'it' ? 'en' : 'it')}>IT / EN</button>
+      <button onClick={() => void exit()}>{t('auth.logout')}</button>
       <button onClick={() => void remove()}>{t('profile.delete')}</button>
     </section>
   );
