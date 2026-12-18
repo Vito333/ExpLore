@@ -49,4 +49,3 @@ export async function flushOutbox(): Promise<FlushStatus> {
   }
   return 'ok';
 }
-
