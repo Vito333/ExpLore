@@ -8,9 +8,21 @@ export interface PoiContent {
   i18n: { it: { quiz: { id: string; correctIndex: number }[] } };
 }
 
+export interface TeamChallenge {
+  id: string;
+  type: string;
+  target: number;
+  bonusPoints: number;
+  i18n: {
+    it: { title: string; description: string };
+    en: { title: string; description: string };
+  };
+}
+
 @Injectable()
 export class ContentService {
   private readonly dir = process.env.CONTENT_DIR ?? resolve(process.cwd(), '../../content/poi');
+  private readonly challengesPath = resolve(this.dir, '..', 'challenges.json');
 
   getPoi(id: string): PoiContent | null {
     if (!/^[a-z0-9-]+$/.test(id)) return null; // evita percorsi tipo ../
@@ -20,4 +32,16 @@ export class ContentService {
       return null;
     }
   }
+
+  getChallenges(): TeamChallenge[] {
+    try {
+      const data = JSON.parse(readFileSync(this.challengesPath, 'utf8')) as {
+        challenges: TeamChallenge[];
+      };
+      return data.challenges ?? [];
+    } catch {
+      return [];
+    }
+  }
 }
+
