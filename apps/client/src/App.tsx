@@ -17,6 +17,13 @@ import Ranking from './ui/Ranking';
 
 type Tab = 'map' | 'ranking' | 'profile';
 
+const shellStyle = {
+  padding: 16,
+  fontFamily: 'sans-serif',
+  maxWidth: 640,
+  margin: '0 auto',
+} as const;
+
 export default function App() {
   const { t, i18n } = useTranslation();
   const lang: Lang = i18n.language.startsWith('it') ? 'it' : 'en';
@@ -58,7 +65,7 @@ export default function App() {
   // La posizione parte SOLO dopo la registrazione con consenso
   const { fix, error, simulate } = useGeofence(pois, registered === true, (id, f) => void handleEnter(id, f));
 
-    // Il token non vale più (o è stato tolto): si torna alla schermata di accesso
+  // Il token non vale più (o è stato tolto): si torna alla schermata di accesso
   useEffect(() => {
     const h = () => setRegistered(false);
     window.addEventListener('explore:no-session', h);
@@ -67,14 +74,18 @@ export default function App() {
 
   if (registered === null) return null;
   if (!registered) {
-    return <Onboarding lang={lang} onDone={() => void refresh().then(() => setRegistered(true))} />;
+    return (
+      <main style={shellStyle}>
+        <Onboarding lang={lang} onDone={() => void refresh().then(() => setRegistered(true))} />
+      </main>
+    );
   }
 
   const poi = pois.find((p) => p.id === selected);
   const visitedIds = Object.values(progress).filter((p) => p.visited).map((p) => p.poiId);
 
   return (
-    <main style={{ padding: 16, fontFamily: 'sans-serif', maxWidth: 640, margin: '0 auto' }}>
+    <main style={shellStyle}>
       <nav style={{ display: 'flex', gap: 8, marginBottom: 12 }}>
         {(['map', 'ranking', 'profile'] as Tab[]).map((x) => (
           <button key={x} onClick={() => { setTab(x); setSelected(null); }} disabled={tab === x}>
@@ -111,3 +122,4 @@ export default function App() {
     </main>
   );
 }
+
