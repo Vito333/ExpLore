@@ -7,7 +7,6 @@ export default function Profile({ provisional }: { provisional: number }) {
   const { t, i18n } = useTranslation();
   const [official, setOfficial] = useState(0);
   const [pending, setPending] = useState(0);
-  const [rejections, setRejections] = useState<string[]>([]);
   const [nickname, setNickname] = useState('');
   const [team, setTeam] = useState('');
 
@@ -15,7 +14,6 @@ export default function Profile({ provisional }: { provisional: number }) {
     const load = async () => {
       setOfficial((await getMeta<number>('totalPoints')) ?? 0);
       setPending(await db.outbox.count());
-      setRejections((await getMeta<string[]>('rejections')) ?? []);
       setNickname((await getMeta<string>('nickname')) ?? '');
       setTeam((await getMeta<string>('team')) ?? '');
     };
@@ -64,7 +62,6 @@ export default function Profile({ provisional }: { provisional: number }) {
             <span>{t('pending')}</span>
           </div>
         </div>
-        {rejections.length > 0 && <pre className="rejections">{rejections.join('\n')}</pre>}
       </div>
 
       <div className="card">
