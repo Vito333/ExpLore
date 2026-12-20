@@ -24,14 +24,6 @@ export default function Profile({ provisional }: { provisional: number }) {
     return () => window.clearInterval(id);
   }, []);
 
-  function formatRejection(line: string): string {
-    const match = /^#\d+:\s*(.+)$/.exec(line);
-    if (!match) return t(`rejection.${line}`, { defaultValue: line });
-    const reason = match[1].trim();
-    const translated = t(`rejection.${reason}`, { defaultValue: reason });
-    return line.replace(match[1], translated);
-  }
-
   async function remove() {
     if (!window.confirm(t('profile.deleteConfirm'))) return;
     await deleteAccount();
@@ -42,22 +34,58 @@ export default function Profile({ provisional }: { provisional: number }) {
     if (await logout(() => window.confirm(t('auth.logoutPending')))) window.location.reload();
   }
 
+  const lang = i18n.language.startsWith('it') ? 'it' : 'en';
+
   return (
-    <section style={{ display: 'grid', gap: 8 }}>
-      {nickname && (
-        <p>
-          <strong>{nickname}</strong>
-          {team ? ` Â· ${team}` : ''}
-        </p>
-      )}
-      <p>{t('points.provisional')}: {provisional}</p>
-      <p>{t('points.official')}: {official}</p>
-      <p>{t('pending')}: {pending}</p>
-      {rejections.length > 0 && <pre>{rejections.map(formatRejection).join('\n')}</pre>}
-      <button onClick={() => void i18n.changeLanguage(i18n.language === 'it' ? 'en' : 'it')}>IT / EN</button>
-      <button onClick={() => void exit()}>{t('auth.logout')}</button>
-      <button onClick={() => void remove()}>{t('profile.delete')}</button>
+    <section className="poi">
+      <h2>{t('profile.title')}</h2>
+
+      <div className="card">
+        <div className="profile-head">
+          <span className="avatar" aria-hidden="true">
+            {(nickname || '?').charAt(0).toUpperCase()}
+          </span>
+          <div>
+            <strong>{nickname}</strong>
+            {team && <p className="source">{team}</p>}
+          </div>
+        </div>
+        <div className="stats">
+          <div className="stat">
+            <strong>{provisional}</strong>
+            <span>{t('points.provisional')}</span>
+          </div>
+          <div className="stat">
+            <strong>{official}</strong>
+            <span>{t('points.official')}</span>
+          </div>
+          <div className="stat">
+            <strong>{pending}</strong>
+            <span>{t('pending')}</span>
+          </div>
+        </div>
+        {rejections.length > 0 && <pre className="rejections">{rejections.join('\n')}</pre>}
+      </div>
+
+      <div className="card">
+        <h3>{t('profile.language')}</h3>
+        <div className="seg">
+          <button aria-pressed={lang === 'it'} onClick={() => void i18n.changeLanguage('it')}>
+            IT
+          </button>
+          <button aria-pressed={lang === 'en'} onClick={() => void i18n.changeLanguage('en')}>
+            EN
+          </button>
+        </div>
+      </div>
+
+      <div className="card">
+        <h3>{t('profile.account')}</h3>
+        <button onClick={() => void exit()}>{t('auth.logout')}</button>
+        <button className="btn-danger" onClick={() => void remove()}>
+          {t('profile.delete')}
+        </button>
+      </div>
     </section>
   );
 }
-

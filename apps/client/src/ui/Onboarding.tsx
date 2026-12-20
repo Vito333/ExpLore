@@ -69,25 +69,36 @@ export default function Onboarding({ lang, onDone }: { lang: Lang; onDone: () =>
     }
   }
 
+  const hero = (
+    <header className="hero">
+      <span className="brand">ExpLore</span>
+      <p>{t('app.tagline')}</p>
+    </header>
+  );
+
   // Dopo registrazione o recupero: il codice si mostra una sola volta
   if (newCode !== null) {
     return (
-      <div style={{ display: 'grid', gap: 12, padding: 16 }}>
-        <h1>{t('auth.recoveryTitle')}</h1>
-        <p>{t('auth.recoveryText')}</p>
-        <code style={{ fontSize: 22 }}>{newCode}</code>
-        <button type="button" onClick={() => void navigator.clipboard.writeText(newCode)}>
-          {t('auth.copy')}
-        </button>
-        <button type="button" onClick={() => downloadTxt(newCode)}>
-          {t('auth.download')}
-        </button>
-        <label>
-          <input type="checkbox" checked={saved} onChange={(e) => setSaved(e.target.checked)} /> {t('auth.saved')}
-        </label>
-        <button type="button" disabled={!saved} onClick={onDone}>
-          {t('auth.continue')}
-        </button>
+      <div className="auth">
+        {hero}
+        <section className="card auth-card">
+          <h1>{t('auth.recoveryTitle')}</h1>
+          <p>{t('auth.recoveryText')}</p>
+          <code>{newCode}</code>
+          <button type="button" onClick={() => void navigator.clipboard.writeText(newCode)}>
+            {t('auth.copy')}
+          </button>
+          <button type="button" onClick={() => downloadTxt(newCode)}>
+            {t('auth.download')}
+          </button>
+          <label className="check">
+            <input type="checkbox" checked={saved} onChange={(e) => setSaved(e.target.checked)} />
+            <span>{t('auth.saved')}</span>
+          </label>
+          <button type="button" className="btn-primary" disabled={!saved} onClick={onDone}>
+            {t('auth.continue')}
+          </button>
+        </section>
       </div>
     );
   }
@@ -101,80 +112,83 @@ export default function Onboarding({ lang, onDone }: { lang: Lang; onDone: () =>
   const title = mode === 'register' ? (legal?.title ?? t('consent.title')) : t(`auth.${mode}`);
 
   return (
-    <form onSubmit={(e) => void submit(e)} style={{ display: 'grid', gap: 12, padding: 16 }}>
-      <h1>{title}</h1>
+    <div className="auth">
+      {hero}
+      <section className="card auth-card">
+        <h1>{title}</h1>
 
-      {mode === 'register' &&
-        (legal ? legal.paragraphs.map((p, i) => <p key={i}>{p}</p>) : <p>{t('consent.fallback')}</p>)}
+        {mode === 'register' &&
+          (legal ? legal.paragraphs.map((p, i) => <p key={i}>{p}</p>) : <p>{t('consent.fallback')}</p>)}
 
-      <input
-        placeholder={t('consent.nickname')}
-        value={nickname}
-        onChange={(e) => setNickname(e.target.value)}
-        maxLength={30}
-        autoComplete="username"
-      />
+        <form onSubmit={(e) => void submit(e)}>
+          <label className="field">
+            <span>{t('consent.nickname')}</span>
+            <input value={nickname} onChange={(e) => setNickname(e.target.value)} maxLength={30} autoComplete="username" />
+          </label>
 
-      {mode === 'register' && (
-        <input
-          placeholder={t('consent.team')}
-          value={team}
-          onChange={(e) => setTeam(e.target.value)}
-          maxLength={30}
-        />
-      )}
+          {mode === 'register' && (
+            <label className="field">
+              <span>{t('consent.team')}</span>
+              <input value={team} onChange={(e) => setTeam(e.target.value)} maxLength={30} />
+            </label>
+          )}
 
-      {mode === 'recover' && (
-        <input
-          placeholder={t('auth.recoveryCodeField')}
-          value={code}
-          onChange={(e) => setCode(e.target.value)}
-          maxLength={40}
-          autoComplete="off"
-        />
-      )}
+          {mode === 'recover' && (
+            <label className="field">
+              <span>{t('auth.recoveryCodeField')}</span>
+              <input value={code} onChange={(e) => setCode(e.target.value)} maxLength={40} autoComplete="off" />
+            </label>
+          )}
 
-      <input
-        type="password"
-        placeholder={t(
-          mode === 'login' ? 'auth.passwordLogin' : mode === 'recover' ? 'auth.newPassword' : 'auth.password',
-        )}
-        value={password}
-        onChange={(e) => setPassword(e.target.value)}
-        maxLength={100}
-        autoComplete={mode === 'login' ? 'current-password' : 'new-password'}
-      />
+          <label className="field">
+            <span>
+              {t(mode === 'login' ? 'auth.passwordLogin' : mode === 'recover' ? 'auth.newPassword' : 'auth.password')}
+            </span>
+            <input
+              type="password"
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+              maxLength={100}
+              autoComplete={mode === 'login' ? 'current-password' : 'new-password'}
+            />
+          </label>
 
-      {mode === 'register' && (
-        <label>
-          <input type="checkbox" checked={consent} onChange={(e) => setConsent(e.target.checked)} />{' '}
-          {legal?.consentLabel ?? t('consent.fallback')}
-        </label>
-      )}
+          {mode === 'register' && (
+            <label className="check">
+              <input type="checkbox" checked={consent} onChange={(e) => setConsent(e.target.checked)} />
+              <span>{legal?.consentLabel ?? t('consent.fallback')}</span>
+            </label>
+          )}
 
-      {error && (
-        <p style={{ color: 'crimson' }}>{t(`auth.error.${error}`, { defaultValue: t('auth.error.generic') })}</p>
-      )}
+          {error && (
+            <p className="notice notice-bad" role="alert">
+              {t(`auth.error.${error}`, { defaultValue: t('auth.error.generic') })}
+            </p>
+          )}
 
-      <button type="submit" disabled={!valid || busy}>
-        {mode === 'register' ? t('consent.start') : t(`auth.${mode}`)}
-      </button>
+          <button type="submit" className="btn-primary" disabled={!valid || busy}>
+            {mode === 'register' ? t('consent.start') : t(`auth.${mode}`)}
+          </button>
+        </form>
 
-      {mode !== 'login' && (
-        <button type="button" onClick={() => switchMode('login')}>
-          {t('auth.haveAccount')}
-        </button>
-      )}
-      {mode !== 'register' && (
-        <button type="button" onClick={() => switchMode('register')}>
-          {t('auth.noAccount')}
-        </button>
-      )}
-      {mode === 'login' && (
-        <button type="button" onClick={() => switchMode('recover')}>
-          {t('auth.forgot')}
-        </button>
-      )}
-    </form>
+        <div className="auth-links">
+          {mode !== 'login' && (
+            <button type="button" className="link" onClick={() => switchMode('login')}>
+              {t('auth.haveAccount')}
+            </button>
+          )}
+          {mode !== 'register' && (
+            <button type="button" className="link" onClick={() => switchMode('register')}>
+              {t('auth.noAccount')}
+            </button>
+          )}
+          {mode === 'login' && (
+            <button type="button" className="link" onClick={() => switchMode('recover')}>
+              {t('auth.forgot')}
+            </button>
+          )}
+        </div>
+      </section>
+    </div>
   );
 }

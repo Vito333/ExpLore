@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react';
+import { lazy, Suspense, useCallback, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { loadAllPois } from './content/loader';
 import type { Lang, Poi } from './content/types';
@@ -9,20 +9,17 @@ import { useGeofence } from './geo/useGeofence';
 import type { Fix } from './geo/pipeline';
 import { getMeta } from './offline/db';
 import { startSyncTriggers } from './offline/sync';
-import MapView from './ui/MapView';
 import Onboarding from './ui/Onboarding';
 import PoiPage from './ui/PoiPage';
 import Profile from './ui/Profile';
 import Ranking from './ui/Ranking';
 
-type Tab = 'map' | 'ranking' | 'profile';
+// La mappa pesa molto: si scarica solo quando serve
+const MapView = lazy(() => import('./ui/MapView'));
 
-const shellStyle = {
-  padding: 16,
-  fontFamily: 'sans-serif',
-  maxWidth: 640,
-  margin: '0 auto',
-} as const;
+type Tab = 'map' | 'ranking' | 'profile';
+const TABS: Tab[] = ['map', 'ranking', 'profile'];
+const TAB_ICON: Record<Tab, string> = { map: '🗺️', ranking: '🏆', profile: '👤' };
 
 export default function App() {
   const { t, i18n } = useTranslation();
@@ -74,52 +71,105 @@ export default function App() {
 
   if (registered === null) return null;
   if (!registered) {
-    return (
-      <main style={shellStyle}>
-        <Onboarding lang={lang} onDone={() => void refresh().then(() => setRegistered(true))} />
-      </main>
-    );
+    return <Onboarding lang={lang} onDone={() => void refresh().then(() => setRegistered(true))} />;
   }
 
   const poi = pois.find((p) => p.id === selected);
   const visitedIds = Object.values(progress).filter((p) => p.visited).map((p) => p.poiId);
+  const progressLabel = t('map.progress', { visited: visitedIds.length, total: pois.length });
 
   return (
-    <main style={shellStyle}>
-      <nav style={{ display: 'flex', gap: 8, marginBottom: 12 }}>
-        {(['map', 'ranking', 'profile'] as Tab[]).map((x) => (
-          <button key={x} onClick={() => { setTab(x); setSelected(null); }} disabled={tab === x}>
+    <div className="app">
+      <header className="topbar">
+        <span className="brand">ExpLore</span>
+        <span className="chip" aria-label={t('points.provisional')}>
+          ⭐ {provisionalPoints(progress, pois)}
+        </span>
+      </header>
+
+      <main className="content">
+        {toast && (
+          <div className="toast" role="status">
+            <span>{toast}</span>
+            <button type="button" aria-label={t('toast.close')} onClick={() => setToast(null)}>
+              ×
+            </button>
+          </div>
+        )}
+        {error && (
+          <p className="notice notice-bad" role="alert">
+            GPS: {error}
+          </p>
+        )}
+
+        {tab === 'map' && !poi && (
+          <>
+            <div className="card">
+              <strong>{progressLabel}</strong>
+              <progress className="meter" max={Math.max(pois.length, 1)} value={visitedIds.length} aria-label={progressLabel} />
+            </div>
+            <Suspense fallback={<p role="status">{t('map.loading')}</p>}>
+              <MapView pois={pois} visitedIds={visitedIds} fix={fix} onSelect={setSelected} />
+            </Suspense>
+            <h2 className="section-title">{t('map.title')}</h2>
+            <ul className="poi-list" aria-label={t('map.list')}>
+              {pois.map((p) => {
+                const visited = visitedIds.includes(p.id);
+                return (
+                  <li key={p.id}>
+                    <button className="poi-item" onClick={() => setSelected(p.id)}>
+                      <span className="poi-name">{p.i18n[lang].title}</span>
+                      <span className={visited ? 'chip chip-good' : 'chip'}>
+                        {visited ? `✓ ${t('map.visited')}` : `🔒 ${t('poi.lockedTag')}`}
+                      </span>
+                    </button>
+                  </li>
+                );
+              })}
+            </ul>
+            {import.meta.env.DEV && (
+              <details className="dev">
+                <summary>Sviluppo: simula l'arrivo</summary>
+                {pois.map((p) => (
+                  <button key={p.id} onClick={() => simulate(p)}>
+                    {t('dev.simulate')} {p.i18n[lang].title}
+                  </button>
+                ))}
+              </details>
+            )}
+          </>
+        )}
+        {tab === 'map' && poi && (
+          <PoiPage
+            poi={poi}
+            lang={lang}
+            progress={progress[poi.id] ?? emptyProgress(poi.id)}
+            onChange={() => void refresh()}
+            onBack={() => setSelected(null)}
+          />
+        )}
+        {tab === 'ranking' && <Ranking />}
+        {tab === 'profile' && <Profile provisional={provisionalPoints(progress, pois)} />}
+      </main>
+
+      <nav className="tabbar" aria-label={t('nav.label')}>
+        {TABS.map((x) => (
+          <button
+            key={x}
+            className="tab"
+            onClick={() => {
+              setTab(x);
+              setSelected(null);
+            }}
+            aria-current={tab === x ? 'page' : undefined}
+          >
+            <span className="tab-icon" aria-hidden="true">
+              {TAB_ICON[x]}
+            </span>
             {t(`tab.${x}`)}
           </button>
         ))}
       </nav>
-
-      {toast && <p onClick={() => setToast(null)} style={{ background: '#e8f5e9', padding: 8 }}>{toast}</p>}
-      {error && <p style={{ color: 'crimson' }}>GPS: {error}</p>}
-
-      {tab === 'map' && !poi && (
-        <>
-          <MapView pois={pois} visitedIds={visitedIds} fix={fix} onSelect={setSelected} />
-          {import.meta.env.DEV &&
-            pois.map((p) => (
-              <button key={p.id} onClick={() => simulate(p)} style={{ marginTop: 8, display: 'block' }}>
-                {t('dev.simulate')} {p.i18n[lang].title}
-              </button>
-            ))}
-        </>
-      )}
-      {tab === 'map' && poi && (
-        <PoiPage
-          poi={poi}
-          lang={lang}
-          progress={progress[poi.id] ?? emptyProgress(poi.id)}
-          onChange={() => void refresh()}
-          onBack={() => setSelected(null)}
-        />
-      )}
-      {tab === 'ranking' && <Ranking />}
-      {tab === 'profile' && <Profile provisional={provisionalPoints(progress, pois)} />}
-    </main>
+    </div>
   );
 }
-
