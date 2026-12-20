@@ -56,7 +56,7 @@ export default function MapView({ pois, visitedIds, fix, onSelect }: Props) {
     markers.current.forEach((m) => m.remove());
     markers.current = pois.map((p) => {
       const visited = visitedKey.split(',').includes(p.id);
-      const m = new maplibregl.Marker({ color: visited ? '#2e7d32' : '#c62828' })
+      const m = new maplibregl.Marker({ color: visited ? '#2e7d32' : '#c4501b' })
         .setLngLat([p.geofence.lng, p.geofence.lat])
         .addTo(map);
       m.getElement().addEventListener('click', () => selectRef.current(p.id));
@@ -74,5 +74,5 @@ export default function MapView({ pois, visitedIds, fix, onSelect }: Props) {
     }
   }, [fix]);
 
-  return <div ref={box} style={{ height: '55vh', width: '100%' }} />;
+  return <div ref={box} className="map" />;
 }
