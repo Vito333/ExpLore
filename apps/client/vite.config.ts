@@ -3,26 +3,31 @@ import { createReadStream, existsSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { defineConfig } from 'vite';
-import type { Plugin } from 'vite';
+import type { Plugin, Connect } from 'vite';
 import react from '@vitejs/plugin-react';
 import { VitePWA } from 'vite-plugin-pwa';
 
 const contentDir = fileURLToPath(new URL('../../content', import.meta.url));
 
-// In sviluppo serve /content/* leggendo la cartella content/ del repository
+function serveContent(req: Connect.IncomingMessage, res: import('node:http').ServerResponse, next: Connect.NextFunction) {
+  const rel = decodeURIComponent((req.url ?? '/').split('?')[0]);
+  const file = join(contentDir, rel);
+  if (!file.startsWith(contentDir) || !existsSync(file) || !statSync(file).isFile()) {
+    return next();
+  }
+  res.setHeader('Content-Type', 'application/json; charset=utf-8');
+  createReadStream(file).pipe(res);
+}
+
+// Serve /content/* sia in dev che in preview leggendo la cartella content/ del repository
 function contentDev(): Plugin {
   return {
     name: 'content-dev',
     configureServer(server) {
-      server.middlewares.use('/content', (req, res, next) => {
-        const rel = decodeURIComponent((req.url ?? '/').split('?')[0]);
-        const file = join(contentDir, rel);
-        if (!file.startsWith(contentDir) || !existsSync(file) || !statSync(file).isFile()) {
-          return next();
-        }
-        res.setHeader('Content-Type', 'application/json; charset=utf-8');
-        createReadStream(file).pipe(res);
-      });
+      server.middlewares.use('/content', serveContent);
+    },
+    configurePreviewServer(server) {
+      server.middlewares.use('/content', serveContent);
     },
   };
 }
@@ -58,5 +63,8 @@ export default defineConfig({
   server: {
     proxy: { '/api': 'http://127.0.0.1:3000' },
     allowedHosts: ['.trycloudflare.com'],
+  },
+  preview: {
+    proxy: { '/api': 'http://127.0.0.1:3000' },
   },
 });
