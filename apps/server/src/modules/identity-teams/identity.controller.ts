@@ -169,7 +169,7 @@ export class IdentityController {
   async me(@Req() req: { userId?: string }) {
     const id = req.userId as string;
     const user = await this.pool.query<{ nickname: string; team: string | null; team_id: string | null }>(
-      `SELECT u.nickname, t.name AS team, u.team.id FROM users u
+      `SELECT u.nickname, t.name AS team, u.team_id FROM users u
        LEFT JOIN teams t ON t.id = u.team_id WHERE u.id = $1`,
       [id],
     );
