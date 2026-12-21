@@ -26,6 +26,8 @@ import {
 } from './auth.service';
 import { AuthGuard } from './auth.guard';
 import { ContentService } from '../heritage-content/content.service';
+import { computeBadges } from './badges';
+
 
 const MAX_FAILED_ATTEMPTS = 5; // al quinto errore l'account si blocca
 const LOCK_MINUTES = 15;
@@ -188,11 +190,15 @@ export class IdentityController {
     );
 
     // Badge calcolati al momento (regole da allineare con docs/regole-gioco.md)
-    const visited = visits.rows.length;
-    const badges: string[] = [];
-    if (visited >= 1) badges.push('first-visit');
-    if (pois.rows[0].n > 0 && visited >= pois.rows[0].n) badges.push('all-places');
-    if (quiz.rows[0].n >= 3) badges.push('quiz-ace');
+    const reason = await this.pool.query<{ reason: string }>(
+      'SELECT reason FROM score_events WHERE user_id = $1',
+      [id],
+    );
+    const badges = computeBadges({
+      reasons: reason.rows.map((r) => r.reason),
+      totalPois: pois.rows[0].n,
+      quizLength: (poiId) => this.content.getPoi(poiId)?.i18n.it.quiz.length ?? null,
+    });
 
     // Avanzamento per luogo, ricostruito da score_events e dai contenuti.
     // Ogni racconto, quiz o missione richiede una visita: ogni luogo con avanzamento ha una riga in visits.
