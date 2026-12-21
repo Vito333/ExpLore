@@ -1,3 +1,4 @@
+
 import { lazy, Suspense, useCallback, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { loadAllPois } from './content/loader';
@@ -19,7 +20,11 @@ const MapView = lazy(() => import('./ui/MapView'));
 
 type Tab = 'map' | 'ranking' | 'profile';
 const TABS: Tab[] = ['map', 'ranking', 'profile'];
-const TAB_ICON: Record<Tab, string> = { map: '🗺️', ranking: '🏆', profile: '👤' };
+const TAB_ICON: Record<Tab, string> = {
+  map: '🗺️',
+  ranking: '🏆',
+  profile: '👤',
+};
 
 export default function App() {
   const { t, i18n } = useTranslation();
@@ -60,7 +65,11 @@ export default function App() {
   );
 
   // La posizione parte SOLO dopo la registrazione con consenso
-  const { fix, error, simulate } = useGeofence(pois, registered === true, (id, f) => void handleEnter(id, f));
+  const { fix, error, simulate } = useGeofence(
+    pois,
+    registered === true,
+    (id, f) => void handleEnter(id, f),
+  );
 
   // Il token non vale più (o è stato tolto): si torna alla schermata di accesso
   useEffect(() => {
@@ -71,12 +80,22 @@ export default function App() {
 
   if (registered === null) return null;
   if (!registered) {
-    return <Onboarding lang={lang} onDone={() => void refresh().then(() => setRegistered(true))} />;
+    return (
+      <Onboarding
+        lang={lang}
+        onDone={() => void refresh().then(() => setRegistered(true))}
+      />
+    );
   }
 
   const poi = pois.find((p) => p.id === selected);
-  const visitedIds = Object.values(progress).filter((p) => p.visited).map((p) => p.poiId);
-  const progressLabel = t('map.progress', { visited: visitedIds.length, total: pois.length });
+  const visitedIds = Object.values(progress)
+    .filter((p) => p.visited)
+    .map((p) => p.poiId);
+  const progressLabel = t('map.progress', {
+    visited: visitedIds.length,
+    total: pois.length,
+  });
 
   return (
     <div className="app">
@@ -91,11 +110,16 @@ export default function App() {
         {toast && (
           <div className="toast" role="status">
             <span>{toast}</span>
-            <button type="button" aria-label={t('toast.close')} onClick={() => setToast(null)}>
+            <button
+              type="button"
+              aria-label={t('toast.close')}
+              onClick={() => setToast(null)}
+            >
               ×
             </button>
           </div>
         )}
+
         {error && (
           <p className="notice notice-bad" role="alert">
             GPS: {error}
@@ -106,27 +130,57 @@ export default function App() {
           <>
             <div className="card">
               <strong>{progressLabel}</strong>
-              <progress className="meter" max={Math.max(pois.length, 1)} value={visitedIds.length} aria-label={progressLabel} />
+
+              {fix && (
+                <span className="chip">
+                  {t('gps.accuracy', {
+                    m: Math.round(fix.accuracy),
+                  })}
+                </span>
+              )}
+
+              <progress
+                className="meter"
+                max={Math.max(pois.length, 1)}
+                value={visitedIds.length}
+                aria-label={progressLabel}
+              />
             </div>
+
             <Suspense fallback={<p role="status">{t('map.loading')}</p>}>
-              <MapView pois={pois} visitedIds={visitedIds} fix={fix} onSelect={setSelected} />
+              <MapView
+                pois={pois}
+                visitedIds={visitedIds}
+                fix={fix}
+                onSelect={setSelected}
+              />
             </Suspense>
+
             <h2 className="section-title">{t('map.title')}</h2>
+
             <ul className="poi-list" aria-label={t('map.list')}>
               {pois.map((p) => {
                 const visited = visitedIds.includes(p.id);
                 return (
                   <li key={p.id}>
-                    <button className="poi-item" onClick={() => setSelected(p.id)}>
-                      <span className="poi-name">{p.i18n[lang].title}</span>
+                    <button
+                      className="poi-item"
+                      onClick={() => setSelected(p.id)}
+                    >
+                      <span className="poi-name">
+                        {p.i18n[lang].title}
+                      </span>
                       <span className={visited ? 'chip chip-good' : 'chip'}>
-                        {visited ? `✓ ${t('map.visited')}` : `🔒 ${t('poi.lockedTag')}`}
+                        {visited
+                          ? `✓ ${t('map.visited')}`
+                          : `🔒 ${t('poi.lockedTag')}`}
                       </span>
                     </button>
                   </li>
                 );
               })}
             </ul>
+
             {import.meta.env.DEV && (
               <details className="dev">
                 <summary>Sviluppo: simula l'arrivo</summary>
@@ -139,6 +193,7 @@ export default function App() {
             )}
           </>
         )}
+
         {tab === 'map' && poi && (
           <PoiPage
             poi={poi}
@@ -148,8 +203,12 @@ export default function App() {
             onBack={() => setSelected(null)}
           />
         )}
+
         {tab === 'ranking' && <Ranking />}
-        {tab === 'profile' && <Profile provisional={provisionalPoints(progress, pois)} />}
+
+        {tab === 'profile' && (
+          <Profile provisional={provisionalPoints(progress, pois)} />
+        )}
       </main>
 
       <nav className="tabbar" aria-label={t('nav.label')}>
