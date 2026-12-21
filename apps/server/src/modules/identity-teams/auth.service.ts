@@ -16,7 +16,18 @@ export const normalizeCode = (c: string) => c.toUpperCase().replace(/[^A-Z0-9]/g
 
 @Injectable()
 export class AuthService {
-  private readonly secret = process.env.AUTH_SECRET ?? 'dev-secret-change-me';
+  private readonly secret = AuthService.loadSecret();
+
+  // In produzione il segreto è obbligatorio e non può essere quello di sviluppo
+  private static loadSecret(): string {
+    const s = process.env.AUTH_SECRET;
+    if (s && s !== 'dev-secret-change-me' && s.length >= 16) return s;
+    if (process.env.NODE_ENV === 'production') {
+      throw new Error('AUTH_SECRET mancante o troppo debole: impostalo nel file .env (almeno 16 caratteri)');
+    }
+    console.warn('[auth] AUTH_SECRET non impostato: uso il valore di sviluppo (non usare in produzione)');
+    return 'dev-secret-change-me';
+  }
 
   private mac(userId: string): string {
     return createHmac('sha256', this.secret).update(userId).digest('base64url');
