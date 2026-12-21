@@ -557,3 +557,9 @@ progress.meter::-moz-progress-bar {
   display: grid;
   justify-items: center;
 }
+
+.badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}

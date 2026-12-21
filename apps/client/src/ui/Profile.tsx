@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { deleteAccount, logout } from '../offline/api';
 import { db, getMeta } from '../offline/db';
+import { loadBadges } from '../offline/badges';
 
 export default function Profile({ provisional }: { provisional: number }) {
   const { t, i18n } = useTranslation();
@@ -9,6 +10,7 @@ export default function Profile({ provisional }: { provisional: number }) {
   const [pending, setPending] = useState(0);
   const [nickname, setNickname] = useState('');
   const [team, setTeam] = useState('');
+  const [badges, setBadges] = useState<string[]>([]);
 
   useEffect(() => {
     const load = async () => {
@@ -18,6 +20,8 @@ export default function Profile({ provisional }: { provisional: number }) {
       setTeam((await getMeta<string>('team')) ?? '');
     };
     void load();
+    void loadBadges().then(setBadges);
+
     const id = window.setInterval(() => void load(), 2000);
     return () => window.clearInterval(id);
   }, []);
@@ -29,7 +33,9 @@ export default function Profile({ provisional }: { provisional: number }) {
   }
 
   async function exit() {
-    if (await logout(() => window.confirm(t('auth.logoutPending')))) window.location.reload();
+    if (await logout(() => window.confirm(t('auth.logoutPending')))) {
+      window.location.reload();
+    }
   }
 
   const lang = i18n.language.startsWith('it') ? 'it' : 'en';
@@ -48,6 +54,7 @@ export default function Profile({ provisional }: { provisional: number }) {
             {team && <p className="source">{team}</p>}
           </div>
         </div>
+
         <div className="stats">
           <div className="stat">
             <strong>{provisional}</strong>
@@ -65,12 +72,33 @@ export default function Profile({ provisional }: { provisional: number }) {
       </div>
 
       <div className="card">
+        <h3>{t('profile.badges')}</h3>
+        {badges.length === 0 ? (
+          <p className="source">{t('profile.noBadges')}</p>
+        ) : (
+          <div className="badges">
+            {badges.map((b) => (
+              <span key={b} className="chip chip-good">
+                🏅 {t(`badge.${b}`, { defaultValue: b })}
+              </span>
+            ))}
+          </div>
+        )}
+      </div>
+
+      <div className="card">
         <h3>{t('profile.language')}</h3>
         <div className="seg">
-          <button aria-pressed={lang === 'it'} onClick={() => void i18n.changeLanguage('it')}>
+          <button
+            aria-pressed={lang === 'it'}
+            onClick={() => void i18n.changeLanguage('it')}
+          >
             IT
           </button>
-          <button aria-pressed={lang === 'en'} onClick={() => void i18n.changeLanguage('en')}>
+          <button
+            aria-pressed={lang === 'en'}
+            onClick={() => void i18n.changeLanguage('en')}
+          >
             EN
           </button>
         </div>
