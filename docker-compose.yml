@@ -25,7 +25,7 @@ services:
       context: .
       dockerfile: apps/server/Dockerfile
     environment:
-      AUTH_SECRET: ${AUTH_SECRET:-dev-secret-change-me}
+      AUTH_SECRET: ${AUTH_SECRET:?imposta AUTH_SECRET nel file .env}
       CONTENT_DIR: /content/poi
       NODE_ENV: production
       PORT: "3000"
