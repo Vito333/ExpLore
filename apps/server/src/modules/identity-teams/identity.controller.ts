@@ -279,10 +279,18 @@ export class IdentityController {
   async remove(@Req() req: { userId?: string }) {
     const id = req.userId as string;
     await withTransaction(this.pool, async (db) => {
+      const t = await db.query<{ team_id: string | null }>('SELECT team_id FROM users WHERE id = $1', [id]);
       await db.query('DELETE FROM score_events WHERE user_id = $1', [id]);
       await db.query('DELETE FROM visits WHERE user_id = $1', [id]);
       await db.query('DELETE FROM processed_ops WHERE user_id = $1', [id]);
       await db.query('DELETE FROM users WHERE id = $1', [id]);
+      const teamId = t.rows[0]?.team_id;
+      if (teamId) {
+        await db.query(
+          'DELETE FROM teams WHERE id = $1 AND NOT EXISTS (SELECT 1 FROM users WHERE team_id = $1)',
+          [teamId],
+        );
+      }
     });
     return { deleted: true };
   }
