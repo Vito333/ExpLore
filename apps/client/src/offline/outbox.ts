@@ -11,7 +11,6 @@ export async function getDeviceId(): Promise<string> {
   });
 }
 
-// Aggiunge un comando numerato alla coda. Numero e inserimento sono atomici.
 export async function enqueue(
   type: OutboxCommand['type'],
   payload: Record<string, unknown>,

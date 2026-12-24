@@ -1,4 +1,3 @@
-// Copia i luoghi di content/poi nella tabella pois. Si può rilanciare quante volte si vuole.
 const { Pool } = require('pg');
 const fs = require('node:fs');
 const path = require('node:path');

@@ -9,7 +9,7 @@ export const verifySecret = (s: string, stored: string) => {
   const [salt, h] = stored.split(':');
   return timingSafeEqual(scryptSync(s, Buffer.from(salt, 'hex'), 64), Buffer.from(h, 'hex'));
 };
-const ALPHABET = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';   // 32 simboli, senza I e O
+const ALPHABET = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
 export const newRecoveryCode = () =>
   [...randomBytes(16)].map((b) => ALPHABET[b % 32]).join('').match(/.{4}/g)!.join('-');
 export const normalizeCode = (c: string) => c.toUpperCase().replace(/[^A-Z0-9]/g, '');
@@ -18,7 +18,6 @@ export const normalizeCode = (c: string) => c.toUpperCase().replace(/[^A-Z0-9]/g
 export class AuthService {
   private readonly secret = AuthService.loadSecret();
 
-  // In produzione il segreto è obbligatorio e non può essere quello di sviluppo
   private static loadSecret(): string {
     const s = process.env.AUTH_SECRET;
     if (s && s !== 'dev-secret-change-me' && s.length >= 16) return s;

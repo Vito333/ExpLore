@@ -1,4 +1,4 @@
-// Badge del gioco (regole in docs/regole-gioco.md). Funzione pura: si prova senza database.
+// Badge del gioco (regole in docs/regole-gioco.md).
 export interface BadgeInput {
   // motivi dei punti dell'utente: visit:<luogo>, story:<luogo>, quiz:<luogo>:<domanda>, mission:<id missione>
   reasons: string[];
@@ -11,7 +11,6 @@ export function computeBadges({ reasons, totalPois, quizLength }: BadgeInput): s
   const stories = reasons.filter((r) => r.startsWith('story:')).length;
   const missions = reasons.filter((r) => r.startsWith('mission:')).length;
 
-  // risposte giuste per luogo (ogni risposta giusta vale una riga quiz:<luogo>:<domanda>)
   const correct = new Map<string, number>();
   for (const r of reasons) {
     const m = /^quiz:([^:]+):/.exec(r);
@@ -23,11 +22,11 @@ export function computeBadges({ reasons, totalPois, quizLength }: BadgeInput): s
   });
 
   const badges: string[] = [];
-  if (visits >= 1) badges.push('first-step'); // Primo passo
-  if (stories >= 5) badges.push('curious'); // Curioso
-  if (expert) badges.push('expert'); // Esperto
-  if (missions >= 1) badges.push('mission-complete'); // Missione compiuta
-  if (missions >= 5) badges.push('explorer'); // Esploratore
-  if (totalPois > 0 && missions >= totalPois) badges.push('master-of-bari'); // Maestro di Bari
+  if (visits >= 1) badges.push('first-step');
+  if (stories >= 5) badges.push('curious');
+  if (expert) badges.push('expert');
+  if (missions >= 1) badges.push('mission-complete');
+  if (missions >= 5) badges.push('explorer');
+  if (totalPois > 0 && missions >= totalPois) badges.push('master-of-bari');
   return badges;
 }

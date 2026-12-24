@@ -1,7 +1,6 @@
 import { useRef, useState } from 'react';
 import { distanceMeters } from './haversine';
 
-// Punto di prova: sostituisci con coordinate prese da una mappa
 const TARGET = { lat: 41.108810, lng: 16.879121 };
 
 type Reading = { t: string; lat: number; lng: number; acc: number; dist: number };

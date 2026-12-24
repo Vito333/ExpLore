@@ -5,8 +5,6 @@ import { getProgress, saveProgress } from '../game/progress';
 
 export type FlushStatus = 'ok' | 'error' | 'no-session';
 
-// Invia la coda al server. Se la rete cade, fetch lancia un errore: lo gestisce chi chiama.
-// Non usa nulla della pagina (window): la possono chiamare sia l'app sia il service worker.
 export async function flushOutbox(): Promise<FlushStatus> {
   const token = await getMeta<string>('token');
   if (!token) return 'no-session';
@@ -28,11 +26,10 @@ export async function flushOutbox(): Promise<FlushStatus> {
   const parsed = SyncResponseSchema.safeParse(await res.json());
   if (!parsed.success) return 'error';
 
-  // acked, rejected o conflict sono esiti definitivi: il server li ha registrati
   await db.outbox.bulkDelete(parsed.data.results.map((r) => r.seq));
   await setMeta('totalPoints', parsed.data.totalPoints);
 
-  // l'esito finale della missione lo decide il server
+  // l'esito finale della missione lo decide il servers
   for (const r of parsed.data.results) {
     const c = batch.find((b) => b.seq === r.seq);
     if (c?.type !== 'MissionCompleted') continue;

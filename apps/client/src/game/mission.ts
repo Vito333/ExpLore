@@ -17,5 +17,5 @@ const TABLE: Record<MissionState, Partial<Record<MissionEvent, MissionState>>> =
 };
 
 export function nextState(state: MissionState, event: MissionEvent): MissionState {
-  return TABLE[state][event] ?? state; // evento non valido: si resta dov'è
+  return TABLE[state][event] ?? state;
 }

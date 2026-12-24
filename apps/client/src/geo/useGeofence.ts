@@ -54,7 +54,6 @@ export function useGeofence(
     };
   }, [enabled, pois, dispatch]);
 
-  // Solo sviluppo: tre letture precise al centro del luogo, distanziate nel tempo
   const simulate = useCallback(
     (poi: Poi) => {
       const engine = engineRef.current;
