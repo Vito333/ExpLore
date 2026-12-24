@@ -38,7 +38,7 @@ self.addEventListener('sync', (event) => {
   if (e.tag !== 'explore-sync') return;
   e.waitUntil(
     flushOutbox().then((status) => {
-      if (status === 'error') throw new Error('retry'); // l'errore dice al browser di riprovare
+      if (status === 'error') throw new Error('retry');
     }),
   );
 });

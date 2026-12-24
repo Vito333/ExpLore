@@ -25,7 +25,7 @@ export class ContentService {
   private readonly challengesPath = resolve(this.dir, '..', 'challenges.json');
 
   getPoi(id: string): PoiContent | null {
-    if (!/^[a-z0-9-]+$/.test(id)) return null; // evita percorsi tipo ../
+    if (!/^[a-z0-9-]+$/.test(id)) return null;
     try {
       return JSON.parse(readFileSync(join(this.dir, `${id}.json`), 'utf8')) as PoiContent;
     } catch {

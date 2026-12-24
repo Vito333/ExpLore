@@ -3,7 +3,6 @@ import { MeSchema } from './protocol';
 import { emptyProgress } from '../game/progress';
 import type { MissionState } from '../game/mission';
 
-// Ricostruisce il profilo locale dallo stato ufficiale del server
 export async function restoreFromServer(): Promise<void> {
   const token = await getMeta<string>('token');
   if (!token) return;

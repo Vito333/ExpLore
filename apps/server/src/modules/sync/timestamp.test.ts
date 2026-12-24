@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { checkTimestamp, FUTURE_TOLERANCE_MS } from './timestamp';
 
 const NOW = Date.parse('2026-12-18T10:00:00Z');
-const ANCHOR = NOW - 60 * 60_000; // un'ora fa
+const ANCHOR = NOW - 60 * 60_000;
 
 describe('checkTimestamp', () => {
   it('accetta un orario recente', () => {

@@ -50,7 +50,7 @@ describe('GeofenceEngine', () => {
     e.push(fix(5, 0));
     e.push(fix(5, 1500));
     e.push(fix(5, 3000));
-    expect(e.push(fix(50, 10000))).toEqual([]); // oltre 40 m ma dentro il margine di uscita
+    expect(e.push(fix(50, 10000))).toEqual([]);
     const ev = e.push(fix(70, 20000));
     expect(ev[0].type).toBe('PoiExited');
   });

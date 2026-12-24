@@ -9,7 +9,7 @@ export interface KeyValue {
 
 class ExploreDB extends Dexie {
   declare outbox: Table<OutboxCommand, number>; // coda, chiave: seq
-  declare meta: Table<KeyValue, string>; // deviceId, token, punti ufficiali...
+  declare meta: Table<KeyValue, string>; // deviceId, token, punti ufficiali ecc...
   declare progress: Table<KeyValue, string>; // avanzamento per luogo
 
   constructor() {

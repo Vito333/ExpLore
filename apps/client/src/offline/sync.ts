@@ -17,7 +17,7 @@ export async function syncNow(): Promise<SyncStatus> {
   try {
     return await flushOutbox();
   } catch {
-    return 'error'; // rete caduta a metà: i comandi restano in coda
+    return 'error';
   } finally {
     running = false;
   }
@@ -55,8 +55,6 @@ export function startSyncTriggers(): void {
   scheduleSync();
 }
 
-// Chiede al browser di inviare la coda anche ad app chiusa (solo Chrome per Android).
-// Non si aspetta: senza service worker (sviluppo) "ready" non si risolve mai.
 async function registerBackgroundSync(): Promise<void> {
   try {
     const reg = await navigator.serviceWorker?.ready;

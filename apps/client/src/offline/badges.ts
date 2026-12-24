@@ -1,7 +1,6 @@
 import { getMeta, setMeta } from './db';
 import { MeSchema } from './protocol';
 
-// Prima la rete; se non c'è, l'ultimo elenco salvato
 export async function loadBadges(): Promise<string[]> {
   try {
     const token = await getMeta<string>('token');

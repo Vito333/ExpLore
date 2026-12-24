@@ -8,11 +8,9 @@ import { syncNow } from './sync';
 export type { Leaderboard };
 
 export interface AuthOptions {
-  // chiede conferma quando su questo telefono ci sono azioni non inviate di un altro account
   confirmSwitch?: () => boolean;
 }
 
-// Chiamata comune a registrazione, accesso e recupero
 async function authCall(path: 'register' | 'login' | 'recover', body: unknown) {
   const res = await fetch(`/api/auth/${path}`, {
     method: 'POST',
@@ -29,7 +27,6 @@ async function authCall(path: 'register' | 'login' | 'recover', body: unknown) {
 }
 
 // Se su questo telefono c'era un altro account, via i suoi dati locali.
-// NON si toccano deviceId e nextSeq: la coppia (deviceId, seq) non deve mai ripetersi.
 async function dropPreviousUser(newUserId: string, confirmSwitch: () => boolean): Promise<void> {
   const old = await getMeta<string>('userId');
   if (!old || old === newUserId) return;
@@ -91,7 +88,6 @@ export async function logout(confirmLeave: () => boolean = () => true): Promise<
   return true;
 }
 
-// Prima la rete; se non c'è, l'ultima copia salvata
 export async function loadLeaderboard(): Promise<{ data: Leaderboard | null; stale: boolean }> {
   try {
     const res = await fetch('/api/leaderboard');

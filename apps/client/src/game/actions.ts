@@ -9,7 +9,7 @@ export async function onPoiEntered(
   pos: { lat: number; lng: number; accuracy: number },
 ): Promise<boolean> {
   const p = await getProgress(poi.id);
-  if (p.visited) return false; // già registrata: niente comando doppio
+  if (p.visited) return false;
   p.visited = true;
   p.state = nextState(p.state, 'ENTER');
   await saveProgress(p);
@@ -33,7 +33,7 @@ export async function answerQuestion(
   answerIndex: number,
 ): Promise<PoiProgress> {
   const p = await getProgress(poi.id);
-  if (!p.storyViewed || p.answers[questionId] !== undefined) return p; // si risponde una volta
+  if (!p.storyViewed || p.answers[questionId] !== undefined) return p;
   p.answers[questionId] = answerIndex;
   await saveProgress(p);
   await recordAction('QuizAnswered', { poiId: poi.id, questionId, answerIndex });

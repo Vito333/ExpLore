@@ -16,7 +16,7 @@ export interface Fence {
 
 export interface GeofenceConfig {
   maxAccuracyM: number; // letture più imprecise vengono scartate
-  exitMarginM: number; // si esce solo oltre raggio + margine (isteresi)
+  exitMarginM: number; // si esce solo oltre raggio + margine
   confirmFixes: number; // letture consecutive dentro per confermare
   minDwellMs: number; // permanenza minima dentro
   maxSpeedMps: number; // salti più veloci sono rumore

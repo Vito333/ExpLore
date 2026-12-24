@@ -58,7 +58,6 @@ export class SyncService {
       (a, b) => a.deviceId.localeCompare(b.deviceId) || a.seq - b.seq,
     );
 
-    // una volta sola, a inizio batch: i comandi possono venire da più dispositivi
     const anchors = new Map<string, number>();
     for (const d of new Set(commands.map((c) => c.deviceId))) {
       const r = await this.pool.query<{ t: Date | null }>(
@@ -131,7 +130,7 @@ export class SyncService {
         const again = await this.findExisting(cmd);
         if (again) return this.fromExisting(userId, cmd, again);
       }
-      throw err; // errore vero: il client riprova, e l'idempotenza protegge
+      throw err;
     }
   }
 
@@ -160,7 +159,6 @@ export class SyncService {
   }
 
   private async award(db: PoolClient, userId: string, reason: string, points: number) {
-    // l'indice unico (user_id, reason) rende l'assegnazione idempotente
     await db.query(
       `INSERT INTO score_events (user_id, reason, points) VALUES ($1, $2, $3)
        ON CONFLICT (user_id, reason) DO NOTHING`,
@@ -241,7 +239,6 @@ export class SyncService {
     const q = this.content.getPoi(poiId)?.i18n.it.quiz.find((x) => x.id === questionId);
     if (!q) return no('unknown-question');
 
-    // la risposta scelta si salva; una risposta giusta, una volta registrata, non si sovrascrive
     await db.query(
       `INSERT INTO quiz_answers (user_id, poi_id, question_id, answer_index)
        VALUES ($1, $2, $3, $4)
@@ -251,7 +248,7 @@ export class SyncService {
       [userId, poiId, questionId, answerIndex, q.correctIndex],
     );
 
-    if (answerIndex !== q.correctIndex) return ok('wrong-answer'); // nessun punto, azione valida
+    if (answerIndex !== q.correctIndex) return ok('wrong-answer');
     await this.award(db, userId, `quiz:${poiId}:${questionId}`, SCORE_RULES.quizCorrect);
     return ok();
   }
