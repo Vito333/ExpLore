@@ -45,10 +45,13 @@ Tempi principali: First Contentful Paint 0,9 s; Largest Contentful Paint 0,9 s
 
 | Problema | Categoria | Causa | Stato |
 |---|---|---|---|
-| Manca l'elemento `main` | Accessibilità | La pagina non aveva un elemento `<main>` | Corretto |
+| Manca l'elemento `main` | Accessibilità | La schermata di accesso non aveva un elemento `<main>`: c'era solo dopo l'accesso | Corretto |
 | Manca la meta description | SEO | Mancava `<meta name="description">` | Corretto |
-| `robots.txt` non valido | SEO | Il server risponde con la pagina principale anche a indirizzi che non esistono, e Lighthouse legge HTML al posto di un file di testo | Non è un difetto dell'app |
-| `llms.txt` e manifest ARD non validi | Agentic Browsing | Stessa causa dei precedenti | Non rilevante per il progetto |
+| `robots.txt` non valido | SEO | Il server rispondeva con la pagina principale al posto di un file di testo | Corretto con l'aggiunta di `apps/client/public/robots.txt` |
+
+### Ambito della misurazione
+
+Lighthouse misura la schermata di accesso (utente non registrato), su build di produzione e con emulazione mobile. Le schermate successive all'accesso (mappa, luogo, classifica, profilo) non sono incluse nel punteggio.
 
 ### Installabilità
 
