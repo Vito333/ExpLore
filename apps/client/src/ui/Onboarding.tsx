@@ -79,7 +79,7 @@ export default function Onboarding({ lang, onDone }: { lang: Lang; onDone: () =>
   // Dopo registrazione o recupero: il codice si mostra una sola volta
   if (newCode !== null) {
     return (
-      <div className="auth">
+      <main className="auth">
         {hero}
         <section className="card auth-card">
           <h1>{t('auth.recoveryTitle')}</h1>
@@ -99,7 +99,7 @@ export default function Onboarding({ lang, onDone }: { lang: Lang; onDone: () =>
             {t('auth.continue')}
           </button>
         </section>
-      </div>
+      </main>
     );
   }
 
@@ -112,7 +112,7 @@ export default function Onboarding({ lang, onDone }: { lang: Lang; onDone: () =>
   const title = mode === 'register' ? (legal?.title ?? t('consent.title')) : t(`auth.${mode}`);
 
   return (
-    <div className="auth">
+    <main className="auth">
       {hero}
       <section className="card auth-card">
         <h1>{title}</h1>
@@ -189,6 +189,6 @@ export default function Onboarding({ lang, onDone }: { lang: Lang; onDone: () =>
           )}
         </div>
       </section>
-    </div>
+    </main>
   );
 }
