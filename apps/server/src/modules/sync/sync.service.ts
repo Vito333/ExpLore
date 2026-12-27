@@ -239,14 +239,13 @@ export class SyncService {
     const q = this.content.getPoi(poiId)?.i18n.it.quiz.find((x) => x.id === questionId);
     if (!q) return no('unknown-question');
 
-    await db.query(
+    const ins = await db.query(
       `INSERT INTO quiz_answers (user_id, poi_id, question_id, answer_index)
-       VALUES ($1, $2, $3, $4)
-       ON CONFLICT (user_id, poi_id, question_id)
-       DO UPDATE SET answer_index = EXCLUDED.answer_index, answered_at = now()
-       WHERE quiz_answers.answer_index <> $5`,
-      [userId, poiId, questionId, answerIndex, q.correctIndex],
+      VALUES ($1, $2, $3, $4)
+      ON CONFLICT (user_id, poi_id, question_id) DO NOTHING`,
+      [userId, poiId, questionId, answerIndex],
     );
+    if (ins.rowCount === 0) return ok('already-answered');
 
     if (answerIndex !== q.correctIndex) return ok('wrong-answer');
     await this.award(db, userId, `quiz:${poiId}:${questionId}`, SCORE_RULES.quizCorrect);
