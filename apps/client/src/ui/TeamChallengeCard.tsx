@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import type { Lang } from '../content/types';
-import { loadChallengeTexts, loadTeamChallenges } from '../offline/teamChallenges';
+import { loadTeamChallenges } from '../offline/api';
+import { loadChallengeTexts } from '../offline/teamChallenges';
 import type { ChallengeTexts, TeamChallenge } from '../offline/teamChallenges';
 
 export default function TeamChallengeCard() {

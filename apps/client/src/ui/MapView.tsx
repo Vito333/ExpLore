@@ -1,8 +1,11 @@
 import { useEffect, useRef } from 'react';
 import * as maplibregl from 'maplibre-gl';
+import maplibreWorkerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?url';
 import 'maplibre-gl/dist/maplibre-gl.css';
 import type { Poi } from '../content/types';
 import type { Fix } from '../geo/pipeline';
+
+maplibregl.setWorkerUrl(maplibreWorkerUrl);
 
 interface Props {
   pois: Poi[];

@@ -12,9 +12,11 @@ export interface ChallengeTexts {
   description?: string;
 }
 
-export interface TeamChallengesResult {
-  data: TeamChallenge[];
-  stale: boolean;
+interface ChallengesContent {
+  challenges?: Array<{
+    id: string;
+    i18n?: Partial<Record<Lang, ChallengeTexts>>;
+  }>;
 }
 
 const FALLBACK_TEXTS: Record<Lang, Record<string, ChallengeTexts>> = {
@@ -22,30 +24,27 @@ const FALLBACK_TEXTS: Record<Lang, Record<string, ChallengeTexts>> = {
   en: {},
 };
 
-export async function loadTeamChallenges(): Promise<TeamChallengesResult> {
+export async function loadChallengeTexts(
+  lang: Lang
+): Promise<Record<string, ChallengeTexts>> {
   try {
-    const res = await fetch('/api/team-challenges');
-    if (!res.ok) {
-      return { data: [], stale: false };
-    }
-    const json = (await res.json()) as { data?: TeamChallenge[]; stale?: boolean };
-    return {
-      data: Array.isArray(json.data) ? json.data : [],
-      stale: Boolean(json.stale),
-    };
-  } catch {
-    return { data: [], stale: false };
-  }
-}
+    const res = await fetch('/content/challenges.json');
 
-export async function loadChallengeTexts(lang: Lang): Promise<Record<string, ChallengeTexts>> {
-  try {
-    const res = await fetch(`/api/team-challenges/texts?lang=${encodeURIComponent(lang)}`);
     if (!res.ok) {
       return FALLBACK_TEXTS[lang] ?? {};
     }
-    const data = (await res.json()) as Record<string, ChallengeTexts>;
-    return data && typeof data === 'object' ? data : FALLBACK_TEXTS[lang] ?? {};
+
+    const content = (await res.json()) as ChallengesContent;
+
+    return Object.fromEntries(
+      (content.challenges ?? []).flatMap((challenge) => {
+        const texts = challenge.i18n?.[lang];
+
+        return texts
+          ? [[challenge.id, texts] as const]
+          : [];
+      })
+    );
   } catch {
     return FALLBACK_TEXTS[lang] ?? {};
   }
