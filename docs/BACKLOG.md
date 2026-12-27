@@ -28,8 +28,8 @@
 - [✓] Simulazione di due client offline sulla stessa missione
 - [✓] Test unitari su filtri e condizioni di sblocco
 - [✓] Prove sul campo a Turi
-- [ ] Prove sul campo a Bari
-- [ ] Audit Lighthouse e accessibilita
+- [✓] Prove sul campo a Bari
+- [✓] Audit Lighthouse (schermata di accesso) e accessibilita
 
 ## Fase 4 - M5 Consegna (settimana 10)
 - [ ] Relazione finale

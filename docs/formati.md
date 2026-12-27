@@ -230,7 +230,7 @@ Le regole dei badge sono da allineare con `docs/regole-gioco.md`.
 
 ### DELETE /api/me
 
-Richiede il token. Cancella i punti, i luoghi visitati, le azioni già elaborate (compreso il `deviceId`) e l'utente. La squadra non viene toccata. Risposta: `{ "deleted": true }`.
+Richiede il token. Cancella i punti, i luoghi visitati, le azioni già elaborate (compreso il `deviceId`), l'utente e la squadra se resta senza giocatori. Risposta: `{ "deleted": true }`.
 
 Dopo la cancellazione il vecchio token dà 401 e il nickname torna disponibile.
 
