@@ -29,3 +29,5 @@ jobs:
       - uses: actions/checkout@v4
       - run: cp .env.example .env
       - run: docker compose --profile full build
+        env:
+          AUTH_SECRET: valore-finto-solo-per-la-ci
