@@ -10,8 +10,8 @@
 | Acquedotto Pugliese | 45 | 2 | 14 | 18 | 44 | 5G |
 | Teatro Petruzzelli | 45 | 1 | 8-13 | 10 | 41 | 5G |
 | Teatro Petruzzelli | 45 | 2 | 8-13 | 25 | 47 | 4G |
-| Castello Svevo | 50 | 1 | 46,5 | 10 | 43 | 4G |
-| Castello Svevo | 50 | 2 | 49 | 10 | 49 | 3G |
+| Castello Svevo | 50 | 1 | 10 | 15 | 43 | 4G |
+| Castello Svevo | 50 | 2 | 10 | 30 | 49 | 3G |
 | Palazzo Fizzarotti | 50 | 1 | 9-12 | 8 | 36 | 5G |
 | Palazzo Fizzarotti | 50 | 2 | 9-12 | 20 | 46 | 4G |
 
