@@ -16,7 +16,7 @@
 ## Conclusioni
 - Errore tipico del GPS: circa 6 m (errore = distanza misurata - distanza reale: 6-7, 2-3 e 6-7 m)
 - Errore massimo osservato: 7 m
-- Soglia di accuratezza per scartare le letture: 10 m
+- Soglia di accuratezza per scartare le letture: 10 m. Soglia poi mantenuta a 50 m in base alle rilevazioni di Bari (8–14 m); vedi prove-fase3.md
 
 ## Osservazioni
 - L'accuratezza dichiarata dal telefono (3-6 m) è in linea con l'errore osservato sulla distanza (2-7 m).

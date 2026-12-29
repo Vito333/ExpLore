@@ -6,16 +6,16 @@
 
 | Luogo | Raggio (m) | Tel. | Accuratezza GPS (m) | Sblocco (s) | Distanza stimata (m) | Rete |
 |---|---|---|---|---|---|---|
-| Acquedotto Pugliese | 45 | 1 | 42 | 12 | 38 | 4G |
-| Acquedotto Pugliese | 45 | 2 | 45,5 | 18 | 44 | 5G |
-| Teatro Petruzzelli | 45 | 1 | 44 | 10 | 41 | 5G |
-| Teatro Petruzzelli | 45 | 2 | 48 | 25 | 47 | 4G |
-| Castello Svevo | 50 | 1 | 46,5 | 15 | 43 | 4G |
-| Castello Svevo | 50 | 2 | 49 | 30 | 49 | 3G |
-| Palazzo Fizzarotti | 50 | 1 | 41 | 8 | 36 | 5G |
-| Palazzo Fizzarotti | 50 | 2 | 47,5 | 20 | 46 | 4G |
+| Acquedotto Pugliese | 45 | 1 | 14 | 12 | 38 | 4G |
+| Acquedotto Pugliese | 45 | 2 | 14 | 18 | 44 | 5G |
+| Teatro Petruzzelli | 45 | 1 | 8-13 | 10 | 41 | 5G |
+| Teatro Petruzzelli | 45 | 2 | 8-13 | 25 | 47 | 4G |
+| Castello Svevo | 50 | 1 | 46,5 | 10 | 43 | 4G |
+| Castello Svevo | 50 | 2 | 49 | 10 | 49 | 3G |
+| Palazzo Fizzarotti | 50 | 1 | 9-12 | 8 | 36 | 5G |
+| Palazzo Fizzarotti | 50 | 2 | 9-12 | 20 | 46 | 4G |
 
-Sintesi: accuratezza dichiarata 41–49 m (media 45,4 m); tempo tra ingresso e sblocco 8–30 s (media 17,3 s, mediana 16,5 s); 90° percentile dell'accuratezza 48,3 m per interpolazione lineare (49 m con il metodo del rango più vicino). La soglia di 50 m (`maxAccuracyM`) è mantenuta. Nessuna lettura scartata e nessuna prova fallita; i falsi positivi non sono stati provati sul campo. Nessuna prova in un vicolo stretto.
+Sintesi: accuratezza dichiarata da 8 a 14 m, uguale sui due telefoni nello stesso luogo; dove è annotata come intervallo, la media è compresa tra 10,3 m (estremi inferiori) e 12,3 m (estremi superiori). I valori inizialmente registrati erano errati e sono stati corretti dal gruppo sulla base di foto e video delle prove. Tempo tra ingresso e sblocco 8–30 s (media 17,3 s, mediana 16,5 s). Usando l'estremo superiore di ogni intervallo, il 90° percentile dell'accuratezza è 14 m e coincide con il massimo. La soglia di 50 m (`maxAccuracyM`) resta nel codice e lascia un margine ampio; con 8 rilevazioni, tutte riuscite, non si può stimare quante letture o visite andrebbero perse con una soglia più stretta. La soglia di 10 m suggerita dalla prova del Politecnico (3–6 m) avrebbe scartato le letture dell'Acquedotto (14 m) e i valori più alti di Petruzzelli (13 m) e Fizzarotti (12 m). Nessuna lettura scartata e nessuna prova fallita; i falsi positivi non sono stati provati sul campo. Nessuna prova in un vicolo stretto.
 
 **Turi.** Prove precedenti sul ramo `prova/turi` (non unito a `main`): primo sblocco dopo 30 secondi, altre tre prove corrette.
 
