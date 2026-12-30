@@ -32,5 +32,5 @@
 - [✓] Audit Lighthouse (schermata di accesso) e accessibilita
 
 ## Fase 4 - M5 Consegna (settimana 10)
-- [ ] Relazione finale
-- [ ] Consegna applicazione e relazione
+- [✓] Relazione finale
+- [✓] Consegna applicazione e relazione
