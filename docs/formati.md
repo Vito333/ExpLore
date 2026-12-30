@@ -218,15 +218,16 @@ Richiede il token. Risposta:
 | `visitedPoiIds` | Elenco degli `id` dei luoghi visitati |
 | `badges` | Elenco dei badge ottenuti (vedi sotto) |
 
-I badge sono calcolati al momento della richiesta:
+I badge sono sei e sono calcolati dal server al momento della richiesta, dagli eventi di punteggio registrati:
 
-| Badge | Condizione |
-|---|---|
-| `first-visit` | Almeno un luogo visitato |
-| `all-places` | Luoghi visitati almeno quanti sono i luoghi nel database (e il database ne contiene almeno uno) |
-| `quiz-ace` | Almeno 3 eventi di punteggio di tipo quiz |
-
-Le regole dei badge sono da allineare con `docs/regole-gioco.md`.
+| Badge | Identificativo | Condizione |
+|---|---|---|
+| Primo passo | `first-step` | Almeno un luogo visitato |
+| Curioso | `curious` | Racconto letto in almeno 5 luoghi |
+| Esperto | `expert` | Risposte giuste a tutte le domande di almeno un luogo |
+| Missione compiuta | `mission-complete` | Almeno una missione completata |
+| Esploratore | `explorer` | Missione completata in almeno 5 luoghi |
+| Maestro di Bari | `master-of-bari` | Missione completata in tutti i luoghi (e il database ne contiene almeno uno) |
 
 ### DELETE /api/me
 
