@@ -15,6 +15,7 @@ Comandi per PowerShell, dalla cartella del progetto.
     Copy-Item .env.example .env
     npm ci
 
+Avviare Docker.
 Apri `.env` e imposta:
 - `POSTGRES_PASSWORD`: una password a scelta.
 - `AUTH_SECRET`: una stringa casuale di almeno 16 caratteri, obbligatoria
@@ -40,6 +41,8 @@ Avvia database, server e proxy Caddy con l'app già compilata.
 Il database gira in Docker; server e client sul PC con ricarica automatica.
 
     npm run db:up
+    $env:DATABASE_URL="postgres://explore:<password>@localhost:5432/explore" 
+    docker compose exec db psql -U explore -d explore -c "ALTER USER explore PASSWORD '<password>'"
     npm run seed -w apps/server
     npm run dev:server     # terminale 1: API su http://localhost:3000
     npm run dev:client     # terminale 2: client Vite (indirizzo stampato nel terminale)

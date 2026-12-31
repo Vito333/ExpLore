@@ -12,11 +12,11 @@ interface Legal {
 
 type Mode = 'login' | 'register' | 'recover';
 
-function downloadTxt(code: string) {
-  const url = URL.createObjectURL(new Blob([`ExpLore - codice di recupero: ${code}\n`], { type: 'text/plain' }));
+function downloadTxt(text: string, fileName: string) {
+  const url = URL.createObjectURL(new Blob([`${text}\n`], { type: 'text/plain' }));
   const a = document.createElement('a');
   a.href = url;
-  a.download = 'explore-codice-recupero.txt';
+  a.download = fileName;
   a.click();
   URL.revokeObjectURL(url);
 }
@@ -28,6 +28,7 @@ export default function Onboarding({ lang, onDone }: { lang: Lang; onDone: () =>
   const [nickname, setNickname] = useState('');
   const [team, setTeam] = useState('');
   const [password, setPassword] = useState('');
+  const [showPassword, setShowPassword] = useState(false);
   const [code, setCode] = useState(''); // codice di recupero digitato (modalità "recupera")
   const [consent, setConsent] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -46,6 +47,7 @@ export default function Onboarding({ lang, onDone }: { lang: Lang; onDone: () =>
     setMode(m);
     setError(null);
     setPassword('');
+    setShowPassword(false);
   }
 
   async function submit(e: FormEvent) {
@@ -88,7 +90,7 @@ export default function Onboarding({ lang, onDone }: { lang: Lang; onDone: () =>
           <button type="button" onClick={() => void navigator.clipboard.writeText(newCode)}>
             {t('auth.copy')}
           </button>
-          <button type="button" onClick={() => downloadTxt(newCode)}>
+          <button type="button" onClick={() => downloadTxt(t('auth.fileText', { code: newCode }), t('auth.fileName'))}>
             {t('auth.download')}
           </button>
           <label className="check">
@@ -140,18 +142,32 @@ export default function Onboarding({ lang, onDone }: { lang: Lang; onDone: () =>
             </label>
           )}
 
-          <label className="field">
-            <span>
+          <div className="field">
+            <label htmlFor="password">
               {t(mode === 'login' ? 'auth.passwordLogin' : mode === 'recover' ? 'auth.newPassword' : 'auth.password')}
-            </span>
-            <input
-              type="password"
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              maxLength={100}
-              autoComplete={mode === 'login' ? 'current-password' : 'new-password'}
-            />
-          </label>
+            </label>
+            <div className="password-row">
+              <input
+                id="password"
+                type={showPassword ? 'text' : 'password'}
+                autoCapitalize="off"
+                autoCorrect="off"
+                spellCheck={false}
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                maxLength={100}
+                autoComplete={mode === 'login' ? 'current-password' : 'new-password'}
+              />
+              <button
+                type="button"
+                aria-controls="password"
+                aria-label={t(showPassword ? 'auth.hidePasswordLabel' : 'auth.showPasswordLabel')}
+                onClick={() => setShowPassword((v) => !v)}
+              >
+                {t(showPassword ? 'auth.hidePassword' : 'auth.showPassword')}
+              </button>
+            </div>
+          </div>
 
           {mode === 'register' && (
             <label className="check">

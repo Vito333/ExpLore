@@ -36,6 +36,7 @@ export default function App() {
   const [tab, setTab] = useState<Tab>('map');
   const [selected, setSelected] = useState<string | null>(null);
   const [toast, setToast] = useState<string | null>(null);
+  const [contentError, setContentError] = useState(false);
 
   const refresh = useCallback(async () => setProgress(await loadAllProgress()), []);
 
@@ -46,7 +47,7 @@ export default function App() {
       try {
         setPois(await loadAllPois());
       } catch {
-        setToast('Contenuti non disponibili: serve almeno un primo avvio con rete.');
+        setContentError(true);
       }
       startSyncTriggers();
     })();
@@ -120,9 +121,15 @@ export default function App() {
           </div>
         )}
 
+        {contentError && (
+          <p className="notice notice-bad" role="alert">
+            {t('content.unavailable')}
+          </p>
+        )}
+
         {error && (
           <p className="notice notice-bad" role="alert">
-            GPS: {error}
+            {t(`gps.error.${error}`)}
           </p>
         )}
 
@@ -183,7 +190,7 @@ export default function App() {
 
             {import.meta.env.DEV && (
               <details className="dev">
-                <summary>Sviluppo: simula l'arrivo</summary>
+                <summary>{t('dev.title')}</summary>
                 {pois.map((p) => (
                   <button key={p.id} onClick={() => simulate(p)}>
                     {t('dev.simulate')} {p.i18n[lang].title}

@@ -3,13 +3,15 @@ import type { Poi } from '../content/types';
 import { GeofenceEngine } from './pipeline';
 import type { Fix, GeofenceEvent } from './pipeline';
 
+export type GpsError = 'denied' | 'unavailable' | 'timeout';
+
 export function useGeofence(
   pois: Poi[],
   enabled: boolean,
   onEnter: (poiId: string, fix: Fix) => void,
 ) {
   const [fix, setFix] = useState<Fix | null>(null);
-  const [error, setError] = useState<string | null>(null);
+  const [error, setError] = useState<GpsError | null>(null);
   const engineRef = useRef<GeofenceEngine | null>(null);
   const onEnterRef = useRef(onEnter);
 
@@ -45,7 +47,7 @@ export function useGeofence(
         setError(null);
         dispatch(f, engine.push(f));
       },
-      (e) => setError(`${e.code}: ${e.message}`),
+      (e) => setError(e.code === 1 ? 'denied' : e.code === 3 ? 'timeout' : 'unavailable'),
       { enableHighAccuracy: true, maximumAge: 5000, timeout: 20000 },
     );
     return () => {

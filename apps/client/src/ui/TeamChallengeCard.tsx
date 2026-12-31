@@ -23,20 +23,20 @@ export default function TeamChallengeCard() {
   if (items.length === 0) return null;
 
   return (
-    <section className="poi" aria-label={t('challenge.title')}>
-      <h2>{t('challenge.title')}</h2>
-      {stale && <p className="notice">{t('challenge.stale')}</p>}
+    <section className="poi" aria-label={t('teamChallenge.title')}>
+      <h2>{t('teamChallenge.title')}</h2>
+      {stale && <p className="notice">{t('teamChallenge.stale')}</p>}
       {items.map((c) => {
-        const label = texts[c.id]?.title ?? c.id;
+        const label = texts[c.id]?.title ?? t('teamChallenge.fallbackName');
         return (
           <article key={c.id} className="card">
             <div className="poi-head">
               <h3>{label}</h3>
-              {c.done && <span className="chip chip-good">✓ {t('challenge.done')}</span>}
+              {c.done && <span className="chip chip-good">✓ {t('teamChallenge.completed')}</span>}
             </div>
             {texts[c.id]?.description && <p>{texts[c.id].description}</p>}
             <progress className="meter" max={c.target} value={Math.min(c.visited, c.target)} aria-label={label} />
-            <p className="source">{t('challenge.progress', { visited: c.visited, target: c.target })}</p>
+            <p className="source">{t('teamChallenge.progress', { visited: c.visited, target: c.target })}</p>
           </article>
         );
       })}
