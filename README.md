@@ -24,12 +24,13 @@ Apri `.env` e imposta:
 Avvia database, server e proxy Caddy con l'app già compilata.
 
     npm run stack:up
+    $env:DATABASE_URL="postgres://explore:<password>@localhost:5432/explore" 
+    docker compose exec db psql -U explore -d explore -c "ALTER USER explore PASSWORD '<password>'"
     npm run seed -w apps/server
 
 - L'app è su http://localhost (porte 80 e 8443).
 - `seed` carica i 15 luoghi nel database: serve solo la prima volta e quando cambiano
-  coordinate o raggi. Se hai cambiato la password del database, imposta prima
-  `$env:DATABASE_URL="postgres://explore:<password>@localhost:5432/explore"`.
+  coordinate o raggi (i due comandi intermedi sono utili solo se la password viene cambiata).
 - Per spegnere: `npm run stack:down`.
 - La geolocalizzazione funziona su `localhost` nel browser del PC. Su telefono serve
   HTTPS: imposta `SITE_ADDRESS` con un dominio oppure usa un tunnel
